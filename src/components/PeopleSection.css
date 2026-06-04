@@ -1,0 +1,386 @@
+/* Figma Section 1:595 — 1440×818 */
+
+.people {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  height: 818px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.people__top-bar {
+  position: absolute;
+  top: -10.5px;
+  left: 0;
+  width: 100%;
+  height: 242px;
+  background: #0048a0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.people__bottom-bar {
+  position: absolute;
+  top: 705px;
+  left: 0;
+  width: 100%;
+  height: 161px;
+  background: #0048a0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.people__side-glow {
+  position: absolute;
+  left: -71px;
+  top: 835.5px;
+  width: 77px;
+  height: 1582px;
+  background: rgba(0, 72, 160, 0.4);
+  border-radius: 0 0 999px 0;
+  filter: blur(50px);
+  transform: rotate(90deg);
+  transform-origin: center center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Figma 1:628 — x:1254, y:15.5 (section coords) */
+.people__mark {
+  position: absolute;
+  top: 15.5px;
+  right: 26px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Figma 1:599 — x:48, y:81, 1344×624 */
+.people__container {
+  position: absolute;
+  left: 48px;
+  top: 81px;
+  width: min(1344px, calc(100% - 96px));
+  height: 624px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Figma 1:600 / 1:601 — heading block 408×234 */
+.people__heading-wrap {
+  flex: 0 0 234px;
+  height: 234px;
+  width: 100%;
+  max-width: 408px;
+}
+
+.people__heading {
+  margin: 0;
+  font-family: var(--font-industrial);
+  font-size: 87px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 78px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.people__heading-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.people__heading-line--icon {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.people__heading-text {
+  flex-shrink: 0;
+}
+
+.people__heading-accent {
+  display: block;
+  width: 48px;
+  height: 24px;
+  flex-shrink: 0;
+  margin: 0 0 0.12em;
+}
+
+.people__heading-line--white {
+  color: #ffffff;
+}
+
+.people__heading-line--fade {
+  color: #101010;
+  background: linear-gradient(
+    180deg,
+    #101010 0%,
+    #101010 38%,
+    rgba(16, 16, 16, 0.4) 68%,
+    rgba(16, 16, 16, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Figma 1:603 / 1:604 — gallery + copy row, 390px tall */
+.people__row {
+  flex: 0 0 390px;
+  height: 390px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+/* Gallery — 792×390, gap 8 (Figma 1:605) */
+.people__gallery {
+  position: relative;
+  flex: 0 0 792px;
+  width: 792px;
+  height: 390px;
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.people__photo {
+  position: relative;
+  flex: 0 0 126px;
+  width: 126px;
+  height: 390px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.people__photo--bordered {
+  border-right: 1px solid rgba(16, 16, 16, 0.1);
+  padding-right: 1px;
+  box-sizing: border-box;
+}
+
+.people__photo-scale {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+
+.people__photo-crop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.05);
+  transform-origin: center center;
+}
+
+.people__photo-img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+.people__photo-img--color {
+  opacity: 0;
+  z-index: 1;
+}
+
+.people__photo:hover .people__photo-img--muted,
+.people__photo:focus-within .people__photo-img--muted {
+  opacity: 0;
+}
+
+.people__photo:hover .people__photo-img--color,
+.people__photo:focus-within .people__photo-img--color {
+  opacity: 1;
+}
+
+.people__photo-saturation {
+  position: absolute;
+  inset: 0;
+  background: #101010;
+  mix-blend-mode: saturation;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+}
+
+.people__photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.35s ease;
+}
+
+.people__photo:hover .people__photo-saturation,
+.people__photo:focus-within .people__photo-saturation,
+.people__photo:hover .people__photo-overlay,
+.people__photo:focus-within .people__photo-overlay {
+  opacity: 0;
+}
+
+.people__photo:hover .people__photo-scale,
+.people__photo:focus-within .people__photo-scale {
+  transform: scale(1.02);
+}
+
+/* Figma 1:625 — 488×390, text y:24, button centered at x:177.5 */
+.people__content {
+  flex: 0 0 488px;
+  width: 488px;
+  height: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 24px;
+  box-sizing: border-box;
+}
+
+.people__text {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-clash);
+  font-size: 24px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 30px;
+  color: #000000;
+}
+
+.people__btn {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 8px 16px;
+  border: 1px solid #0048a0;
+  border-radius: 18px;
+  background: transparent;
+  font-family: var(--font-clash);
+  font-size: 18px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1;
+  color: #0048a0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.people__btn:hover {
+  background-color: #0048a0;
+  color: #ffffff;
+}
+
+@media (max-width: 1344px) {
+  .people__gallery {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 792px;
+  }
+
+  .people__row {
+    gap: 48px;
+  }
+
+  .people__content {
+    flex: 1 1 488px;
+    width: auto;
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .people {
+    height: auto;
+    min-height: 818px;
+  }
+
+  .people__container {
+    position: relative;
+    left: auto;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 81px 48px 113px;
+    height: auto;
+    min-height: 624px;
+  }
+
+  .people__row {
+    flex-direction: column;
+    height: auto;
+    flex: none;
+  }
+
+  .people__gallery {
+    width: 100%;
+    max-width: 792px;
+    height: 390px;
+  }
+
+  .people__content {
+    width: 100%;
+    max-width: 488px;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .people__container {
+    padding-top: 64px;
+    padding-bottom: 96px;
+  }
+
+  .people__heading {
+    font-size: clamp(48px, 10vw, 87px);
+    line-height: 0.9;
+  }
+
+  .people__heading-wrap {
+    max-width: none;
+    height: auto;
+    min-height: 180px;
+  }
+
+  .people__gallery {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .people__mark {
+    right: 16px;
+    top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .people__photo-saturation,
+  .people__photo-overlay,
+  .people__photo-scale {
+    transition: none;
+  }
+}

@@ -1,0 +1,87 @@
+/* Left strip — TRUST / INNOVATION / CREATE (rotated, fully visible) */
+
+.hero-side-scroll {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 140px;
+  height: 777px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.hero-side-scroll__viewport {
+  position: absolute;
+  left: 0;
+  top: 96px;
+  width: 140px;
+  height: calc(777px - 96px);
+  overflow: hidden;
+}
+
+.hero-side-scroll__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding-bottom: 24px;
+  animation: hero-side-scroll-down 22s linear infinite;
+  will-change: transform;
+}
+
+.hero-side-scroll__item {
+  position: relative;
+  flex-shrink: 0;
+  width: 120px;
+  height: var(--word-span, 240px);
+  overflow: visible;
+}
+
+.hero-side-scroll__word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center center;
+  font-family: var(--font-industrial);
+  font-size: 100px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px #0048a0;
+  paint-order: stroke fill;
+  color: transparent;
+}
+
+@supports not (-webkit-text-stroke: 1px #0048a0) {
+  .hero-side-scroll__word {
+    color: #0048a0;
+    -webkit-text-fill-color: #0048a0;
+    -webkit-text-stroke: 0;
+  }
+}
+
+@keyframes hero-side-scroll-down {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-side-scroll__track {
+    animation: none;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero-side-scroll {
+    display: none;
+  }
+}

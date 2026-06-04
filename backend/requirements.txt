@@ -1,0 +1,19 @@
+# FastAPI / server
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+
+# LLM orchestration
+langgraph==0.2.61
+langchain-core==0.3.28
+langchain-groq==0.2.2
+groq==0.13.1
+
+# Retrieval (lightweight, no embedding model required)
+rank-bm25==0.2.2
+
+# HTTP client for Sarvam
+httpx==0.28.1

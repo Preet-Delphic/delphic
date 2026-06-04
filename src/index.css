@@ -1,0 +1,240 @@
+@import './styles/variables.css';
+@import './styles/typography.css';
+@import './styles/frame.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-clash);
+  font-weight: 400;
+  font-style: normal;
+  color: var(--color-text);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.page {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.section {
+  width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: var(--section-padding-x);
+  padding-right: var(--section-padding-x);
+}
+
+.section-label {
+  font-family: var(--font-industrial);
+  font-size: 24px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  line-height: 20px;
+  margin-bottom: 24px;
+}
+
+.section-label--sm {
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  line-height: 20px;
+}
+
+.section-label--xs {
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  line-height: 16px;
+}
+
+.display-heading {
+  font-family: var(--font-industrial);
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.display-heading .accent {
+  color: var(--color-primary);
+}
+
+.outline-text {
+  font-family: var(--font-industrial);
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-primary);
+  paint-order: stroke fill;
+  line-height: 0.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+.body-text {
+  font-family: var(--font-clash);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 22.75px;
+  color: var(--color-text-muted);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 39px 12px 55px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-radius: 999px;
+  font-family: var(--font-clash);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 24px;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary--lg {
+  padding: 16px 39px 16px 55px;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 18px;
+  color: var(--color-primary);
+  font-family: var(--font-clash);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 100px;
+  font-family: var(--font-clash);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 17px;
+  line-height: 20px;
+  letter-spacing: -0.1px;
+  color: #404040;
+  background: rgba(140, 140, 140, 0.25);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 2px rgba(0, 0, 0, 0.1),
+    0 1px 8px rgba(0, 0, 0, 0.1),
+    inset 3px 3px 0.5px -3.5px white,
+    inset 0 0 0 1px #a6a6a6;
+}
+
+.arrow-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.delphic-mark {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6.5px;
+  width: 158px;
+  height: 158px;
+}
+
+.delphic-mark__cell {
+  background: var(--color-primary);
+  border-radius: 0 0 999px 0;
+}
+
+.delphic-mark__cell:nth-child(1) {
+  transform: rotate(180deg);
+}
+
+.delphic-mark__cell:nth-child(2) {
+  transform: rotate(-90deg);
+}
+
+.delphic-mark__cell:nth-child(3) {
+  transform: rotate(90deg);
+}
+
+.delphic-mark--white .delphic-mark__cell {
+  background: var(--color-white);
+}
+
+.grayscale-img {
+  filter: grayscale(100%);
+}
+
+.saturation-overlay {
+  position: relative;
+}
+
+.saturation-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #101010;
+  mix-blend-mode: saturation;
+  pointer-events: none;
+}
