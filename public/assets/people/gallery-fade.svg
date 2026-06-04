@@ -1,0 +1,12 @@
+<svg width="829" height="74" viewBox="0 0 869 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g filter="url(#peopleGalleryFadeBlur)">
+    <path d="M20 20H849V94L676.816 85.3667H494.958L324.225 94L127.373 85.3667L20 94V20Z" fill="#ffffff"/>
+  </g>
+  <defs>
+    <filter id="peopleGalleryFadeBlur" x="0" y="0" width="869" height="114" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur"/>
+    </filter>
+  </defs>
+</svg>

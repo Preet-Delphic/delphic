@@ -1,0 +1,148 @@
+.industries {
+  position: relative;
+  min-height: 808px;
+  padding: 48px 0 90px;
+  overflow: hidden;
+}
+
+.industries__bg {
+  position: absolute;
+  bottom: 90px;
+  left: 2.36%;
+  font-size: 180px;
+  line-height: 144px;
+  z-index: 0;
+}
+
+.industries__accent {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  width: 64.44%;
+  height: 56px;
+  background: var(--color-primary);
+  z-index: 1;
+}
+
+.industries__layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 64px;
+  align-items: flex-start;
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 0 var(--section-padding-x);
+}
+
+.industries__intro {
+  flex: 0 0 320px;
+  min-height: 712px;
+  position: relative;
+}
+
+.industries__heading {
+  font-size: 60px;
+  line-height: 60px;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.industries__heading span {
+  display: block;
+}
+
+.industries__desc {
+  color: var(--color-text);
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+
+.industries__mark {
+  position: absolute;
+  left: 24px;
+  top: 371px;
+}
+
+.industries__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 342.5px 370.5px;
+  gap: 1px;
+  border: 1px solid rgba(0, 72, 160, 0.63);
+  padding: 1px;
+  background: rgba(0, 72, 160, 0.1);
+  min-width: 0;
+}
+
+.industries__card {
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.industries__card:nth-child(n + 5) {
+  min-height: 370.5px;
+}
+
+.industries__img {
+  height: 160px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.industries__img img {
+  width: 100%;
+  height: 110.71%;
+  object-fit: cover;
+  margin-top: -5.36%;
+}
+
+.industries__card-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.industries__card-body h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  margin: 16px 0 8px;
+  line-height: 28px;
+}
+
+.industries__card-body p {
+  font-size: 12px;
+  line-height: 19.5px;
+  color: var(--color-text-faint);
+  font-weight: 500;
+}
+
+@media (max-width: 1200px) {
+  .industries__layout {
+    flex-direction: column;
+  }
+
+  .industries__intro {
+    flex: none;
+    min-height: auto;
+  }
+
+  .industries__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .industries__grid {
+    grid-template-columns: 1fr;
+  }
+}

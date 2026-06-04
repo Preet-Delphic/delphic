@@ -1,0 +1,133 @@
+.group {
+  position: relative;
+  padding: 80px var(--section-padding-x);
+  background: linear-gradient(135deg, #f8fafc 0%, #eef4fb 100%);
+  overflow: hidden;
+}
+
+.group__sidebar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 168px;
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.group__inner {
+  position: relative;
+  max-width: 1182px;
+  display: grid;
+  grid-template-columns: 306px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.group__heading {
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.15;
+  margin: 16px 0 24px;
+}
+
+.group__network {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 48px 0;
+}
+
+.group__logos-left,
+.group__logos-right {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.group__logo-card {
+  background: var(--color-white);
+  border: 1px solid rgba(0, 72, 160, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  padding: 12px 24px;
+  min-width: 180px;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group__logo-card img {
+  max-height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+.group__center {
+  background: var(--color-white);
+  border: 1px solid rgba(0, 72, 160, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  padding: 25px 37px;
+  min-width: 226px;
+  text-align: center;
+}
+
+.group__center-logo {
+  width: 150px;
+  margin: 0 auto 24px;
+}
+
+.group__chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  height: 57px;
+  margin-bottom: 24px;
+}
+
+.group__bar {
+  width: 4px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+.group__gi span {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-primary);
+}
+
+.group__gi span:last-child {
+  font-size: 18px;
+  margin-top: 8px;
+}
+
+.group__vertical-label {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: var(--font-display);
+  font-size: 48px;
+  text-transform: uppercase;
+  color: var(--color-white);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+@media (max-width: 1024px) {
+  .group__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .group__network {
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .group__vertical-label {
+    display: none;
+  }
+}
