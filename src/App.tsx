@@ -3,6 +3,7 @@ import { HomePage } from './pages/HomePage';
 import { CareerPage } from './pages/CareerPage';
 import { TeamPage } from './pages/TeamPage';
 import { ActivitiesPage } from './pages/ActivitiesPage';
+import { Chatbot } from './components/Chatbot';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/team" element={<TeamPage />} />
         <Route path="/activities" element={<ActivitiesPage />} />
       </Routes>
+      <Chatbot />
     </BrowserRouter>
   );
 }
