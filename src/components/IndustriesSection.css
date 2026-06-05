@@ -1,22 +1,24 @@
 .industries {
   position: relative;
   min-height: 808px;
-  padding: 48px 0 90px;
+  padding: 48px 0 56px;
   overflow: hidden;
 }
 
 .industries__bg {
   position: absolute;
-  bottom: 90px;
+  bottom: 75px;
   left: 2.36%;
   font-size: 180px;
   line-height: 144px;
+  opacity: 0.12;
+  -webkit-text-stroke-color: #0048a0;
   z-index: 0;
 }
 
 .industries__accent {
   position: absolute;
-  bottom: 34px;
+  bottom: 0;
   left: 0;
   width: 64.44%;
   height: 56px;
@@ -31,7 +33,7 @@
   gap: 64px;
   align-items: flex-start;
   max-width: 1344px;
-  margin: 0 auto;
+  margin: 20px auto;
   padding: 0 var(--section-padding-x);
 }
 

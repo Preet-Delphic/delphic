@@ -1,0 +1,18 @@
+<svg width="814" height="715" viewBox="0 0 814 715" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8EDF4" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#D4DCE8" stop-opacity="0.75"/>
+      <stop offset="65%" stop-color="#C8D2E0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbonHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#F0F4F8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0 L814 0 L814 715 C 650 680, 520 620, 380 540 C 220 440, 80 320, 0 715 Z" fill="url(#ribbonGrad)"/>
+  <path d="M40 30 C 220 120, 420 260, 520 400 C 580 490, 620 580, 640 660" stroke="url(#ribbonHighlight)" stroke-width="48" fill="none" opacity="0.55"/>
+  <path d="M20 80 C 180 200, 360 340, 480 460 C 560 540, 620 620, 660 680" stroke="#FFFFFF" stroke-width="24" fill="none" opacity="0.35"/>
+</svg>

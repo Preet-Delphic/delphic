@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChatMode } from './ChatMode';
 import { VoiceMode } from './VoiceMode';
+import { RobotLauncher } from './RobotLauncher';
 import { LANGUAGES } from './types';
 import './Chatbot.css';
 
@@ -90,28 +91,18 @@ export function Chatbot() {
 
       <button
         type="button"
-        className="chatbot__launcher"
+        className={`chatbot__launcher ${isOpen ? 'chatbot__launcher--open' : ''}`}
         aria-label={isOpen ? 'Close chat' : 'Open Delphic chat assistant'}
         onClick={() => setIsOpen((v) => !v)}
       >
-        {isOpen ? <CloseIcon /> : <ChatBubbleIcon />}
-        {!isOpen && <span className="chatbot__pulse" aria-hidden />}
+        <RobotLauncher isOpen={isOpen} />
+        {isOpen && (
+          <span className="chatbot__launcher-close" aria-hidden>
+            <CloseIcon />
+          </span>
+        )}
       </button>
     </div>
-  );
-}
-
-function ChatBubbleIcon() {
-  return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-4l-4 4-1-4H7a3 3 0 0 1-3-3V5Z"
-        fill="currentColor"
-      />
-      <circle cx="9" cy="9" r="1.2" fill="#0048a0" />
-      <circle cx="12" cy="9" r="1.2" fill="#0048a0" />
-      <circle cx="15" cy="9" r="1.2" fill="#0048a0" />
-    </svg>
   );
 }
 

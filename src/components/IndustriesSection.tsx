@@ -1,4 +1,5 @@
 import { assets } from '../assets';
+import { MissionDelphicMark } from './MissionDelphicMark';
 import './IndustriesSection.css';
 
 const industries = [
@@ -73,7 +74,9 @@ export function IndustriesSection() {
             industry specific solutions that drive growth, efficiency, and
             impact.
           </p>
-          <div className="delphic-mark industries__mark" aria-hidden />
+          <div className="industries__mark" aria-hidden>
+            <MissionDelphicMark />
+          </div>
         </div>
 
         <div className="industries__grid">

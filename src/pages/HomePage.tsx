@@ -10,7 +10,6 @@ import { ExpertiseSection } from '../components/ExpertiseSection';
 import { WhyChooseSection } from '../components/WhyChooseSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { ContactSection } from '../components/ContactSection';
-import { Footer } from '../components/Footer';
 
 export function HomePage() {
   return (
@@ -29,7 +28,6 @@ export function HomePage() {
         <TestimonialsSection />
         <ContactSection />
       </main>
-      <Footer />
     </div>
   );
 }
