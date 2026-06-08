@@ -13,6 +13,9 @@ __pycache__/
 logs/
 *.log
 
+# Contact form submissions (local dev)
+data/contact_submissions.jsonl
+
 # IDE
 .vscode/
 .idea/

@@ -20,9 +20,11 @@
 .case-studies__inner {
   position: relative;
   z-index: 1;
-  max-width: 1344px;
-  margin: 0 auto;
-  padding: 0 48px 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding-left: 60px;
+  padding-right: 60px;
   box-sizing: border-box;
 }
 
@@ -104,7 +106,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   width: 100%;
-  max-width: 1440px;
+  max-width: none;
   margin: 48px auto 0;
   padding: 0;
   box-sizing: border-box;
@@ -239,7 +241,8 @@
 
 @media (max-width: 768px) {
   .case-studies__inner {
-    padding: 0 24px 0;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   .case-studies__header {

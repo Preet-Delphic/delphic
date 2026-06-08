@@ -55,10 +55,10 @@ ul {
 
 .container {
   width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding-left: var(--section-padding-x);
-  padding-right: var(--section-padding-x);
+  max-width: none;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .section-label {

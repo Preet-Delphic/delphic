@@ -3,9 +3,9 @@
 .hero {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: none;
   height: 777px;
-  margin: 0 auto;
+  margin: 0;
   background: #ffffff;
   border-bottom: 1px solid rgba(16, 16, 16, 0.6);
   overflow: hidden;

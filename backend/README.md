@@ -46,6 +46,7 @@ curl http://localhost:8000/health
 | POST   | `/api/voice/stt`      | Multipart audio → text (Saarika).      |
 | POST   | `/api/voice/tts`      | Text → WAV bytes (Bulbul).             |
 | GET    | `/health`             | Liveness + config check.               |
+| POST   | `/api/contact`        | Submit contact form (saved to `data/`). |
 
 ### Example — streaming chat
 
@@ -60,6 +61,23 @@ curl -N -X POST http://localhost:8000/api/chat/stream \
 The agent answers strictly from `backend/app/data/*.md`. To add or refresh
 content, edit those files (use `## Heading` to break it into retrievable chunks),
 then restart the server. No re-indexing step required.
+
+### Example — contact form
+
+```bash
+curl -X POST http://localhost:8000/api/contact \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "Jane Doe",
+    "company": "Acme Corp",
+    "email": "jane@acme.com",
+    "phone": "+91 9876543210",
+    "message": "We would like to discuss a new platform build."
+  }'
+```
+
+Submissions are appended to `backend/data/contact_submissions.jsonl`. Set
+`CONTACT_NOTIFY_EMAIL` and SMTP variables in `.env` to receive email alerts.
 
 ## 5. Notes
 

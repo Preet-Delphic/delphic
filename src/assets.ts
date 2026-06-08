@@ -52,6 +52,33 @@ export const assets = {
     blockchain: `${base}/expertise/icon-blockchain.svg`,
     ai: `${base}/expertise/icon-ai.svg`,
   },
+  whyChoose: {
+    meshBackground: `${base}/why-choose/mesh-background.png`,
+    itemSeparator: `${base}/why-choose/item-separator.svg`,
+  },
+  offices: {
+    worldMap: `${base}/offices/world-map.png`,
+    buildingIcon: `${base}/offices/building-icon.svg`,
+  },
+  contact: {
+    formBackground: `${base}/contact/form-background.png`,
+    flagChevron: `${base}/contact/flag-chevron.svg`,
+    arrow: `${base}/contact/arrow.svg`,
+    logos: [
+      `${base}/contact/logos/logo-01.png`,
+      `${base}/contact/logos/logo-02.png`,
+      `${base}/contact/logos/logo-03.png`,
+      `${base}/contact/logos/logo-12.png`,
+      `${base}/contact/logos/logo-04.png`,
+      `${base}/contact/logos/logo-05.png`,
+      `${base}/contact/logos/logo-06.png`,
+      `${base}/contact/logos/logo-07.png`,
+      `${base}/contact/logos/logo-08.png`,
+      `${base}/contact/logos/logo-09.png`,
+      `${base}/contact/logos/logo-10.png`,
+      `${base}/contact/logos/logo-11.png`,
+    ],
+  },
   footer: {
     gridLines: `${base}/footer/grid-lines.png`,
     bottomCurve: `${base}/footer/bottom-curve.svg`,
@@ -65,6 +92,22 @@ export const assets = {
     socialInstagram: `${base}/footer/social-instagram.svg`,
     socialFacebook: `${base}/footer/social-facebook.svg`,
   },
-  testimonials: Array.from({ length: 11 }, (_, i) => `${base}/testimonial ${i + 1}.png`),
+  testimonials: {
+    featured: `${base}/testimonials/photo-featured.png`,
+    mosaicLeft: [
+      `${base}/testimonials/photo-01.png`,
+      `${base}/testimonials/photo-02.png`,
+      `${base}/testimonials/photo-03.png`,
+      `${base}/testimonials/photo-04.png`,
+    ],
+    mosaicLeftExtra: `${base}/testimonials/photo-05.png`,
+    mosaicRightExtra: `${base}/testimonials/photo-06.png`,
+    mosaicRight: [
+      `${base}/testimonials/photo-07.png`,
+      `${base}/testimonials/photo-08.png`,
+      `${base}/testimonials/photo-09.png`,
+      `${base}/testimonials/photo-10.png`,
+    ],
+  },
   culture: Array.from({ length: 6 }, (_, i) => `${base}/Delphic Culture ${i + 1}.png`),
 } as const;

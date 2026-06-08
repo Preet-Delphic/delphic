@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from .agent import stream_reply, warmup
 from .config import get_settings
+from .contact import ContactSubmission, ContactSubmissionResponse, process_contact_submission
 from .sessions import sessions
 from .voice import speech_to_text, text_to_speech
 
@@ -116,6 +117,14 @@ async def chat_stream(payload: ChatRequest, request: Request) -> StreamingRespon
             "Connection": "keep-alive",
         },
     )
+
+
+# ── Contact form ──────────────────────────────────────────────────────────────
+
+
+@app.post("/api/contact", response_model=ContactSubmissionResponse)
+async def submit_contact(payload: ContactSubmission) -> ContactSubmissionResponse:
+    return process_contact_submission(payload)
 
 
 # ── Voice ─────────────────────────────────────────────────────────────────────

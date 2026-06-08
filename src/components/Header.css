@@ -22,9 +22,11 @@
 .header--fixed {
   position: fixed;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 1440px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  transform: none;
   border-bottom: 1px solid rgba(16, 16, 16, 0.6);
 }
 

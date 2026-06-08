@@ -32,9 +32,12 @@
   display: flex;
   gap: 64px;
   align-items: flex-start;
-  max-width: 1344px;
-  margin: 20px auto;
-  padding: 0 var(--section-padding-x);
+  max-width: none;
+  width: 100%;
+  margin: 20px 0;
+  padding-left: 60px;
+  padding-right: 60px;
+  box-sizing: border-box;
 }
 
 .industries__intro {

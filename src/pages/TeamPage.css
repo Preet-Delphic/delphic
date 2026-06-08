@@ -376,7 +376,7 @@
 .team-strength__stats {
   display: flex;
   gap: 64px;
-  padding-right: 48px;
+  padding-right: 0;
 }
 
 .team-strength__value {
@@ -434,7 +434,7 @@
 
   .team-join {
     flex-direction: column;
-    padding: 24px 48px 48px;
+    padding: 24px 0 48px;
   }
 
   .team-join__photo {

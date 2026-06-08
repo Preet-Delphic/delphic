@@ -19,7 +19,7 @@
 .activities-hero__outer {
   position: relative;
   width: 100%;
-  margin: 0 auto;
+  margin: 0;
   padding: 48px;
   box-sizing: border-box;
   overflow: hidden;
@@ -54,7 +54,7 @@
   justify-content: space-between;
   max-width: 1272px;
   width: 100%;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .activities-hero__copy {
@@ -179,7 +179,7 @@
 .activities-culture__inner {
   position: relative;
   z-index: 1;
-  padding: 44px 48px 24px;
+  padding: 44px 0 24px;
 }
 
 .activities-culture__label {
@@ -208,7 +208,7 @@
   display: flex;
   gap: 4px;
   height: 501px;
-  padding: 0 48px;
+  padding: 0;
 }
 
 .activities-culture__tile {
@@ -238,13 +238,13 @@
   display: flex;
   gap: 48px;
   align-items: flex-start;
-  padding: 128px 48px;
+  padding: 128px 0;
   min-height: 501px;
 }
 
 .activities-social__outline {
   position: absolute;
-  right: 48px;
+  right: 0;
   top: 78px;
   margin: 0;
   font-family: var(--font-industrial);

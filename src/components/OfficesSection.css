@@ -1,0 +1,242 @@
+/* Figma Location 1:3920 — 1440×716 */
+
+.offices {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 716px;
+  margin: 0;
+  background: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.offices__top-bar,
+.offices__bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 110px;
+  background: #0048a0;
+  pointer-events: none;
+}
+
+.offices__top-bar {
+  top: 0;
+}
+
+.offices__bottom-bar {
+  bottom: 0;
+}
+
+.offices__watermark {
+  position: absolute;
+  top: 24px;
+  right: 60px;
+  margin: 0;
+  font-family: var(--font-industrial);
+  font-size: 160px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 157px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.85);
+  paint-order: stroke fill;
+}
+
+.offices__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 127px 60px 133px;
+  box-sizing: border-box;
+}
+
+.offices__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 467px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  min-height: 456px;
+  margin-top: 70px;
+}
+
+.offices__intro {
+  max-width: 467px;
+  padding: 8px 0 24px;
+  box-sizing: border-box;
+}
+
+.offices__label {
+  margin: 0 0 24px;
+  font-family: var(--font-industrial);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #0048a0;
+}
+
+.offices__heading {
+  margin: 0;
+  max-width: 467px;
+  font-family: var(--font-industrial);
+  font-size: 79px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 73px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #101010;
+}
+
+.offices__heading-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.offices__heading-line + .offices__heading-line {
+  margin-top: 0;
+}
+
+.offices__heading-accent {
+  color: #0048a0;
+}
+
+.offices__heading-mark {
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+  margin-left: 12px;
+  vertical-align: baseline;
+}
+
+.offices__desc {
+  margin: 24px 0 0;
+  max-width: 423px;
+  font-family: var(--font-clash);
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 22.75px;
+  color: rgba(16, 16, 16, 0.8);
+}
+
+.offices__map-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 917px;
+  aspect-ratio: 917 / 300.667;
+  justify-self: end;
+  margin-top: 8px;
+}
+
+.offices__map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.offices__pin {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #ffffff;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow:
+    0 0 8px rgba(0, 56, 255, 0.4),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.offices__pin::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #0048a0;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 1100px) {
+  .offices__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    min-height: auto;
+  }
+
+  .offices__intro {
+    max-width: none;
+    padding-top: 0;
+    padding-bottom: 8px;
+  }
+
+  .offices__heading {
+    max-width: 100%;
+  }
+
+  .offices__heading-line {
+    white-space: normal;
+  }
+
+  .offices__desc {
+    max-width: none;
+  }
+
+  .offices__map-wrap {
+    max-width: 100%;
+    justify-self: stretch;
+    margin-top: 0;
+  }
+
+  .offices__watermark {
+    right: 60px;
+    font-size: clamp(72px, 14vw, 160px);
+    line-height: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .offices {
+    min-height: auto;
+  }
+
+  .offices__inner {
+    padding: 120px 24px 120px;
+  }
+
+  .offices__top-bar,
+  .offices__bottom-bar {
+    height: 96px;
+  }
+
+  .offices__heading {
+    font-size: clamp(40px, 10vw, 79px);
+    line-height: 1.05;
+  }
+
+  .offices__heading-line {
+    line-height: 1.05;
+  }
+
+  .offices__watermark {
+    top: 16px;
+    right: 24px;
+    font-size: clamp(48px, 12vw, 96px);
+  }
+}

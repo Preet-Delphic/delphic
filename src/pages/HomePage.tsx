@@ -7,7 +7,9 @@ import { IndustriesSection } from '../components/IndustriesSection';
 import { CaseStudiesSection } from '../components/CaseStudiesSection';
 import { GroupSection } from '../components/GroupSection';
 import { ExpertiseSection } from '../components/ExpertiseSection';
+import { ReasonsIntroSection } from '../components/ReasonsIntroSection';
 import { WhyChooseSection } from '../components/WhyChooseSection';
+import { OfficesSection } from '../components/OfficesSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { ContactSection } from '../components/ContactSection';
 
@@ -24,7 +26,9 @@ export function HomePage() {
         <CaseStudiesSection />
         <GroupSection />
         <ExpertiseSection />
+        <ReasonsIntroSection />
         <WhyChooseSection />
+        <OfficesSection />
         <TestimonialsSection />
         <ContactSection />
       </main>

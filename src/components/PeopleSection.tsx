@@ -57,23 +57,11 @@ export function PeopleSection() {
           <h2 className="people__heading" data-node-id="1:602">
             <span className="people__heading-line people__heading-line--white people__heading-line--icon">
               <span className="people__heading-text">PEOPLE.</span>
-              <img
-                className="people__heading-accent"
-                src="/assets/people/heading-accent.svg"
-                alt=""
-                width={48}
-                height={24}
-              />
+              
             </span>
             <span className="people__heading-line people__heading-line--white people__heading-line--icon">
               <span className="people__heading-text">PASSION.</span>
-              <img
-                className="people__heading-accent"
-                src="/assets/people/heading-accent.svg"
-                alt=""
-                width={48}
-                height={24}
-              />
+             
             </span>
             <span className="people__heading-line people__heading-line--fade">
               POSSIBILITIES.

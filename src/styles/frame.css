@@ -1,20 +1,20 @@
-/* 1440px Figma artboard — all sections align to this frame */
+/* Full-width sections — no side gutters */
 .frame {
   width: 100%;
-  max-width: var(--max-width);
-  margin-left: auto;
-  margin-right: auto;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
   position: relative;
 }
 
 .frame-inner {
   width: 100%;
-  max-width: 1344px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--section-padding-x);
-  padding-right: var(--section-padding-x);
-  box-sizing: content-box;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
 }
 
 .section-block {

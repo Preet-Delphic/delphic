@@ -2,7 +2,10 @@
 
 .mission {
   min-height: 777px;
-  padding: 128px 48px 129px;
+  margin-left: 60px;
+  margin-right: 60px;
+  width: auto;
+  padding: 128px 0 129px;
   box-sizing: border-box;
   border-bottom: 1px solid rgba(16, 16, 16, 0.6);
 }
@@ -11,9 +14,10 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 48px;
-  max-width: 1344px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   min-height: 520px;
+  box-sizing: border-box;
 }
 
 /* ─── Left: copy (cols 1–4) ─── */
@@ -223,6 +227,8 @@
   .mission__container {
     grid-template-columns: 1fr;
     row-gap: 48px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   .mission__col--text,
