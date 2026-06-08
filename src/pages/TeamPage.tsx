@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { assets } from '../assets';
 import { PageLayout } from '../layouts/PageLayout';
 import { CultureBandSection } from '../components/CultureBandSection';
+import { ActivitiesMomentsSection } from '../components/ActivitiesMomentsSection';
+import { SocialMediaSection } from '../components/SocialMediaSection';
 import { PeopleWhiteMark } from '../components/PeopleWhiteMark';
 import './TeamPage.css';
 
@@ -272,7 +274,11 @@ export function TeamPage() {
           </div>
         </section>
 
-        <CultureBandSection />
+        <CultureBandSection inset={96} />
+
+        <SocialMediaSection inset={96} />
+
+        <ActivitiesMomentsSection inset={96} />
       </div>
     </PageLayout>
   );
