@@ -18,52 +18,86 @@
   --chatbot-radius: 22px;
 
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 15px;
+  bottom: 5px;
   z-index: 999;
   font-family: var(--font-clash, 'Inter', system-ui, sans-serif);
 }
 
-/* ── Launcher (FAB) ─────────────────────────────────────────────────────── */
+/* ── Launcher — Lottie robot only (no card / box background) ──────────── */
 .chatbot__launcher {
   position: relative;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: var(--chatbot-primary);
-  color: #ffffff;
-  box-shadow: var(--chatbot-shadow);
+  width: 180px;
+  height: 180px;
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.25s ease;
+  overflow: visible;
 }
 
 .chatbot__launcher:hover {
-  transform: translateY(-2px) scale(1.03);
-  background: var(--chatbot-primary-dark);
+  transform: translateY(-4px) scale(1.04);
 }
 
-.chatbot__pulse {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid rgba(0, 72, 160, 0.4);
-  animation: chatbot-pulse 1.8s ease-out infinite;
+.chatbot__launcher--open {
+  transform: scale(0.95);
+}
+
+.chatbot__launcher--open:hover {
+  transform: scale(0.98) translateY(-2px);
+}
+
+.chatbot__launcher-lottie {
+  width: 180px;
+  height: 180px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
   pointer-events: none;
 }
 
-@keyframes chatbot-pulse {
-  0%   { transform: scale(0.9); opacity: 0.8; }
-  100% { transform: scale(1.55); opacity: 0; }
+/* Scale robot up — Lottie artboard has extra padding around the character */
+.chatbot__launcher-lottie svg {
+  width: 100% !important;
+  height: 100% !important;
+  transform: scale(1.35);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 12px 28px rgba(0, 72, 160, 0.22))
+          drop-shadow(0 4px 10px rgba(16, 16, 16, 0.1));
+}
+
+.chatbot__launcher--open .chatbot__launcher-lottie svg {
+  opacity: 0.9;
+}
+
+.chatbot__launcher-close {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--chatbot-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 72, 160, 0.4);
+  border: 2px solid #ffffff;
 }
 
 /* ── Panel ──────────────────────────────────────────────────────────────── */
 .chatbot__panel {
   position: absolute;
   right: 0;
-  bottom: 76px;
+  bottom: 196px;
   display: flex;
   flex-direction: column;
   width: 380px;
@@ -700,9 +734,23 @@
     bottom: 12px;
   }
 
+  .chatbot__launcher {
+    width: 150px;
+    height: 150px;
+  }
+
+  .chatbot__launcher-lottie {
+    width: 150px;
+    height: 150px;
+  }
+
+  .chatbot__launcher-lottie svg {
+    transform: scale(1.3);
+  }
+
   .chatbot__panel {
     right: -4px;
-    bottom: 72px;
+    bottom: 168px;
     width: calc(100vw - 16px);
     height: min(560px, calc(100vh - 100px));
   }

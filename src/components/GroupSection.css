@@ -1,133 +1,535 @@
+/* Figma Section 1:1482 — 1440×710 */
+
 .group {
   position: relative;
-  padding: 80px var(--section-padding-x);
-  background: linear-gradient(135deg, #f8fafc 0%, #eef4fb 100%);
+  width: 100%;
+  max-width: none;
+  height: 710px;
+  margin-left: 0;
+  margin-right: 0;
+  background: #ffffff;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
-.group__sidebar {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 168px;
-  height: 100%;
-  background: var(--color-primary);
-}
-
-.group__inner {
+.group__bg {
   position: relative;
-  max-width: 1182px;
-  display: grid;
-  grid-template-columns: 306px 1fr;
-  gap: 48px;
-  align-items: start;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
-.group__heading {
-  font-size: clamp(36px, 4vw, 56px);
-  line-height: 1.15;
-  margin: 16px 0 24px;
-}
-
-.group__network {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  padding: 48px 0;
-}
-
-.group__logos-left,
-.group__logos-right {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-
-.group__logo-card {
-  background: var(--color-white);
-  border: 1px solid rgba(0, 72, 160, 0.15);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  padding: 12px 24px;
-  min-width: 180px;
-  min-height: 82px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.group__logo-card img {
-  max-height: 56px;
-  width: auto;
-  object-fit: contain;
-}
-
-.group__center {
-  background: var(--color-white);
-  border: 1px solid rgba(0, 72, 160, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  padding: 25px 37px;
-  min-width: 226px;
-  text-align: center;
-}
-
-.group__center-logo {
-  width: 150px;
-  margin: 0 auto 24px;
-}
-
-.group__chart-bars {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 12px;
-  height: 57px;
-  margin-bottom: 24px;
-}
-
-.group__bar {
-  width: 4px;
-  background: var(--color-primary);
-  border-radius: 2px;
-}
-
-.group__gi span {
-  display: block;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 16px;
-  color: var(--color-primary);
-}
-
-.group__gi span:last-child {
-  font-size: 18px;
-  margin-top: 8px;
-}
-
-.group__vertical-label {
+/* 1:1485 — ribbon gradient wave */
+.group__ribbon {
   position: absolute;
+  left: 0;
+  top: 0;
+  width: 814px;
+  height: 715px;
+  max-width: 56.5%;
+  object-fit: cover;
+  object-position: left top;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 1:1489 — integration ripples (section coords: left 466, top 155.27) */
+.group__ripples {
+  position: absolute;
+  left: 466px;
+  top: 155.27px;
+  width: 754px;
+  height: 549px;
+  max-width: calc(100% - 466px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 1:1617 — bottom bar connects into right sidebar rail */
+.group__bottom-bar {
+  position: absolute;
+  left: 0;
   right: 0;
-  top: 50%;
-  transform: translateY(-50%) rotate(-90deg);
-  font-family: var(--font-display);
-  font-size: 48px;
-  text-transform: uppercase;
-  color: var(--color-white);
-  white-space: nowrap;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  background: #0048a0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 1:1486 — main container */
+.group__container {
+  position: absolute;
+  left: 60px;
+  top: 80.27px;
+  width: min(1182px, calc(100% - 288px));
+  height: 508px;
   z-index: 2;
 }
 
-@media (max-width: 1024px) {
-  .group__inner {
-    grid-template-columns: 1fr;
+/* 1:1493 — left copy column */
+.group__copy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 306px;
+  max-width: 100%;
+  z-index: 2;
+}
+
+/* 1:1495 */
+.group__label {
+  margin: 0;
+  font-family: var(--font-industrial);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #0048a0;
+}
+
+/* 1:1496 */
+.group__heading {
+  margin: 22px 0 0;
+  font-family: var(--font-industrial);
+  font-size: 79px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 73px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #101010;
+}
+
+.group__heading span {
+  display: block;
+}
+
+.group__heading-accent {
+  position: relative;
+  color: #0048a0;
+}
+
+.group__heading-rule {
+  display: block;
+  width: 48px;
+  height: 5px;
+  margin-top: 8px;
+  background: #0048a0;
+}
+
+/* 1:1499 */
+.group__body {
+  margin: 22px 0 0;
+  max-width: 306px;
+  font-family: var(--font-clash);
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 22.75px;
+  color: rgba(16, 16, 16, 0.7);
+}
+
+/* 1:1500 — network diagram */
+.group__network {
+  position: absolute;
+  left: 484px;
+  top: 0;
+  width: 698px;
+  height: 508px;
+  z-index: 2;
+}
+
+/* 1:1501 */
+.group__network-inner {
+  position: relative;
+  margin: 48px 0 0 3px;
+  width: 692px;
+  height: 446px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* 1:1502 — left satellites */
+.group__satellites--left {
+  width: 228px;
+  margin-top: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  flex-shrink: 0;
+}
+
+/* 1:1539 — right satellites */
+.group__satellites--right {
+  width: 238px;
+  margin-top: 123px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  flex-shrink: 0;
+}
+
+.group__node-row {
+  display: flex;
+  align-items: center;
+  height: 82px;
+}
+
+/* Logo cards — Background+Border+Shadow */
+.group__card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 72, 160, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.group__card--left {
+  width: 180px;
+  height: 82px;
+}
+
+.group__card--right {
+  width: 190px;
+  height: 82px;
+}
+
+.group__card img {
+  max-width: calc(100% - 24px);
+  max-height: 56px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Connectors — 1:1508, 1:1515, 1:1541, 1:1570 */
+.group__connector {
+  display: flex;
+  align-items: center;
+  width: 48px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.group__connector-line {
+  width: 40px;
+  height: 2px;
+  background: #0048a0;
+  flex-shrink: 0;
+}
+
+.group__connector-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0048a0;
+  flex-shrink: 0;
+}
+
+/* 1:1519 — center hub */
+.group__hub {
+  width: 226px;
+  height: 446px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid rgba(0, 72, 160, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.group__hub-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 37px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* 1:1521 */
+.group__hub-logo {
+  width: 150px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.group__hub-bars-wrap {
+  position: relative;
+  width: 152px;
+  height: 57px;
+  margin: 56px 0 48px;
+  flex-shrink: 0;
+}
+
+.group__hub-bars {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 9px;
+  height: 57px;
+}
+
+.group__hub-bars--right {
+  right: 0;
+}
+
+.group__hub-bars--left {
+  left: 0;
+}
+
+.group__hub-bar {
+  width: 3px;
+  background: rgba(0, 72, 160, 0.18);
+  border-radius: 2px;
+}
+
+/* 1:1534 — Gulati Industries block */
+.group__gi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+  width: 152px;
+}
+
+.group__gi-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+}
+
+.group__gi-text {
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+.group__gi-text span {
+  display: block;
+  font-family: var(--font-clash);
+  font-weight: 600;
+  color: #101010;
+}
+
+.group__gi-text span:first-child {
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.group__gi-text span:last-child {
+  margin-top: 11px;
+  font-size: 18px;
+  line-height: 16px;
+}
+
+/* 1:1610 — bottom-left mark (same shape as People section, blue on white) */
+.group__mark-wrap {
+  position: absolute;
+  left: 60px;
+  top: 508px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.group__mark-wrap .people-mark {
+  width: 120px;
+  height: 120px;
+  gap: 5px;
+}
+
+.group__mark-wrap .people-mark__quad {
+  background: #0048a0;
+}
+
+/* 1:1483 — right blue sidebar (top gap per Figma / image-2) */
+.group__sidebar {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  bottom: 0;
+  width: 168px;
+  height: auto;
+  background: #0048a0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 1:1616 — vertical outline label inside blue rail */
+.group__vertical-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  pointer-events: none;
+}
+
+.group__vertical-label span {
+  display: inline-block;
+  transform: rotate(-90deg);
+  font-family: var(--font-industrial);
+  font-size: 112px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 0.82;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #ffffff;
+  paint-order: stroke fill;
+}
+
+@media (max-width: 1280px) {
+  .group__container {
+    left: 60px;
+    width: calc(100% - 288px);
+  }
+
+  .group__ripples {
+    left: 360px;
+    width: min(754px, calc(100% - 360px));
+    height: auto;
+  }
+
+  .group__mark-wrap {
+    left: 60px;
   }
 
   .group__network {
-    flex-wrap: wrap;
-    gap: 24px;
+    left: 360px;
+    width: calc(100% - 360px);
   }
 
-  .group__vertical-label {
+  .group__network-inner {
+    width: 100%;
+    max-width: 692px;
+    transform: scale(0.92);
+    transform-origin: left top;
+  }
+
+  .group__heading {
+    font-size: clamp(48px, 5.5vw, 79px);
+    line-height: 1.05;
+  }
+
+  .group__vertical-label span {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .group {
+    height: auto;
+    min-height: 710px;
+    padding-bottom: 48px;
+  }
+
+  .group__container {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    margin: 80px 60px 56px;
+    padding-top: 0;
+    box-sizing: border-box;
+  }
+
+  .group__ripples {
+    left: 50%;
+    top: 280px;
+    transform: translateX(-40%);
+    opacity: 0.7;
+  }
+
+  .group__copy {
+    position: relative;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .group__network {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+  }
+
+  .group__network-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin: 0;
+    transform: none;
+    height: auto;
+  }
+
+  .group__satellites--left,
+  .group__satellites--right {
+    margin-top: 0;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .group__hub {
+    order: -1;
+    width: min(226px, 100%);
+    height: auto;
+    min-height: 380px;
+  }
+
+  .group__mark-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 32px 0 0;
+  }
+
+  .group__sidebar .group__vertical-label {
+    display: none;
+  }
+
+  .group__bottom-bar {
+    top: auto;
+    bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .group__heading {
+    font-size: 42px;
+    line-height: 1.1;
+  }
+
+  .group__node-row {
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
+  }
+
+  .group__connector {
+    transform: rotate(90deg);
+  }
+
+  .group__sidebar {
     display: none;
   }
 }

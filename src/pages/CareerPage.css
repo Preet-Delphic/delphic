@@ -155,7 +155,7 @@
   position: relative;
   z-index: 3;
   height: 100%;
-  margin: 0 48px;
+  margin: 0;
   border: 8px solid #0048a0;
   overflow: hidden;
 }
@@ -181,7 +181,7 @@
   display: flex;
   gap: 64px;
   align-items: center;
-  padding: 64px 48px;
+  padding: 64px 0;
   background: #0048a0;
   max-width: none;
   margin: 0;
@@ -386,7 +386,7 @@
 /* ─── Join CTA ─── */
 .career-join {
   position: relative;
-  padding: 96px 48px 128px;
+  padding: 96px 0 128px;
   text-align: center;
   overflow: hidden;
 }

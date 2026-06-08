@@ -1,5 +1,4 @@
 import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
 import './PageLayout.css';
 
 type PageLayoutProps = {
@@ -11,7 +10,6 @@ export function PageLayout({ children }: PageLayoutProps) {
     <div className="page-layout">
       <Header variant="fixed" />
       <main className="page-layout__main">{children}</main>
-      <Footer />
     </div>
   );
 }

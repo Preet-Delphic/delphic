@@ -3,6 +3,9 @@
 .experts {
   position: relative;
   min-height: 707px;
+  margin-left: 60px;
+  margin-right: 60px;
+  width: auto;
   padding: 128px 0;
   overflow: hidden;
   box-sizing: border-box;
@@ -15,8 +18,8 @@
   grid-template-columns: repeat(12, 1fr);
   column-gap: 48px;
   align-items: end;
-  max-width: 1344px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .experts__intro {

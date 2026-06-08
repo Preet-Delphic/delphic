@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 522" fill="none" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="activities-hero-base" x1="720" y1="0" x2="720" y2="522" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00040F"/>
+      <stop offset="28%" stop-color="#001A45"/>
+      <stop offset="52%" stop-color="#0048A0"/>
+      <stop offset="72%" stop-color="#1A5FBE"/>
+      <stop offset="100%" stop-color="#3D7FD4"/>
+    </linearGradient>
+    <radialGradient id="activities-hero-glow-left" cx="0.08" cy="1.05" r="0.75" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FF8A5C" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#FF6B4A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF6B4A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="activities-hero-glow-right" cx="0.92" cy="1.02" r="0.7" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#C49BFF" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#9B6BFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9B6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="activities-hero-glow-center" cx="0.5" cy="1.08" r="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="activities-hero-glow-mid" cx="0.32" cy="0.88" r="0.45" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFD4A8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFD4A8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="activities-hero-streak" x1="0" y1="420" x2="1440" y2="522" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="522" fill="url(#activities-hero-base)"/>
+  <rect width="1440" height="522" fill="url(#activities-hero-glow-left)"/>
+  <rect width="1440" height="522" fill="url(#activities-hero-glow-right)"/>
+  <rect width="1440" height="522" fill="url(#activities-hero-glow-center)"/>
+  <rect width="1440" height="522" fill="url(#activities-hero-glow-mid)"/>
+  <rect width="1440" height="522" fill="url(#activities-hero-streak)"/>
+</svg>

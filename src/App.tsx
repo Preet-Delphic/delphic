@@ -4,6 +4,7 @@ import { CareerPage } from './pages/CareerPage';
 import { TeamPage } from './pages/TeamPage';
 import { ActivitiesPage } from './pages/ActivitiesPage';
 import { Chatbot } from './components/Chatbot';
+import { Footer } from './components/Footer';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/team" element={<TeamPage />} />
         <Route path="/activities" element={<ActivitiesPage />} />
       </Routes>
+      <Footer />
       <Chatbot />
     </BrowserRouter>
   );

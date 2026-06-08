@@ -1,13 +1,15 @@
+import { useState } from 'react';
+import { assets } from '../assets';
 import './WhyChooseSection.css';
 
 const reasons = [
   {
     title: 'Loyalty',
-    desc: '',
+    desc: 'Customer service that is not just the best, but legendary.',
   },
   {
     title: 'Reliability',
-    desc: '',
+    desc: 'Clients believe in us, not just believe us.',
   },
   {
     title: 'Efficiency',
@@ -15,39 +17,54 @@ const reasons = [
   },
   {
     title: 'Commitment',
-    desc: '',
+    desc: 'With our committed team, anything is possible.',
   },
-];
+] as const;
+
+const reasonNodeIds = ['1:1097', '1:1099', '1:1101', '1:1106'] as const;
 
 export function WhyChooseSection() {
-  return (
-    <section className="why-choose section">
-      <div className="why-choose__overlay" aria-hidden />
-      <div className="container why-choose__inner">
-        <div className="why-choose__header">
-          <div>
-            <p className="section-label section-label--sm">CASE STUDIES</p>
-            <h2 className="display-heading why-choose__heading">
-              Reasons To Work With US.
-            </h2>
-            <p className="body-text why-choose__intro">
-              At Delphic Global, we combine innovation, expertise and integrity
-              to deliver solutions that drive real business impact. Your Success
-              is our commitment.
-            </p>
-          </div>
-          <p className="outline-text why-choose__watermark" aria-hidden>
-            Why Choose US ?
-          </p>
-        </div>
+  const [activeIndex, setActiveIndex] = useState(2);
 
+  return (
+    <section className="why-choose section" data-node-id="1:1074">
+      <div className="why-choose__bg" aria-hidden>
+        <img
+          className="why-choose__bg-image"
+          src={assets.whyChoose.meshBackground}
+          alt=""
+        />
+      </div>
+      <div className="why-choose__overlay" aria-hidden data-node-id="1:1076" />
+
+      <div className="why-choose__inner">
         <ul className="why-choose__list">
-          {reasons.map((item) => (
-            <li key={item.title} className="why-choose__item">
-              <h3>{item.title}</h3>
-              {item.desc ? <p>{item.desc}</p> : null}
-            </li>
-          ))}
+          {reasons.map((item, index) => {
+            const isActive = activeIndex === index;
+
+            return (
+              <li
+                key={item.title}
+                className={`why-choose__item${isActive ? ' is-active' : ''}`}
+                data-node-id={reasonNodeIds[index]}
+                tabIndex={0}
+                onMouseEnter={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
+              >
+                <div className="why-choose__item-bg" aria-hidden />
+                <h3 className="why-choose__title">{item.title}</h3>
+                <div className="why-choose__detail">
+                  <img
+                    className="why-choose__sep"
+                    src={assets.whyChoose.itemSeparator}
+                    alt=""
+                    aria-hidden
+                  />
+                  <p className="why-choose__desc">{item.desc}</p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

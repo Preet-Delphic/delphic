@@ -1,0 +1,208 @@
+.reasons-intro {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  background: #ffffff;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.reasons-intro__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: 60px;
+  padding-right: 60px;
+  box-sizing: border-box;
+}
+
+.reasons-intro__header {
+  display: grid;
+  grid-template-columns: 448px 1fr;
+  column-gap: 48px;
+  min-height: 333px;
+  padding: 65px 0 48px;
+  box-sizing: border-box;
+}
+
+.reasons-intro__intro {
+  width: 448px;
+  max-width: 100%;
+}
+
+.reasons-intro__label {
+  margin: 0;
+  font-family: var(--font-industrial);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 16px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #0048a0;
+}
+
+.reasons-intro__heading {
+  margin: 24px 0 0;
+  font-family: var(--font-industrial);
+  font-size: 79px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 73px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #101010;
+  max-width: 448px;
+}
+
+.reasons-intro__heading > span {
+  display: block;
+}
+
+.reasons-intro__heading-line {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.reasons-intro__heading-accent {
+  color: #0048a0;
+}
+
+.reasons-intro__heading-mark {
+  display: block;
+  width: 48px;
+  height: 24px;
+  flex-shrink: 0;
+  margin: 0 0 0.12em;
+}
+
+.reasons-intro__desc {
+  margin: 24px 0 0;
+  max-width: 448px;
+  font-family: var(--font-clash);
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 22.75px;
+  letter-spacing: 1px;
+  color: rgba(16, 16, 16, 0.7);
+}
+
+/* Right decor — mirrors mission section mark + outline placement */
+.reasons-intro__decor {
+  position: relative;
+  min-height: 280px;
+  padding-bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.reasons-intro__decor .mission-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 64px;
+}
+
+.reasons-intro__watermark {
+  position: absolute;
+  right: 0;
+  bottom: 70px;
+  margin: 0;
+  padding-right: 4px;
+  width: max-content;
+  font-family: var(--font-industrial);
+  font-size: 130px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 110px;
+  letter-spacing: 2px;
+  text-align: right;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reasons-intro__watermark-text,
+.reasons-intro__watermark-mark {
+  display: inline;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(0, 72, 160, 0.35);
+  paint-order: stroke fill;
+}
+
+.reasons-intro__watermark-mark {
+  margin-left: 0.08em;
+}
+
+@media (max-width: 1200px) {
+  .reasons-intro__header {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reasons-intro__decor .mission-mark {
+    top: 0;
+    right: 0;
+    width: 56px;
+    height: 56px;
+  }
+
+  .reasons-intro__watermark {
+    font-size: clamp(56px, 9vw, 130px);
+    line-height: 0.85;
+  }
+}
+
+@media (max-width: 768px) {
+  .reasons-intro__inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .reasons-intro__header {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+    min-height: auto;
+    padding-bottom: 32px;
+  }
+
+  .reasons-intro__heading {
+    font-size: clamp(40px, 10vw, 79px);
+    line-height: 1.05;
+  }
+
+  .reasons-intro__decor {
+    min-height: 220px;
+    padding-bottom: 80px;
+    align-items: center;
+  }
+
+  .reasons-intro__decor .mission-mark {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+  }
+
+  .reasons-intro__watermark {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    font-size: clamp(36px, 8vw, 72px);
+    line-height: 1;
+    text-align: center;
+    white-space: normal;
+  }
+}

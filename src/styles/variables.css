@@ -20,7 +20,7 @@
   --font-body: var(--font-clash);
   --font-poppins: var(--font-nav);
 
-  --max-width: 1440px;
-  --section-padding-x: 48px;
+  --max-width: none;
+  --section-padding-x: 0;
   --section-padding-y: 128px;
 }
