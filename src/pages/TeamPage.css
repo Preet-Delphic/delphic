@@ -4,52 +4,74 @@
   overflow: hidden;
 }
 
-/* ─── Hero ─── */
+/* ─── Hero — Figma 1:4257 ─── */
 .team-hero {
   position: relative;
-  padding: 48px 0 0;
-  min-height: 307px;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-bottom: 40px;
+  box-sizing: border-box;
+}
+
+.team-hero__outer {
+  position: relative;
+  width: 100%;
+  padding: 48px;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .team-hero__bg {
   position: absolute;
-  inset: 0 0 auto;
-  height: 439px;
-  background: #0048a0;
+  inset: 0;
   z-index: 0;
+  pointer-events: none;
+  background-color: #0048a0;
+  background-image: url('/assets/activities/hero-gradient.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.team-hero__mark-wrap {
-  position: absolute;
-  top: 28px;
-  right: 36px;
-  z-index: 2;
-  transform: scale(1.5);
-  transform-origin: top right;
-}
-
-.team-hero__inner {
+.team-hero__card {
   position: relative;
   z-index: 1;
+  background: #ffffff;
   padding: 48px;
+  box-sizing: border-box;
+}
+
+.team-hero__layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.team-hero__copy {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 900px;
 }
 
 .team-hero__title {
-  margin: 0 0 4px;
-  padding: 24px;
-  background: #ffffff;
+  margin: 0 0 16px;
   font-family: var(--font-industrial);
   font-size: 52px;
   font-weight: 400;
+  line-height: 1;
   letter-spacing: -0.5px;
   text-transform: uppercase;
   color: #0048a0;
-  display: inline-block;
 }
 
 .team-hero__subtitle {
   margin: 0;
-  padding: 0 24px 24px;
   max-width: 724px;
   font-family: var(--font-industrial);
   font-size: clamp(24px, 3vw, 36px);
@@ -60,51 +82,133 @@
   color: rgba(16, 16, 16, 0.85);
 }
 
-.team-hero__subtitle span {
-  color: rgba(0, 72, 160, 0.85);
+.team-hero__subtitle-line {
+  display: block;
 }
 
-/* ─── Leadership ─── */
-.team-leaders {
+.team-hero__subtitle-line--impact {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.team-hero__impact {
+  color: #0048a0;
+}
+
+.team-hero__accent-mark {
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+  flex-shrink: 0;
+  margin: 0 0 0.12em;
+  vertical-align: baseline;
+}
+
+.team-hero__mark {
+  flex-shrink: 0;
+}
+
+.team-hero__mark .people-mark {
+  width: 160px;
+  height: 160px;
+  gap: 6.67px;
+}
+
+.team-hero__mark .people-mark__quad {
   background: #0048a0;
-  padding: 48px;
+}
+
+/* ─── Leadership — Figma 1:4281 ─── */
+.team-leaders {
   display: flex;
   flex-direction: column;
   gap: 48px;
+  width: 100%;
   max-width: none;
   margin: 0;
-  width: 100%;
+  padding: 48px;
+  background: #0048a0;
   box-sizing: border-box;
 }
 
 .team-leader {
   display: flex;
-  min-height: 420px;
+  align-items: stretch;
+  width: 100%;
 }
 
 .team-leader__photo {
-  flex: 0 0 auto;
-  background: #222222;
+  display: flex;
+  flex: 0 0 315px;
+  width: 315px;
+  min-height: 420px;
+  align-self: stretch;
+  flex-direction: column;
   overflow: hidden;
+  background: #222222;
 }
 
-.team-leader__photo img {
-  display: block;
-  width: 315px;
+.team-photo--leader {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 420px;
+  height: 100%;
+}
+
+.team-photo--leader .team-photo__frame {
+  position: relative;
+  width: 100%;
   height: 100%;
   min-height: 420px;
-  object-fit: cover;
-  filter: grayscale(100%);
+  overflow: hidden;
   border: 8px solid #ffffff;
+  background: #222222;
   box-sizing: border-box;
 }
 
+.team-leader--featured {
+  height: 420px;
+  min-height: 420px;
+}
+
+.team-leader--featured .team-leader__photo,
+.team-leader--featured .team-photo--leader,
+.team-leader--featured .team-photo--leader .team-photo__frame {
+  height: 420px;
+  min-height: 420px;
+}
+
+.team-photo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(100%);
+}
+
+.team-photo__img--contain {
+  object-fit: contain;
+}
+
+.team-photo__img--cover {
+  object-fit: cover;
+}
+
 .team-leader__body {
-  flex: 1;
-  background: #ffffff;
-  padding: 24px;
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.team-leader--featured .team-leader__body {
+  height: 100%;
 }
 
 .team-leader__body h2 {
@@ -112,6 +216,8 @@
   font-family: var(--font-clash);
   font-size: 24px;
   font-weight: 600;
+  line-height: normal;
+  letter-spacing: -0.5px;
   text-transform: uppercase;
   color: #0048a0;
 }
@@ -121,6 +227,7 @@
   font-family: var(--font-clash);
   font-size: 12px;
   font-weight: 700;
+  line-height: 16px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: rgba(0, 72, 160, 0.7);
@@ -135,7 +242,7 @@
 }
 
 .team-leader__bio {
-  flex: 1;
+  flex: 1 1 auto;
 }
 
 .team-leader__bio p {
@@ -148,6 +255,10 @@
   color: rgba(0, 72, 160, 0.85);
 }
 
+.team-leader__bio p:last-child {
+  margin-bottom: 0;
+}
+
 .team-card__arrow,
 .team-leader .team-card__arrow {
   display: inline-flex;
@@ -155,84 +266,133 @@
   justify-content: center;
   width: 32px;
   height: 32px;
+  margin-top: 12px;
+  padding: 8px;
   border-radius: 50%;
   background: #0048a0;
-  margin-top: 12px;
+  box-sizing: border-box;
 }
 
 .team-card__arrow img {
+  display: block;
+  width: 16px;
+  height: 16px;
   transform: rotate(90deg);
 }
 
-/* ─── Key members outline ─── */
+/* ─── Key members outline — Figma 1:4312 / 1:4407 ─── */
 .team-members__outline-wrap {
   position: relative;
-  height: 133px;
-  border-top: 17px solid #0048a0;
-  border-left: 17px solid #0048a0;
-  border-right: 17px solid #0048a0;
+  height: 150px;
   overflow: hidden;
+  background: #ffffff;
+  border-top: 17px solid #0048a0;
+  border-right: 17px solid #0048a0;
+  border-left: 17px solid #0048a0;
+  box-sizing: border-box;
 }
 
 .team-members__outline {
   position: absolute;
+  top: 60%;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
   margin: 0;
   font-family: var(--font-industrial);
   font-size: clamp(48px, 10vw, 140px);
+  font-weight: 400;
   line-height: 1;
+  letter-spacing: 0;
   text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1px #0048a0;
   white-space: nowrap;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px #0048a0;
+  paint-order: stroke fill;
   pointer-events: none;
+  transform: translate(-50%, -50%);
 }
 
-/* ─── Member grid ─── */
+/* ─── Member grid — Figma 1:4313 ─── */
 .team-members {
-  padding: 80px 0 24px;
+  background: #ffffff;
 }
 
 .team-members__grid {
-  display: grid;
-  grid-template-columns: 309px repeat(3, 1fr);
+  display: flex;
   gap: 36px;
-  align-items: start;
+  align-items: flex-start;
+  min-height: 660px;
+  padding: 80px 48px 24px;
+  box-sizing: border-box;
+}
+
+.team-members__col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.team-members__col--offset-0 {
+  flex: 0 0 309px;
+  width: 309px;
+}
+
+.team-members__col--offset-1 {
+  padding-top: 80px;
+}
+
+.team-members__col--offset-2 {
+  padding-top: 160px;
+}
+
+.team-members__col--offset-3 {
+  padding-top: 240px;
 }
 
 .team-card {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
-
-.team-card--offset-0 { margin-top: 0; }
-.team-card--offset-1 { margin-top: 80px; }
-.team-card--offset-2 { margin-top: 160px; }
-.team-card--offset-3 { margin-top: 240px; }
 
 .team-card__photo {
+  display: flex;
   height: 360px;
-  background: #222222;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
+  background: #222222;
 }
 
-.team-card__photo img {
+.team-photo--member {
+  position: relative;
   width: 100%;
   height: 100%;
+}
+
+.team-photo--member .team-photo__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.team-photo--member .team-photo__frame--contain .team-photo__img {
+  object-fit: contain;
+}
+
+.team-photo--member .team-photo__frame:not(.team-photo__frame--contain) .team-photo__img,
+.team-photo--member .team-photo__img--cover {
   object-fit: cover;
-  filter: grayscale(100%);
 }
 
 .team-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
   min-height: 220px;
   padding: 24px;
   background: #e6e6e4;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
+  box-sizing: border-box;
 }
 
 .team-card__body h3 {
@@ -240,6 +400,7 @@
   font-family: var(--font-clash);
   font-size: 20px;
   font-weight: 700;
+  line-height: 20px;
   text-transform: uppercase;
   color: #000000;
 }
@@ -249,6 +410,7 @@
   font-family: var(--font-clash);
   font-size: 12px;
   font-weight: 700;
+  line-height: 16px;
   text-transform: uppercase;
   color: rgba(0, 0, 0, 0.7);
 }
@@ -263,11 +425,19 @@
 
 .team-card__bio {
   margin: 0;
+}
+
+.team-card__bio p {
+  margin: 0;
   font-family: var(--font-clash);
   font-size: 14px;
   font-weight: 500;
   line-height: 19.25px;
   color: rgba(0, 0, 0, 0.85);
+}
+
+.team-card .team-card__arrow {
+  margin-top: 24px;
 }
 
 /* ─── Join ─── */
@@ -281,15 +451,17 @@
 
 .team-join__photo {
   flex: 0 0 504px;
-  height: 242px;
+  width: 504px;
+  height: 241.5px;
   overflow: hidden;
+  line-height: 0;
 }
 
 .team-join__photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%);
 }
 
 .team-join__copy {
@@ -328,15 +500,21 @@
     0 1px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* ─── Strength ─── */
+/* ─── Strength — Figma 1:4373 ─── */
+.team-strength-wrap {
+  padding: 0 96px 86px;
+  box-sizing: border-box;
+}
+
 .team-strength {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 48px;
+  width: 100%;
   padding: 48px;
-  margin-bottom: 86px;
   background: #f2f2f0;
+  box-sizing: border-box;
 }
 
 .team-strength__label {
@@ -351,7 +529,7 @@
 .team-strength__title {
   margin: 0 0 8px;
   font-family: var(--font-industrial);
-  font-size: clamp(48px, 6vw, 79px);
+  font-size: 79px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #000000;
@@ -376,7 +554,8 @@
 .team-strength__stats {
   display: flex;
   gap: 64px;
-  padding-right: 0;
+  padding-right: 48px;
+  flex-shrink: 0;
 }
 
 .team-strength__value {
@@ -412,29 +591,73 @@
 
 @media (max-width: 1200px) {
   .team-members__grid {
-    grid-template-columns: repeat(2, 1fr);
+    flex-wrap: wrap;
+    min-height: auto;
   }
 
-  .team-card--offset-1,
-  .team-card--offset-2,
-  .team-card--offset-3 {
-    margin-top: 0;
+  .team-members__col,
+  .team-members__col--offset-0 {
+    flex: 1 1 calc(50% - 18px);
+    width: auto;
+  }
+
+  .team-members__col--offset-1,
+  .team-members__col--offset-2,
+  .team-members__col--offset-3 {
+    padding-top: 0;
   }
 }
 
 @media (max-width: 900px) {
+  .team-hero__outer {
+    padding: 24px;
+  }
+
+  .team-hero__card {
+    padding: 32px 24px;
+  }
+
+  .team-hero__layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .team-hero__mark .people-mark {
+    width: 121px;
+    height: 121px;
+    gap: 5px;
+  }
+
   .team-leader {
     flex-direction: column;
   }
 
-  .team-leader__photo img {
-    width: 100%;
-    min-height: 320px;
+  .team-leader--featured {
+    height: auto;
+    min-height: 0;
+  }
+
+  .team-leader__photo {
+    flex: 0 0 280px;
+    width: 280px;
+    min-height: 360px;
+  }
+
+  .team-photo--leader,
+  .team-photo--leader .team-photo__frame {
+    min-height: 360px;
+  }
+
+  .team-leader--featured .team-leader__photo,
+  .team-leader--featured .team-photo--leader,
+  .team-leader--featured .team-photo--leader .team-photo__frame {
+    height: 360px;
+    min-height: 360px;
   }
 
   .team-join {
     flex-direction: column;
-    padding: 24px 0 48px;
+    padding: 24px 48px 48px;
   }
 
   .team-join__photo {
@@ -442,9 +665,17 @@
     width: 100%;
   }
 
+  .team-strength-wrap {
+    padding: 0 48px 64px;
+  }
+
   .team-strength {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .team-strength__title {
+    font-size: clamp(40px, 8vw, 79px);
   }
 
   .team-strength__stats {
@@ -454,7 +685,25 @@
 }
 
 @media (max-width: 640px) {
+  .team-join {
+    padding: 24px 24px 48px;
+  }
+
+  .team-strength-wrap {
+    padding: 0 24px 48px;
+  }
+
   .team-members__grid {
-    grid-template-columns: 1fr;
+    padding: 48px 24px 24px;
+  }
+
+  .team-members__col,
+  .team-members__col--offset-0 {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .team-leaders {
+    padding: 24px;
   }
 }
