@@ -159,79 +159,6 @@
   color: rgba(16, 16, 16, 0.7);
 }
 
-/* ─── Culture band ─── */
-.activities-culture {
-  position: relative;
-  padding-bottom: 72px;
-  overflow: hidden;
-}
-
-.activities-culture__blue {
-  position: absolute;
-  bottom: 628px;
-  left: 0;
-  right: 0;
-  height: 170px;
-  background: #0048a0;
-  z-index: 0;
-}
-
-.activities-culture__inner {
-  position: relative;
-  z-index: 1;
-  padding: 44px 0 24px;
-}
-
-.activities-culture__label {
-  margin: 0 0 24px;
-  font-family: var(--font-industrial);
-  font-size: 16px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.activities-culture__title {
-  margin: 0;
-  font-family: var(--font-industrial);
-  font-size: clamp(40px, 6vw, 87px);
-  line-height: 0.9;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.activities-culture__accent {
-  color: #101010;
-}
-
-.activities-culture__mosaic {
-  display: flex;
-  gap: 4px;
-  height: 501px;
-  padding: 0;
-}
-
-.activities-culture__tile {
-  flex: 1;
-  overflow: hidden;
-  position: relative;
-}
-
-.activities-culture__tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(100%) brightness(0.85);
-}
-
-.activities-culture__tile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.2);
-  pointer-events: none;
-}
-
 /* ─── Social media ─── */
 .activities-social {
   position: relative;
@@ -497,16 +424,6 @@
     width: 100%;
     max-width: 345px;
     align-self: flex-end;
-  }
-
-  .activities-culture__mosaic {
-    flex-wrap: wrap;
-    height: auto;
-  }
-
-  .activities-culture__tile {
-    flex: 1 1 calc(33% - 4px);
-    min-height: 200px;
   }
 
   .activities-social {

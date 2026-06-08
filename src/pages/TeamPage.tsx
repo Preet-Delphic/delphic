@@ -1,13 +1,43 @@
 import { Link } from 'react-router-dom';
+import { assets } from '../assets';
 import { PageLayout } from '../layouts/PageLayout';
+import { CultureBandSection } from '../components/CultureBandSection';
 import { PeopleWhiteMark } from '../components/PeopleWhiteMark';
 import './TeamPage.css';
 
 function ArrowBtn() {
   return (
     <span className="team-card__arrow" aria-hidden>
-      <img src="/assets/header/cta-arrow.svg" alt="" width={16} height={16} />
+      <img src={assets.teamPage.cardArrow} alt="" width={16} height={16} />
     </span>
+  );
+}
+
+function TeamPhoto({
+  src,
+  alt,
+  fit,
+  variant,
+}: {
+  src: string;
+  alt: string;
+  fit: 'contain' | 'cover';
+  variant: 'leader' | 'member';
+}) {
+  return (
+    <div className={`team-photo team-photo--${variant}`}>
+      <div
+        className={`team-photo__frame${
+          fit === 'contain' ? ' team-photo__frame--contain' : ''
+        }`}
+      >
+        <img
+          className={`team-photo__img team-photo__img--${fit}`}
+          src={src}
+          alt={alt}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -15,21 +45,26 @@ const LEADERS = [
   {
     name: 'Paras Gulati',
     role: 'Managing Director',
-    photo: '/assets/team/paras.png',
+    photo: assets.teamPage.paras,
+    photoFit: 'cover' as const,
+    featured: true,
     bio: [
       'Paras Gulati is the Managing Director and driving force behind a diversified business group spanning technology, infrastructure, finance, and natural resources. With a strong entrepreneurial mindset and a focus on scalable growth, he leads multiple ventures including Delphic Global, Zephyr Infrastructure & Builders, Acconcy Finance & Advisors, and Valterra Resources.',
-      'He brings a strategic blend of operational execution and forward-thinking leadership, enabling each vertical to grow independently while contributing to a unified vision. Under his leadership, the group has been built on core principles of quality, speed, and trust.',
+      'He brings a strategic blend of operational execution and forward-thinking leadership, enabling each vertical to grow independently while contributing to a unified vision. Under his leadership, the group has been built on core principles of quality, speed, and trust—whether delivering digital transformation solutions, developing modern residential spaces, structuring financial strategies, or managing resource-driven projects.',
       'Paras is known for identifying high-potential opportunities and converting them into sustainable business models. His approach emphasizes innovation, strong partnerships, and disciplined execution, ensuring long-term value creation across industries.',
+      'With a commitment to excellence and continuous growth, he is focused on establishing the group as a multi-sector leader, delivering impact at scale while maintaining the agility of a modern enterprise.',
     ],
   },
   {
     name: 'Biswajit Dey',
     role: 'Chief Executive Officer',
-    photo: '/assets/team/biswajit.png',
+    photo: assets.teamPage.biswajit,
+    photoFit: 'cover' as const,
+    featured: false,
     bio: [
-      'With over 23 years of extensive experience across diverse domains including IT, Banking, Fintech, Insurance, and Financial Services, Biswajit Dey serves as the Chief Executive Officer of Delphic Global, a premier technology firm specializing in Tech Solutions Services and Process Automation Solutions.',
-      'His professional journey is marked by a strong commitment to operational excellence, innovation, and strategic growth. Prior to leading Delphic Global, he built a solid foundation working with renowned industry leaders such as HSBC Global and Wipro Limited.',
-      'Biswajit holds a Dual MBA in Operations and Marketing and is a certified Six Sigma professional. He has successfully completed a Post Graduate Program in Artificial Intelligence from the University of Texas at Austin.',
+      'With over 23 years of extensive experience across diverse domains including IT, Banking, Fintech, Insurance, and Financial Services, Biswajit Dey serves as the Chief Executive Officer of Delphic Global, a premier technology firm specializing in Tech Solutions Services and Process Automation Solutions. His professional journey is marked by a strong commitment to operational excellence, innovation, and strategic growth. Prior to leading Delphic Global, he built a solid foundation working with renowned industry leaders such as HSBC Global and Wipro Limited, where he gained deep insights into global business operations and technology-driven transformation. He is also associated with RNC Valuecon LLP, a firm specializing in Financial Advisory, Corporate Finance, and Insurance, further strengthening his expertise in the financial services domain.',
+      'Biswajit holds a Dual MBA in Operations and Marketing and is a certified Six Sigma professional, reflecting his expertise in process optimization and quality management. Further strengthening his technological acumen, he has successfully completed a Post Graduate Program in Artificial Intelligence from the University of Texas at Austin.',
+      'With a forward-thinking mindset and a passion for leveraging cutting-edge technologies, he continues to drive Delphic Global towards sustained growth and industry leadership.',
     ],
   },
 ] as const;
@@ -38,30 +73,44 @@ const MEMBERS = [
   {
     name: 'Diksha Yadav',
     role: 'VP Human Resource',
-    photo: '/assets/team/diksha.png',
+    photo: assets.teamPage.diksha,
+    photoFit: 'contain' as const,
     offset: 0,
-    bio: 'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+    bio: [
+      'Visionary leader with 20+ years of',
+      'experience in business strategy,',
+      'technology, and digital innovation.',
+    ],
   },
   {
     name: 'Nikhil Yadav',
     role: 'HR Manager',
-    photo: '/assets/team/nikhil.png',
+    photo: assets.teamPage.nikhil,
+    photoFit: 'cover' as const,
     offset: 1,
-    bio: 'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+    bio: [
+      'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+    ],
   },
   {
     name: 'Garv Gulati',
     role: 'VP Operations',
-    photo: '/assets/team/garv.png',
+    photo: assets.teamPage.garv,
+    photoFit: 'cover' as const,
     offset: 2,
-    bio: 'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+    bio: [
+      'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+    ],
   },
   {
     name: 'Tanvi Saxena',
     role: 'Ast. Manager Sales & Operations',
-    photo: '/assets/team/tanvi.png',
+    photo: assets.teamPage.tanvi,
+    photoFit: 'cover' as const,
     offset: 3,
-    bio: 'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+    bio: [
+      'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+    ],
   },
 ] as const;
 
@@ -75,27 +124,53 @@ export function TeamPage() {
   return (
     <PageLayout>
       <div className="team frame" data-node-id="1:4256">
-        {/* Hero */}
-        <section className="team-hero">
-          <div className="team-hero__bg" aria-hidden />
-          <div className="team-hero__mark-wrap">
-            <PeopleWhiteMark />
-          </div>
-          <div className="team-hero__inner frame-inner">
-            <h1 className="team-hero__title">oUR tEAMS</h1>
-            <p className="team-hero__subtitle">
-              A TEAM OF THINKERS, BUILDERS, AND INNOVATORS DRIVEN BY PASSION
-              AND FOCUSED ON <span>IMPACT.</span>
-            </p>
+        {/* Hero — Figma 1:4257 */}
+        <section className="team-hero" data-node-id="1:4257">
+          <div className="team-hero__outer">
+            <div className="team-hero__bg" aria-hidden data-node-id="1:4258" />
+            <div className="team-hero__card" data-node-id="1:4260">
+              <div className="team-hero__layout">
+                <div className="team-hero__copy">
+                  <h1 className="team-hero__title">oUR tEAMS</h1>
+                  <p className="team-hero__subtitle">
+                    <span className="team-hero__subtitle-line">
+                      A TEAM OF THINKERS, BUILDERS, AND INNOVATORS DRIVEN BY
+                    </span>
+                    <span className="team-hero__subtitle-line team-hero__subtitle-line--impact">
+                      PASSION AND FOCUSED ON{' '}
+                      <span className="team-hero__impact">IMPACT.</span>
+                      <img
+                        className="team-hero__accent-mark"
+                        src={assets.expertise.headingAccent}
+                        alt=""
+                        width={48}
+                        height={24}
+                      />
+                    </span>
+                  </p>
+                </div>
+                <div className="team-hero__mark" data-node-id="1:4265">
+                  <PeopleWhiteMark />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Leadership */}
-        <section className="team-leaders frame-inner">
+        {/* Leadership — Figma 1:4281 */}
+        <section className="team-leaders" data-node-id="1:4281">
           {LEADERS.map((leader) => (
-            <article key={leader.name} className="team-leader">
+            <article
+              key={leader.name}
+              className={`team-leader${leader.featured ? ' team-leader--featured' : ''}`}
+            >
               <div className="team-leader__photo">
-                <img src={leader.photo} alt={leader.name} />
+                <TeamPhoto
+                  src={leader.photo}
+                  alt={leader.name}
+                  fit={leader.photoFit}
+                  variant="leader"
+                />
               </div>
               <div className="team-leader__body">
                 <h2>{leader.name}</h2>
@@ -103,7 +178,7 @@ export function TeamPage() {
                 <span className="team-leader__divider" aria-hidden />
                 <div className="team-leader__bio">
                   {leader.bio.map((p) => (
-                    <p key={p.slice(0, 40)}>{p}</p>
+                    <p key={p.slice(0, 48)}>{p}</p>
                   ))}
                 </div>
                 <ArrowBtn />
@@ -112,39 +187,50 @@ export function TeamPage() {
           ))}
         </section>
 
-        {/* Key team members outline + grid */}
-        <div className="team-members__outline-wrap">
-          <h2 className="team-members__outline" aria-hidden>
+        {/* Key team members — Figma 1:4312 / 1:4313 */}
+        <div className="team-members__outline-wrap" data-node-id="1:4312">
+          <h2 className="team-members__outline" aria-hidden data-node-id="1:4407">
             kEY team members
           </h2>
         </div>
 
-        <section className="team-members">
-          <div className="team-members__grid frame-inner">
+        <section className="team-members" data-node-id="1:4313">
+          <div className="team-members__grid">
             {MEMBERS.map((member) => (
-              <article
+              <div
                 key={member.name}
-                className={`team-card team-card--offset-${member.offset}`}
+                className={`team-members__col team-members__col--offset-${member.offset}`}
               >
-                <div className="team-card__photo">
-                  <img src={member.photo} alt={member.name} />
-                </div>
-                <div className="team-card__body">
-                  <h3>{member.name}</h3>
-                  <p className="team-card__role">{member.role}</p>
-                  <span className="team-card__divider" aria-hidden />
-                  <p className="team-card__bio">{member.bio}</p>
-                  <ArrowBtn />
-                </div>
-              </article>
+                <article className="team-card">
+                  <div className="team-card__photo">
+                    <TeamPhoto
+                      src={member.photo}
+                      alt={member.name}
+                      fit={member.photoFit}
+                      variant="member"
+                    />
+                  </div>
+                  <div className="team-card__body">
+                    <h3>{member.name}</h3>
+                    <p className="team-card__role">{member.role}</p>
+                    <span className="team-card__divider" aria-hidden />
+                    <div className="team-card__bio">
+                      {member.bio.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                    </div>
+                    <ArrowBtn />
+                  </div>
+                </article>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* Join CTA */}
-        <section className="team-join frame-inner">
-          <div className="team-join__photo">
-            <img src="/assets/career/team-banner.png" alt="Delphic team" />
+        {/* Join CTA — Figma 1:4363 */}
+        <section className="team-join frame-inner" data-node-id="1:4363">
+          <div className="team-join__photo" data-node-id="1:4364">
+            <img src={assets.teamPage.joinPhoto} alt="Delphic team" />
           </div>
           <div className="team-join__copy">
             <p>
@@ -158,31 +244,35 @@ export function TeamPage() {
           </div>
         </section>
 
-        {/* Strength stats */}
-        <section className="team-strength frame-inner">
-          <div className="team-strength__copy">
-            <p className="team-strength__label">OUR STRENGTH</p>
-            <h2 className="team-strength__title">
-              stronger <span>IMPACT.</span>
-            </h2>
-            <p className="team-strength__desc">
-              Different Backgrounds, One Shared Mission. Maximum Impact.
-            </p>
-          </div>
-          <div className="team-strength__stats">
-            {STRENGTH_STATS.map((stat) => (
-              <div key={stat.value} className="team-strength__stat">
-                <p className="team-strength__value">{stat.value}</p>
-                <p className="team-strength__stat-label">
-                  {stat.label.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </p>
-                <span className="team-strength__bar" aria-hidden />
-              </div>
-            ))}
+        {/* Strength stats — Figma 1:4373 */}
+        <section className="team-strength-wrap frame-inner" data-node-id="1:4373">
+          <div className="team-strength" data-node-id="1:4374">
+            <div className="team-strength__copy">
+              <p className="team-strength__label">OUR STRENGTH</p>
+              <h2 className="team-strength__title">
+                stronger <span>IMPACT.</span>
+              </h2>
+              <p className="team-strength__desc">
+                Different Backgrounds, One Shared Mission. Maximum Impact.
+              </p>
+            </div>
+            <div className="team-strength__stats">
+              {STRENGTH_STATS.map((stat) => (
+                <div key={stat.value} className="team-strength__stat">
+                  <p className="team-strength__value">{stat.value}</p>
+                  <p className="team-strength__stat-label">
+                    {stat.label.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </p>
+                  <span className="team-strength__bar" aria-hidden />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
+
+        <CultureBandSection />
       </div>
     </PageLayout>
   );

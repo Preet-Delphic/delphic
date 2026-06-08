@@ -1,14 +1,6 @@
 import { PageLayout } from '../layouts/PageLayout';
+import { CultureBandSection } from '../components/CultureBandSection';
 import './ActivitiesPage.css';
-
-const CULTURE_PHOTOS = [
-  '/assets/activities/culture-1.png',
-  '/assets/activities/culture-2.png',
-  '/assets/activities/culture-3.png',
-  '/assets/activities/culture-4.png',
-  '/assets/activities/culture-5.png',
-  '/assets/activities/culture-6.png',
-];
 
 const REELS = [
   '/assets/activities/reel-1.jpg',
@@ -107,23 +99,7 @@ export function ActivitiesPage() {
         </section>
 
         {/* Work hard culture band */}
-        <section className="activities-culture">
-          <div className="activities-culture__blue" aria-hidden />
-          <div className="activities-culture__inner frame-inner">
-            <p className="activities-culture__label">Delphic Culture</p>
-            <h2 className="activities-culture__title">
-              Work Hard, Have Fun, Grow{' '}
-              <span className="activities-culture__accent">Together</span>
-            </h2>
-          </div>
-          <div className="activities-culture__mosaic">
-            {CULTURE_PHOTOS.map((src, i) => (
-              <div key={src} className="activities-culture__tile">
-                <img src={src} alt="" loading={i > 2 ? 'lazy' : 'eager'} />
-              </div>
-            ))}
-          </div>
-        </section>
+        <CultureBandSection />
 
         {/* Social media */}
         <section className="activities-social frame-inner">
