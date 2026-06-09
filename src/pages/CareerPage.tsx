@@ -33,7 +33,16 @@ export function CareerPage() {
         {/* Hero — Figma 1:4017 */}
         <section className="career-hero" data-node-id="1:4017">
           <div className="career-hero__outer">
-            <div className="career-hero__bg" aria-hidden />
+            <div className="career-hero__bg" aria-hidden>
+              <video
+                className="career-hero__bg-video"
+                src="/assets/hero/hero-bg.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            </div>
             <div className="career-hero__card">
               <div className="career-hero__layout">
                 <div className="career-hero__copy">
@@ -131,10 +140,13 @@ export function CareerPage() {
         {/* Application form — Figma 1:4087 */}
         <section className="career-form" id="career-form" data-node-id="1:4087">
           <div className="career-form__scene">
-            <img
+            <video
               className="career-form__bg"
-              src={assets.career.form.background}
-              alt=""
+              src="/assets/hero/hero-bg.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
               aria-hidden
               data-node-id="1:4088"
             />

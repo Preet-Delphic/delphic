@@ -7,6 +7,24 @@ const SOCIAL_LINKS = [
   { href: 'https://facebook.com/delphicglobal', icon: assets.activities.socialFacebook, label: 'Facebook' },
 ] as const;
 
+function ReelPlayIcon() {
+  return (
+    <svg
+      className="social-media__play-icon"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden
+    >
+      <path
+        d="M8 5.033C8 2.723 10.534 1.264 12.597 2.385L21.409 9.353C21.889 9.608 22.291 9.99 22.571 10.456C22.851 10.922 23 11.456 23 12C23 12.544 22.851 13.078 22.571 13.544C22.291 14.01 21.889 14.392 21.409 14.647L12.597 21.614C10.534 22.737 8 21.277 8 18.968V5.033Z"
+        fill="#101010"
+      />
+    </svg>
+  );
+}
+
 type SocialMediaSectionProps = {
   inset?: 48 | 96;
 };
@@ -69,18 +87,22 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
         </div>
 
         <div className="social-media__reels" data-node-id="1:2636">
-          {assets.activities.reels.map((src) => (
-            <div key={src} className="social-media__reel">
-              <img src={src} alt="" />
-              <span className="social-media__play" aria-hidden>
-                <img
-                  src={assets.activities.playIcon}
-                  alt=""
-                  width={24}
-                  height={24}
-                />
+          {assets.activities.reels.map((src, index) => (
+            <button
+              key={src}
+              type="button"
+              className="social-media__reel"
+              aria-label={`Play Instagram reel ${index + 1}`}
+            >
+              <span className="social-media__reel-media">
+                <img className="social-media__reel-img" src={src} alt="" />
               </span>
-            </div>
+              <span className="social-media__play" aria-hidden>
+                <span className="social-media__play-circle">
+                  <ReelPlayIcon />
+                </span>
+              </span>
+            </button>
           ))}
         </div>
       </div>

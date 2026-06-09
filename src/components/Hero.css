@@ -12,6 +12,7 @@
   box-sizing: border-box;
 }
 
+
 /* ─── Building (1:548) — in front of Global pill border ─── */
 .hero__building {
   position: absolute;
@@ -65,7 +66,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  z-index: 12;
+  z-index: 5;
 }
 
 /* Title row (1:532) */
@@ -95,32 +96,40 @@
   pointer-events: none;
 }
 
-/* Global pill border (Figma 1:530) — hero-level, under building */
+/* Global pill border (Figma 1:530) — hero root level, z-index 4 so building (z-10) covers right half */
 .hero__global-pill {
-  position: absolute;
-  left: 701px;
-  top: 201px;
-  width: 739px;
-  height: 75px;
-  border: 1px solid #0048a0;
-  border-radius: 88px;
-  background: #ffffff;
-  z-index: 4;
-  pointer-events: none;
+  display: none; /* pill is drawn via ::before on hero__global-block */
 }
 
-/* Global label (Figma 1:534) — x:522 y:128, 168×72, Architype Renner Demi */
+/* Global label (Figma 1:534) — aligned to x-height of "c" in Delphic wordmark */
 .hero__global-block {
   position: absolute;
-  left: 522px;
-  top: 80px;
-  width: 168px;
-  height: 72px;
+  left: 496px;
+  top: 163px;
+  transform: translateY(-50%);
+  width: auto;
+  height: 80px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 32px;
   box-sizing: border-box;
+  pointer-events: none;
+  z-index: 13;
+}
+
+/* Pill border drawn behind the "Global" text */
+.hero__global-block::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 800px;
+  height: 100%;
+  border: 1.5px solid rgba(0, 72, 160, 0.4);
+  border-radius: 88px;
+  background: rgba(235, 243, 255, 0.5);
+  z-index: -1;
   pointer-events: none;
 }
 
@@ -132,7 +141,7 @@
   font-style: normal;
   font-weight: 600;
   font-synthesis: none;
-  line-height: normal;
+  line-height: 1;
   color: rgba(16, 16, 16, 0.7);
   white-space: nowrap;
   text-align: left;
@@ -193,10 +202,7 @@
   text-decoration: none;
   box-sizing: border-box;
   cursor: pointer;
-  transition:
-    background-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.2s ease;
+  transition: var(--transition-interactive);
 }
 
 .hero__btn-primary-text {
@@ -208,7 +214,7 @@
   color: #ffffff;
   text-align: center;
   white-space: nowrap;
-  transition: color 0.25s ease;
+  transition: var(--transition-interactive);
 }
 
 .hero__btn-primary-icon {
@@ -222,7 +228,7 @@
   width: 23.781px;
   height: 24px;
   flex-shrink: 0;
-  transition: transform 0.25s ease;
+  transition: opacity var(--transition-duration) var(--transition-ease-in-out);
 }
 
 .hero__btn-primary:hover {
@@ -235,7 +241,7 @@
 }
 
 .hero__btn-primary:hover .hero__btn-primary-icon img {
-  transform: translate(2px, -2px);
+  opacity: 0.85;
 }
 
 .hero__btn-primary:active {
@@ -268,8 +274,7 @@
   }
 
   .hero__global-pill {
-    left: 48.68%;
-    width: min(739px, calc(100% - 48.68%));
+    left: 48%;
   }
 }
 
@@ -308,9 +313,13 @@
   }
 
   .hero__global-block {
-    position: static;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
     width: auto;
     height: auto;
+    padding-left: 0;
     margin-top: 8px;
     align-items: center;
   }

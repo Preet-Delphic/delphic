@@ -19,30 +19,29 @@
   z-index: 1;
 }
 
-/* 1:1485 — ribbon gradient wave */
-.group__ribbon {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 814px;
-  height: 715px;
-  max-width: 56.5%;
-  object-fit: cover;
-  object-position: left top;
-  pointer-events: none;
-  z-index: 0;
+/* ── Double concentric circles behind the Delphic hub ── */
+.group__bg::before,
+.group__bg::after {
+  display: none;
 }
 
-/* 1:1489 — integration ripples (section coords: left 466, top 155.27) */
-.group__ripples {
+/* ── Background video — rotated vertical, right side, low opacity ── */
+.group__video-bg {
   position: absolute;
-  left: 466px;
-  top: 155.27px;
-  width: 754px;
-  height: 549px;
-  max-width: calc(100% - 466px);
+  left: 100px;
+  top: 50%;
+  width: 710px;   /* section height becomes the video width after rotation */
+  height: auto;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center center;
+  z-index: 0;
   pointer-events: none;
-  z-index: 1;
+  opacity: 0.10;
+}
+
+/* Overlay not needed */
+.group__video-overlay {
+  display: none;
 }
 
 /* 1:1617 — bottom bar connects into right sidebar rail */
@@ -133,203 +132,27 @@
   color: rgba(16, 16, 16, 0.7);
 }
 
-/* 1:1500 — network diagram */
+/* 1:1500 — network diagram replaced with Container.png */
 .group__network {
   position: absolute;
-  left: 484px;
-  top: 0;
-  width: 698px;
-  height: 508px;
+  left: 380px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 720px;
+  height: auto;
   z-index: 2;
-}
-
-/* 1:1501 */
-.group__network-inner {
-  position: relative;
-  margin: 48px 0 0 3px;
-  width: 692px;
-  height: 446px;
   display: flex;
-  align-items: flex-start;
-}
-
-/* 1:1502 — left satellites */
-.group__satellites--left {
-  width: 228px;
-  margin-top: 128px;
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-  flex-shrink: 0;
-}
-
-/* 1:1539 — right satellites */
-.group__satellites--right {
-  width: 238px;
-  margin-top: 123px;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  flex-shrink: 0;
-}
-
-.group__node-row {
-  display: flex;
-  align-items: center;
-  height: 82px;
-}
-
-/* Logo cards — Background+Border+Shadow */
-.group__card {
-  background: #ffffff;
-  border: 1px solid rgba(0, 72, 160, 0.15);
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  display: flex;
+  
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
 
-.group__card--left {
-  width: 180px;
-  height: 82px;
-}
-
-.group__card--right {
-  width: 190px;
-  height: 82px;
-}
-
-.group__card img {
-  max-width: calc(100% - 24px);
-  max-height: 56px;
-  width: auto;
+.group__container-img {
+  width: 100%;
   height: auto;
   object-fit: contain;
-}
-
-/* Connectors — 1:1508, 1:1515, 1:1541, 1:1570 */
-.group__connector {
-  display: flex;
-  align-items: center;
-  width: 48px;
-  height: 8px;
-  flex-shrink: 0;
-}
-
-.group__connector-line {
-  width: 40px;
-  height: 2px;
-  background: #0048a0;
-  flex-shrink: 0;
-}
-
-.group__connector-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #0048a0;
-  flex-shrink: 0;
-}
-
-/* 1:1519 — center hub */
-.group__hub {
-  width: 226px;
-  height: 446px;
-  flex-shrink: 0;
-  background: #ffffff;
-  border: 1px solid rgba(0, 72, 160, 0.15);
-  border-radius: 14px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-  box-sizing: border-box;
-}
-
-.group__hub-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 25px 37px;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-/* 1:1521 */
-.group__hub-logo {
-  width: 150px;
-  height: 60px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.group__hub-bars-wrap {
-  position: relative;
-  width: 152px;
-  height: 57px;
-  margin: 56px 0 48px;
-  flex-shrink: 0;
-}
-
-.group__hub-bars {
-  position: absolute;
-  top: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 9px;
-  height: 57px;
-}
-
-.group__hub-bars--right {
-  right: 0;
-}
-
-.group__hub-bars--left {
-  left: 0;
-}
-
-.group__hub-bar {
-  width: 3px;
-  background: rgba(0, 72, 160, 0.18);
-  border-radius: 2px;
-}
-
-/* 1:1534 — Gulati Industries block */
-.group__gi {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: auto;
-  width: 152px;
-}
-
-.group__gi-logo {
-  width: 95px;
-  height: 95px;
-  object-fit: contain;
-}
-
-.group__gi-text {
-  margin: 10px 0 0;
-  text-align: center;
-}
-
-.group__gi-text span {
+  margin-left: 250px;
   display: block;
-  font-family: var(--font-clash);
-  font-weight: 600;
-  color: #101010;
-}
-
-.group__gi-text span:first-child {
-  font-size: 16px;
-  line-height: 16px;
-}
-
-.group__gi-text span:last-child {
-  margin-top: 11px;
-  font-size: 18px;
-  line-height: 16px;
 }
 
 /* 1:1610 — bottom-left mark (same shape as People section, blue on white) */
@@ -355,7 +178,7 @@
 .group__sidebar {
   position: absolute;
   right: 0;
-  top: 40px;
+  top:0px;
   bottom: 0;
   width: 168px;
   height: auto;
@@ -366,12 +189,14 @@
   justify-content: center;
   overflow: hidden;
   pointer-events: none;
+  /* margin: 100px; */
 }
 
 /* 1:1616 — vertical outline label inside blue rail */
 .group__vertical-label {
   position: absolute;
   inset: 0;
+    /* margin-top: -220px; */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -391,6 +216,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: transparent;
+
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1.5px #ffffff;
   paint-order: stroke fill;
@@ -402,26 +228,14 @@
     width: calc(100% - 288px);
   }
 
-  .group__ripples {
-    left: 360px;
-    width: min(754px, calc(100% - 360px));
-    height: auto;
-  }
-
   .group__mark-wrap {
     left: 60px;
   }
 
   .group__network {
-    left: 360px;
-    width: calc(100% - 360px);
-  }
-
-  .group__network-inner {
-    width: 100%;
-    max-width: 692px;
-    transform: scale(0.92);
-    transform-origin: left top;
+    left: 320px;
+    width: calc(100% - 380px);
+    
   }
 
   .group__heading {
@@ -452,13 +266,6 @@
     box-sizing: border-box;
   }
 
-  .group__ripples {
-    left: 50%;
-    top: 280px;
-    transform: translateX(-40%);
-    opacity: 0.7;
-  }
-
   .group__copy {
     position: relative;
     width: 100%;
@@ -469,31 +276,10 @@
     position: relative;
     left: auto;
     top: auto;
-    width: 100%;
-    height: auto;
-  }
-
-  .group__network-inner {
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    margin: 0;
     transform: none;
-    height: auto;
-  }
-
-  .group__satellites--left,
-  .group__satellites--right {
-    margin-top: 0;
     width: 100%;
-    max-width: 320px;
-  }
-
-  .group__hub {
-    order: -1;
-    width: min(226px, 100%);
     height: auto;
-    min-height: 380px;
+    
   }
 
   .group__mark-wrap {
@@ -517,16 +303,6 @@
   .group__heading {
     font-size: 42px;
     line-height: 1.1;
-  }
-
-  .group__node-row {
-    flex-direction: column;
-    height: auto;
-    gap: 8px;
-  }
-
-  .group__connector {
-    transform: rotate(90deg);
   }
 
   .group__sidebar {

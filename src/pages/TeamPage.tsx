@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assets } from '../assets';
 import { PageLayout } from '../layouts/PageLayout';
@@ -26,8 +27,14 @@ function TeamPhoto({
   fit: 'contain' | 'cover';
   variant: 'leader' | 'member';
 }) {
+  const [hovered, setHovered] = useState(false);
+
   return (
-    <div className={`team-photo team-photo--${variant}`}>
+    <div
+      className={`team-photo team-photo--${variant}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
       <div
         className={`team-photo__frame${
           fit === 'contain' ? ' team-photo__frame--contain' : ''
@@ -37,6 +44,7 @@ function TeamPhoto({
           className={`team-photo__img team-photo__img--${fit}`}
           src={src}
           alt={alt}
+          style={{ filter: hovered ? 'grayscale(0%)' : 'grayscale(100%)' }}
         />
       </div>
     </div>
@@ -129,7 +137,16 @@ export function TeamPage() {
         {/* Hero — Figma 1:4257 */}
         <section className="team-hero" data-node-id="1:4257">
           <div className="team-hero__outer">
-            <div className="team-hero__bg" aria-hidden data-node-id="1:4258" />
+            <div className="team-hero__bg" aria-hidden data-node-id="1:4258">
+              <video
+                className="team-hero__bg-video"
+                src="/assets/hero/hero-bg.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            </div>
             <div className="team-hero__card" data-node-id="1:4260">
               <div className="team-hero__layout">
                 <div className="team-hero__copy">

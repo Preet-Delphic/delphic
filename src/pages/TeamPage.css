@@ -30,10 +30,17 @@
   z-index: 0;
   pointer-events: none;
   background-color: #0048a0;
-  background-image: url('/assets/activities/hero-gradient.svg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.team-hero__bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
 }
 
 .team-hero__card {
@@ -361,6 +368,7 @@
   justify-content: center;
   overflow: hidden;
   background: #222222;
+  cursor: pointer;
 }
 
 .team-photo--member {

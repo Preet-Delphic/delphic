@@ -23,4 +23,18 @@
   --max-width: none;
   --section-padding-x: 0;
   --section-padding-y: 128px;
+
+  /* Smooth transitions — site-wide */
+  --transition-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-ease-in-out: ease-in-out;
+  --transition-duration: 0.45s;
+  --transition-duration-slow: 0.55s;
+  --transition-interactive:
+    color var(--transition-duration) var(--transition-ease-in-out),
+    background-color var(--transition-duration) var(--transition-ease-in-out),
+    border-color var(--transition-duration) var(--transition-ease-in-out),
+    opacity var(--transition-duration) var(--transition-ease-in-out),
+    box-shadow var(--transition-duration) var(--transition-ease);
+  --transition-filter: filter var(--transition-duration-slow) var(--transition-ease-in-out);
+  --transition-layout: flex-grow var(--transition-duration-slow) var(--transition-ease);
 }

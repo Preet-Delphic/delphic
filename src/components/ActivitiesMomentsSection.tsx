@@ -84,7 +84,14 @@ export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectio
 
       <div className="moments-section__stage">
         <div className="moments-section__bg" aria-hidden>
-          <img src={assets.activities.momentsBg} alt="" data-node-id="1:2656" />
+          <video
+            src="/assets/hero/hero-bg.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            data-node-id="1:2656"
+          />
           <div className="moments-section__gradient" data-node-id="1:2657" />
         </div>
 

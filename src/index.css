@@ -1,6 +1,7 @@
 @import './styles/variables.css';
 @import './styles/typography.css';
 @import './styles/frame.css';
+@import './styles/transitions.css';
 
 *,
 *::before,
@@ -133,7 +134,7 @@ ul {
   font-style: normal;
   font-size: 16px;
   line-height: 24px;
-  transition: opacity 0.2s;
+  transition: var(--transition-interactive);
 }
 
 .btn-primary:hover {
@@ -156,7 +157,7 @@ ul {
   font-weight: 500;
   font-style: normal;
   font-size: 18px;
-  transition: background 0.2s, color 0.2s;
+  transition: var(--transition-interactive);
 }
 
 .btn-outline:hover {

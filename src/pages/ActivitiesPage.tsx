@@ -11,7 +11,16 @@ export function ActivitiesPage() {
         {/* Hero — Figma 1:2572 */}
         <section className="activities-hero" data-node-id="1:2572">
           <div className="activities-hero__outer" data-node-id="1:2573">
-            <div className="activities-hero__bg" aria-hidden />
+            <div className="activities-hero__bg" aria-hidden>
+              <video
+                className="activities-hero__bg-video"
+                src="/assets/hero/hero-bg.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            </div>
             <div className="activities-hero__card" data-node-id="1:2575">
               <div className="activities-hero__layout" data-node-id="1:2576">
                 <div className="activities-hero__copy" data-node-id="1:2577">

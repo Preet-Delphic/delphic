@@ -107,7 +107,6 @@
 
 .moments-section__stage {
   position: relative;
-  min-height: 680px;
   padding: 0 0 80px;
   overflow: hidden;
 }
@@ -118,7 +117,8 @@
   z-index: 0;
 }
 
-.moments-section__bg img {
+.moments-section__bg img,
+.moments-section__bg video {
   display: block;
   width: 100%;
   height: 100%;

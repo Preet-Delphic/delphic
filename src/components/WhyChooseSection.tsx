@@ -29,10 +29,13 @@ export function WhyChooseSection() {
   return (
     <section className="why-choose section" data-node-id="1:1074">
       <div className="why-choose__bg" aria-hidden>
-        <img
+        <video
           className="why-choose__bg-image"
-          src={assets.whyChoose.meshBackground}
-          alt=""
+          src="/assets/hero/hero1-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
         />
       </div>
       <div className="why-choose__overlay" aria-hidden data-node-id="1:1076" />

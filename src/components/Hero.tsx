@@ -9,7 +9,7 @@ export function Hero() {
 
       <HeroSideScroll />
 
-      {/* Pill behind building — must not live inside hero__content (stacking context) */}
+      {/* Pill at hero root — z-index 4, building is z-index 10, so building covers right half */}
       <div className="hero__global-pill" aria-hidden data-node-id="1:530" />
 
       <div className="hero__building" data-node-id="1:548">
@@ -38,7 +38,9 @@ export function Hero() {
             />
           </div>
 
-          <div className="hero__global-block" data-node-id="1:534">
+          {/* Pill border behind Global text */}
+
+          <div className="hero__global-block " data-node-id="1:534">
             <p className="hero__global">Global</p>
           </div>
         </div>

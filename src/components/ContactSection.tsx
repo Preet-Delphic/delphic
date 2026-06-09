@@ -45,10 +45,13 @@ export function ContactSection() {
   return (
     <section className="contact frame" id="contact" data-node-id="1:1178">
       <div className="contact__scene">
-        <img
+        <video
           className="contact__bg-image"
-          src={assets.contact.formBackground}
-          alt=""
+          src="/assets/hero/hero-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
           aria-hidden
           data-node-id="1:1179"
         />

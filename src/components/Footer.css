@@ -72,6 +72,7 @@
   color: #ffffff;
   text-decoration: none;
   box-sizing: border-box;
+  transition: var(--transition-interactive);
 }
 
 .footer__cta-btn:hover {
@@ -202,6 +203,7 @@
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   max-width: 265px;
+  transition: var(--transition-interactive);
 }
 
 .footer__contact-list a:hover {
@@ -230,6 +232,7 @@
   color: #ffffff;
   text-decoration: none;
   white-space: nowrap;
+  transition: var(--transition-interactive);
 }
 
 .footer__nav a:hover {
@@ -292,6 +295,7 @@
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   white-space: nowrap;
+  transition: var(--transition-interactive);
 }
 
 .footer__legal a:hover {
@@ -308,6 +312,11 @@
 .footer__social a {
   display: block;
   line-height: 0;
+  transition: var(--transition-interactive);
+}
+
+.footer__social a:hover {
+  opacity: 0.85;
 }
 
 .footer__social img {

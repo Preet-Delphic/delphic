@@ -77,34 +77,19 @@ export function PeopleSection() {
                 className={`people__photo${photo.bordered ? ' people__photo--bordered' : ''}`}
                 data-node-id={`1:${606 + index}`}
               >
-                <div className="people__photo-scale">
-                  <div className="people__photo-crop">
-                    <img
-                      className="people__photo-img people__photo-img--muted"
-                      src={photo.src}
-                      alt=""
-                      style={{
-                        width: photo.crop.width,
-                        height: photo.crop.height,
-                        left: photo.crop.left,
-                        top: photo.crop.top,
-                      }}
-                    />
-                    <img
-                      className="people__photo-img people__photo-img--color"
-                      src={photo.colorSrc}
-                      alt=""
-                      style={{
-                        width: photo.crop.width,
-                        height: photo.crop.height,
-                        left: photo.crop.left,
-                        top: photo.crop.top,
-                      }}
-                    />
-                  </div>
+                <div className="people__photo-crop">
+                  <img
+                    className="people__photo-img"
+                    src={photo.colorSrc}
+                    alt=""
+                    style={{
+                      width: photo.crop.width,
+                      height: photo.crop.height,
+                      left: photo.crop.left,
+                      top: photo.crop.top,
+                    }}
+                  />
                 </div>
-                <div className="people__photo-saturation" aria-hidden />
-                <div className="people__photo-overlay" aria-hidden />
               </div>
             ))}
           </div>
