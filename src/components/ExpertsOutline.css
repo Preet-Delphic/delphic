@@ -6,6 +6,8 @@
   overflow: visible;
   pointer-events: none;
   user-select: none;
+  margin-left: 7rem;
+
 }
 
 .experts-outline__text {

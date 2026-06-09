@@ -46,10 +46,27 @@
   position: relative;
 }
 
+.industries__intro .section-label {
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: #0048a0;
+}
+
 .industries__heading {
+  font-family: 'Industrial Gothic Single Std', var(--font-industrial);
+  font-weight: 400;
+  font-style: normal;
   font-size: 60px;
   line-height: 60px;
   letter-spacing: 2px;
+  text-transform: uppercase;
+  vertical-align: middle;
   margin-bottom: 24px;
 }
 
@@ -58,9 +75,14 @@
 }
 
 .industries__desc {
-  color: var(--color-text);
-  letter-spacing: 1px;
+  font-family: 'Clash Display', var(--font-clash);
   font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 1px;
+  vertical-align: middle;
+  color: #101010;
 }
 
 .industries__mark {
@@ -143,6 +165,26 @@
   .industries__grid {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 1366px) and (min-width: 1201px) {
+  .industries__intro {
+    flex-basis: 292px;
+  }
+
+  .industries__heading {
+    font-size: 56px;
+    line-height: 54px;
+  }
+
+  .industries__desc {
+    max-width: 292px;
+  }
+
+  .industries__mark {
+    left: 28px;
+    top: 354px;
   }
 }
 

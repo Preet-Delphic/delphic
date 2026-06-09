@@ -63,9 +63,9 @@ ul {
 }
 
 .section-label {
-  font-family: var(--font-industrial);
-  font-size: 24px;
-  font-weight: 400;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
   font-style: normal;
   letter-spacing: 1.4px;
   text-transform: uppercase;
@@ -81,9 +81,9 @@ ul {
 }
 
 .section-label--xs {
-  font-size: 15px;
-  letter-spacing: 1.2px;
-  line-height: 16px;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  line-height: 20px;
 }
 
 .display-heading {

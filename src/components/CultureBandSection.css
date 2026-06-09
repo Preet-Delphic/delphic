@@ -37,10 +37,12 @@
 
 .culture-band__label {
   margin: 0 0 24px;
-  font-family: var(--font-industrial);
+  font-family: 'Industrial Gothic Single Std', var(--font-industrial);
+  font-weight: 400;
+  font-style: normal;
   font-size: 16px;
   line-height: 16px;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   color: #ffffff;
 }

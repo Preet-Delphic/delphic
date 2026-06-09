@@ -21,7 +21,7 @@ export function GroupSection() {
 
         <div className="group__container" data-node-id="1:1486">
           <div className="group__copy" data-node-id="1:1493">
-            <p className="group__label" data-node-id="1:1495">
+            <p className="section-label" data-node-id="1:1495">
               Part Of Gulati Groups
             </p>
             <h2 className="group__heading" data-node-id="1:1496">

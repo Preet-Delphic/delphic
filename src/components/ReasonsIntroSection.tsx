@@ -8,7 +8,7 @@ export function ReasonsIntroSection() {
       <div className="reasons-intro__inner">
         <div className="reasons-intro__header">
           <div className="reasons-intro__intro">
-            <p className="reasons-intro__label">CASE STUDIES</p>
+            <p className="section-label">CASE STUDIES</p>
             <h2 className="reasons-intro__heading">
               <span>REASONS TO</span>
               <span className="reasons-intro__heading-line">

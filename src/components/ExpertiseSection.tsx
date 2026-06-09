@@ -39,7 +39,7 @@ export function ExpertiseSection() {
 
       <div className="expertise__inner">
         <div className="expertise__intro" data-node-id="1:1003">
-          <p className="expertise__label" data-node-id="1:1006">
+          <p className="section-label" data-node-id="1:1006">
             OUR EXPERTISE
           </p>
           <h2 className="expertise__heading" data-node-id="1:1008">

@@ -62,7 +62,7 @@ export function ContactSection() {
         <div className="contact__inner">
           <div className="contact__intro-row" data-node-id="1:1252">
             <div className="contact__intro" data-node-id="1:1253">
-              <p className="contact__label" data-node-id="1:1256">
+              <p className="section-label" data-node-id="1:1256">
                 Contact US
               </p>
               <h2 className="contact__heading" data-node-id="1:1257">

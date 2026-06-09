@@ -22,7 +22,7 @@ export function OfficesSection() {
       <div className="offices__inner">
         <div className="offices__grid">
           <div className="offices__intro" data-node-id="1:3834">
-            <p className="offices__label" data-node-id="1:3837">
+            <p className="section-label" data-node-id="1:3837">
               Welcome To our space
             </p>
 

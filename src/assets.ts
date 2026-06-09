@@ -33,6 +33,7 @@ export const assets = {
   caseStudies: {
     patientPlatform: `${base}/case-studies/patient-platform.jpg`,
     omnichannelPlatform: `${base}/case-studies/omnichannel-platform.jpg`,
+    watermark: `${base}/case-studies/case-studies-watermark.svg`,
     arrow: `${base}/case-studies/arrow.svg`,
   },
   group: {

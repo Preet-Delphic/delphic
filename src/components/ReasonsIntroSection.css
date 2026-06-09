@@ -36,8 +36,8 @@
 
 .reasons-intro__label {
   margin: 0;
-  font-family: var(--font-industrial);
-  font-size: 14px;
+  font-family: 'Industrial Gothic Single Std', var(--font-industrial);
+  font-size: 16px;
   font-weight: 400;
   font-style: normal;
   line-height: 16px;
@@ -160,6 +160,35 @@
   .reasons-intro__watermark {
     font-size: clamp(56px, 9vw, 130px);
     line-height: 0.85;
+  }
+}
+
+@media (max-width: 1366px) and (min-width: 769px) {
+  .reasons-intro__intro {
+    margin-left: -24px;
+    width: 360px;
+  }
+
+  .reasons-intro__label {
+    font-size: 16px;
+    line-height: 16px;
+    letter-spacing: 1.4px;
+  }
+
+  .reasons-intro__heading {
+    margin-top: 18px;
+    max-width: 360px;
+    font-size: 64px;
+    line-height: 59px;
+    letter-spacing: 1.6px;
+  }
+
+  .reasons-intro__desc {
+    margin-top: 20px;
+    max-width: 360px;
+    font-size: 15px;
+    line-height: 18px;
+    letter-spacing: 1px;
   }
 }
 

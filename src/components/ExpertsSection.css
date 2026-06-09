@@ -24,18 +24,32 @@
 
 .experts__intro {
   grid-column: 1 / span 4;
-  padding-top: 44px;
+  padding-top: 36px;
   padding-bottom: 11px;
+}
+
+.experts__intro .section-label {
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  margin-bottom: 24px;
 }
 
 .experts__heading {
   font-size: 87px;
-  line-height: 78px;
+  line-height: 0.88;
   letter-spacing: 0;
+  margin: 0;
 }
 
 .experts__heading span {
   display: block;
+  line-height: inherit;
 }
 
 .experts__desc {
@@ -54,9 +68,10 @@
 /* Figma 1:634 — full width above cards (886px = 3 columns + gaps) */
 .experts__outline-wrap {
   position: absolute;
-  top: -80px;
-  left: 0;
-  width: 100%;
+  top: -116px;
+  left: -2px;
+  right: 0;
+  width: auto;
   height: 200px;
   z-index: 0;
   overflow: visible;

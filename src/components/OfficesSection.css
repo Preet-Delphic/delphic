@@ -76,11 +76,11 @@
 
 .offices__label {
   margin: 0 0 24px;
-  font-family: var(--font-industrial);
-  font-size: 14px;
+  font-family: 'Industrial Gothic Single Std', var(--font-industrial);
+  font-size: 16px;
   font-weight: 400;
   font-style: normal;
-  line-height: 20px;
+  line-height: 16px;
   letter-spacing: 1.4px;
   text-transform: uppercase;
   color: #0048a0;
@@ -208,6 +208,35 @@
     right: 60px;
     font-size: clamp(72px, 14vw, 160px);
     line-height: 1;
+  }
+}
+
+@media (max-width: 1366px) and (min-width: 1101px) {
+  .offices__intro {
+    margin-left: -40px;
+    max-width: 392px;
+  }
+
+  .offices__label {
+    margin-bottom: 18px;
+    font-size: 16px;
+    line-height: 16px;
+    letter-spacing: 1.4px;
+  }
+
+  .offices__heading {
+    max-width: 392px;
+    font-size: 64px;
+    line-height: 59px;
+    letter-spacing: 1.6px;
+  }
+
+  .offices__desc {
+    margin-top: 18px;
+    max-width: 392px;
+    font-size: 15px;
+    line-height: 18px;
+    letter-spacing: 0;
   }
 }
 
