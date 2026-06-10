@@ -63,11 +63,12 @@
   font-weight: 400;
   font-style: normal;
   font-size: 60px;
-  line-height: 60px;
-  letter-spacing: 2px;
   text-transform: uppercase;
   vertical-align: middle;
   margin-bottom: 24px;
+    line-height: 70px;
+letter-spacing: -2px;
+
 }
 
 .industries__heading span {

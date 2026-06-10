@@ -66,12 +66,51 @@
   align-items: start;
   min-height: 456px;
   margin-top: 70px;
+  transition: grid-template-columns 420ms ease, gap 420ms ease;
 }
 
 .offices__intro {
   max-width: 467px;
   padding: 8px 0 24px;
   box-sizing: border-box;
+  animation: officesFadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.offices__intro--exit {
+  animation: officesFadeOut 600ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes officesFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes officesFadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes officesFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .offices__label {
@@ -90,11 +129,11 @@
   margin: 0;
   max-width: 467px;
   font-family: var(--font-industrial);
-  font-size: 79px;
+  font-size: 83px;
   font-weight: 400;
   font-style: normal;
   line-height: 73px;
-  letter-spacing: 2px;
+  letter-spacing: -2px;
   text-transform: uppercase;
   color: #101010;
 }
@@ -151,6 +190,7 @@
   position: absolute;
   width: 20px;
   height: 20px;
+  padding: 0;
   border: 1px solid #ffffff;
   border-radius: 9999px;
   background: #ffffff;
@@ -158,7 +198,9 @@
     0 0 8px rgba(0, 56, 255, 0.4),
     0 1px 3px rgba(0, 0, 0, 0.1);
   transform: translate(-50%, -50%);
-  pointer-events: none;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 2;
 }
 
 .offices__pin::after {
@@ -171,6 +213,176 @@
   border-radius: 9999px;
   background: #0048a0;
   transform: translate(-50%, -50%);
+}
+
+.offices__pin:hover,
+.offices__pin:focus-visible,
+.offices__pin--active {
+  box-shadow:
+    0 0 0 10px rgba(0, 72, 160, 0.12),
+    0 0 22px rgba(0, 56, 255, 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.offices__pin-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  min-width: 132px;
+  padding: 8px 12px 9px;
+  border: 1px solid rgba(0, 72, 160, 0.12);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 72, 160, 0.18);
+  color: #101010;
+  font-family: var(--font-clash);
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.offices__pin-tooltip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border-right: 1px solid rgba(0, 72, 160, 0.12);
+  border-bottom: 1px solid rgba(0, 72, 160, 0.12);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.offices__pin-tooltip strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0048a0;
+  white-space: nowrap;
+}
+
+.offices__pin-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offices__pin-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgba(16, 16, 16, 0.62);
+  white-space: nowrap;
+}
+
+.offices__pin-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #0048a0;
+}
+
+.offices__pin:hover .offices__pin-tooltip,
+.offices__pin:focus-visible .offices__pin-tooltip,
+.offices__pin--active .offices__pin-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.offices--details {
+  min-height: 680px;
+}
+
+.offices--details .offices__top-bar {
+  display: none;
+}
+
+.offices--details .offices__bottom-bar {
+  height: 40px;
+}
+
+.offices--details .offices__inner {
+  padding: 76px 0 80px;
+}
+
+.offices--details .offices__grid {
+  grid-template-columns: minmax(0, 1fr) minmax(560px, 872px);
+  gap: 40px;
+  align-items: center;
+  min-height: 526px;
+  margin-top: 0;
+}
+
+.offices--details .offices__map-wrap {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  justify-self: stretch;
+  align-self: center;
+}
+
+.offices__details {
+  min-height: 526px;
+  padding: 48px 64px;
+  border-radius: 16px 0 0 16px;
+  background: #0048a0;
+  color: #ffffff;
+  box-sizing: border-box;
+  overflow-y: auto;
+  animation: officesFadeIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.offices__detail {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.offices__detail + .offices__detail {
+  margin-top: 32px;
+}
+
+.offices__detail-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.offices__detail h3 {
+  margin: 0;
+  font-family: var(--font-industrial);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.offices__detail h3 span {
+  color: #000000;
+}
+
+.offices__detail p {
+  margin: 12px 0 0;
+  max-width: 660px;
+  font-family: var(--font-clash);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 @media (max-width: 1100px) {
@@ -209,6 +421,33 @@
     font-size: clamp(72px, 14vw, 160px);
     line-height: 1;
   }
+
+  .offices--details .offices__inner {
+    padding: 96px 24px 120px;
+  }
+
+  .offices--details .offices__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .offices__details {
+    min-height: 0;
+    padding: 36px 28px;
+    border-radius: 16px;
+  }
+
+  .offices__detail + .offices__detail {
+    margin-top: 24px;
+  }
+
+  .offices__detail h3 {
+    font-size: clamp(30px, 6vw, 40px);
+  }
+
+  .offices__detail p {
+    font-size: 17px;
+  }
 }
 
 @media (max-width: 1366px) and (min-width: 1101px) {
@@ -227,8 +466,8 @@
   .offices__heading {
     max-width: 392px;
     font-size: 64px;
-    line-height: 59px;
-    letter-spacing: 1.6px;
+    line-height: 73px;
+    letter-spacing: 2px;
   }
 
   .offices__desc {
@@ -256,11 +495,12 @@
 
   .offices__heading {
     font-size: clamp(40px, 10vw, 79px);
-    line-height: 1.05;
+    line-height: 73px;
+    letter-spacing: 2px;
   }
 
   .offices__heading-line {
-    line-height: 1.05;
+    line-height: 73px;
   }
 
   .offices__watermark {

@@ -60,6 +60,9 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   vertical-align: middle;
+    line-height: 73px;
+letter-spacing: -2px;
+
 }
 
 .case-studies__heading span {
@@ -69,6 +72,10 @@
 .case-studies__heading-accent {
   display: inline !important;
   color: var(--color-primary);
+    line-height: 73px;
+letter-spacing: -2px;
+
+
 }
 
 .case-studies__desc {
@@ -413,29 +420,5 @@
 
   .case-studies__project-stats {
     display: none;
-0px;
-  }
-
-  .case-studies__project-content {
-    width: min(402.59px, 78%);
-    max-width: none;
-    height: 416px;
-    padding: 64px 32px 40px;
-  }
-
-  .case-studies__project-img,
-  .case-studies__project-shade {
-    inset: 2px;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
- 416px;
-    padding: 64px 32px 40px;
-  }
-
-  .case-studies__project-img,
-  .case-studies__project-shade {
-    inset: 2px;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
   }
 }

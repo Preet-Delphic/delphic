@@ -141,6 +141,9 @@
 
 .footer__tagline-line--dark {
   color: #212121;
+  letter-spacing: -1px;
+  line-height: 73px;
+
 }
 
 .footer__tagline-white {

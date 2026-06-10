@@ -93,10 +93,19 @@ ul {
   text-transform: uppercase;
   line-height: 1;
   color: var(--color-text);
+ 
+
+  
+ 
+
+
+   
+
 }
 
 .display-heading .accent {
   color: var(--color-primary);
+  
 }
 
 .outline-text {

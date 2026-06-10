@@ -101,6 +101,9 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #101010;
+    line-height: 73px;
+letter-spacing: -2px;
+
 }
 
 .group__heading span {

@@ -1,9 +1,9 @@
 import './HeroSideScroll.css';
 
-/** Rotated slot height ≈ horizontal text width at 100px Industrial Gothic */
+/** Rotated slot height tuned to keep the vertical marquee compact. */
 const WORDS = [
-  { label: 'TRUST', span: 220 },
-  { label: 'INNOVATION', span: 480 },
+  { label: 'TRUST', span: 180 },
+  { label: 'INNOVATION', span: 410 },
   { label: 'CREATE', span: 260 },
 ] as const;
 

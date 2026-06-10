@@ -6,7 +6,7 @@ export function MissionSection() {
     <section className="mission frame" id="about" data-node-id="1:572">
       <div className="mission__container" data-node-id="1:573">
         <div className="mission__col mission__col--text" data-node-id="1:574">
-          <p className="mission__label" data-node-id="1:577">
+          <p className="section-label" data-node-id="1:577">
             OUR MISSION
           </p>
 
