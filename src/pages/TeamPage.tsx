@@ -1,50 +1,80 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { assets } from '../assets';
-import { PageLayout } from '../layouts/PageLayout';
-import { CultureBandSection } from '../components/CultureBandSection';
-import { ActivitiesMomentsSection } from '../components/ActivitiesMomentsSection';
-import { SocialMediaSection } from '../components/SocialMediaSection';
-import { PeopleWhiteMark } from '../components/PeopleWhiteMark';
-import './TeamPage.css';
+import { Link } from "react-router-dom";
+import { assets } from "../assets";
+import { PageLayout } from "../layouts/PageLayout";
+import { PeopleWhiteMark } from "../components/PeopleWhiteMark";
+import "./TeamPage.css";
+
+const SOCIAL_LINKS = [
+  {
+    href: "https://twitter.com/delphicglobal",
+    icon: assets.activities.socialTwitter,
+    label: "X",
+  },
+  {
+    href: "https://linkedin.com/company/delphicglobal",
+    icon: assets.activities.socialLinkedin,
+    label: "LinkedIn",
+  },
+  {
+    href: "https://facebook.com/delphicglobal",
+    icon: assets.activities.socialFacebook,
+    label: "Facebook",
+  },
+] as const;
 
 function ArrowBtn() {
   return (
-    <span className="team-card__arrow" aria-hidden>
-      <img src={assets.teamPage.cardArrow} alt="" width={16} height={16} />
+    <span className="team-card__social" tabIndex={0}>
+      <span className="team-card__arrow" aria-hidden>
+        <img src="/assets/header/cta-arrow.svg" alt="" width={16} height={16} />
+      </span>
+      <span className="team-card__social-icons">
+        {SOCIAL_LINKS.map((social) => (
+          <a
+            key={social.label}
+            href={social.href}
+            aria-label={social.label}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img src={social.icon} alt="" width={18} height={18} />
+          </a>
+        ))}
+      </span>
     </span>
   );
 }
 
 function TeamPhoto({
   src,
+  hoverSrc,
   alt,
   fit,
   variant,
 }: {
   src: string;
+  hoverSrc: string;
   alt: string;
-  fit: 'contain' | 'cover';
-  variant: 'leader' | 'member';
+  fit: "contain" | "cover";
+  variant: "leader" | "member";
 }) {
-  const [hovered, setHovered] = useState(false);
-
   return (
-    <div
-      className={`team-photo team-photo--${variant}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
+    <div className={`team-photo team-photo--${variant}`}>
       <div
         className={`team-photo__frame${
-          fit === 'contain' ? ' team-photo__frame--contain' : ''
+          fit === "contain" ? " team-photo__frame--contain" : ""
         }`}
       >
         <img
-          className={`team-photo__img team-photo__img--${fit}`}
+          className={`team-photo__img team-photo__img--base team-photo__img--${fit}`}
           src={src}
           alt={alt}
-          style={{ filter: hovered ? 'grayscale(0%)' : 'grayscale(100%)' }}
+        />
+        <img
+          className={`team-photo__img team-photo__img--hover team-photo__img--${fit}`}
+          src={hoverSrc}
+          alt=""
+          aria-hidden="true"
         />
       </div>
     </div>
@@ -53,81 +83,87 @@ function TeamPhoto({
 
 const LEADERS = [
   {
-    name: 'Paras Gulati',
-    role: 'Managing Director',
+    name: "Paras Gulati",
+    role: "Managing Director",
     photo: assets.teamPage.paras,
-    photoFit: 'cover' as const,
+    hoverPhoto: assets.teamPage.parasColor,
+    photoFit: "cover" as const,
     featured: true,
     bio: [
-      'Paras Gulati is the Managing Director and driving force behind a diversified business group spanning technology, infrastructure, finance, and natural resources. With a strong entrepreneurial mindset and a focus on scalable growth, he leads multiple ventures including Delphic Global, Zephyr Infrastructure & Builders, Acconcy Finance & Advisors, and Valterra Resources.',
-      'He brings a strategic blend of operational execution and forward-thinking leadership, enabling each vertical to grow independently while contributing to a unified vision. Under his leadership, the group has been built on core principles of quality, speed, and trust—whether delivering digital transformation solutions, developing modern residential spaces, structuring financial strategies, or managing resource-driven projects.',
-      'Paras is known for identifying high-potential opportunities and converting them into sustainable business models. His approach emphasizes innovation, strong partnerships, and disciplined execution, ensuring long-term value creation across industries.',
-      'With a commitment to excellence and continuous growth, he is focused on establishing the group as a multi-sector leader, delivering impact at scale while maintaining the agility of a modern enterprise.',
+      "Paras Gulati is the Managing Director and driving force behind a diversified business group spanning technology, infrastructure, finance, and natural resources. With a strong entrepreneurial mindset and a focus on scalable growth, he leads multiple ventures including Delphic Global, Zephyr Infrastructure & Builders, Acconcy Finance & Advisors, and Valterra Resources.",
+      "He brings a strategic blend of operational execution and forward-thinking leadership, enabling each vertical to grow independently while contributing to a unified vision. Under his leadership, the group has been built on core principles of quality, speed, and trust—whether delivering digital transformation solutions, developing modern residential spaces, structuring financial strategies, or managing resource-driven projects.",
+      "Paras is known for identifying high-potential opportunities and converting them into sustainable business models. His approach emphasizes innovation, strong partnerships, and disciplined execution, ensuring long-term value creation across industries.",
+      "With a commitment to excellence and continuous growth, he is focused on establishing the group as a multi-sector leader, delivering impact at scale while maintaining the agility of a modern enterprise.",
     ],
   },
   {
-    name: 'Biswajit Dey',
-    role: 'Chief Executive Officer',
+    name: "Biswajit Dey",
+    role: "Chief Executive Officer",
     photo: assets.teamPage.biswajit,
-    photoFit: 'cover' as const,
+    hoverPhoto: assets.teamPage.biswajitColor,
+    photoFit: "cover" as const,
     featured: false,
     bio: [
-      'With over 23 years of extensive experience across diverse domains including IT, Banking, Fintech, Insurance, and Financial Services, Biswajit Dey serves as the Chief Executive Officer of Delphic Global, a premier technology firm specializing in Tech Solutions Services and Process Automation Solutions. His professional journey is marked by a strong commitment to operational excellence, innovation, and strategic growth. Prior to leading Delphic Global, he built a solid foundation working with renowned industry leaders such as HSBC Global and Wipro Limited, where he gained deep insights into global business operations and technology-driven transformation. He is also associated with RNC Valuecon LLP, a firm specializing in Financial Advisory, Corporate Finance, and Insurance, further strengthening his expertise in the financial services domain.',
-      'Biswajit holds a Dual MBA in Operations and Marketing and is a certified Six Sigma professional, reflecting his expertise in process optimization and quality management. Further strengthening his technological acumen, he has successfully completed a Post Graduate Program in Artificial Intelligence from the University of Texas at Austin.',
-      'With a forward-thinking mindset and a passion for leveraging cutting-edge technologies, he continues to drive Delphic Global towards sustained growth and industry leadership.',
+      "With over 23 years of extensive experience across diverse domains including IT, Banking, Fintech, Insurance, and Financial Services, Biswajit Dey serves as the Chief Executive Officer of Delphic Global, a premier technology firm specializing in Tech Solutions Services and Process Automation Solutions. His professional journey is marked by a strong commitment to operational excellence, innovation, and strategic growth. Prior to leading Delphic Global, he built a solid foundation working with renowned industry leaders such as HSBC Global and Wipro Limited, where he gained deep insights into global business operations and technology-driven transformation. He is also associated with RNC Valuecon LLP, a firm specializing in Financial Advisory, Corporate Finance, and Insurance, further strengthening his expertise in the financial services domain.",
+      "Biswajit holds a Dual MBA in Operations and Marketing and is a certified Six Sigma professional, reflecting his expertise in process optimization and quality management. Further strengthening his technological acumen, he has successfully completed a Post Graduate Program in Artificial Intelligence from the University of Texas at Austin.",
+      "With a forward-thinking mindset and a passion for leveraging cutting-edge technologies, he continues to drive Delphic Global towards sustained growth and industry leadership.",
     ],
   },
 ] as const;
 
 const MEMBERS = [
   {
-    name: 'Diksha Yadav',
-    role: 'VP Human Resource',
+    name: "Diksha Yadav",
+    role: "VP Human Resource",
     photo: assets.teamPage.diksha,
-    photoFit: 'contain' as const,
+    hoverPhoto: assets.teamPage.dikshaColor,
+    photoFit: "contain" as const,
     offset: 0,
     bio: [
-      'Visionary leader with 20+ years of',
-      'experience in business strategy,',
-      'technology, and digital innovation.',
+      "Visionary leader with 20+ years of",
+      "experience in business strategy,",
+      "technology, and digital innovation.",
     ],
   },
   {
-    name: 'Nikhil Yadav',
-    role: 'HR Manager',
+    name: "Nikhil Yadav",
+    role: "HR Manager",
     photo: assets.teamPage.nikhil,
-    photoFit: 'cover' as const,
+    hoverPhoto: assets.teamPage.nikhilColor,
+    photoFit: "cover" as const,
     offset: 1,
     bio: [
-      'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+      "Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.",
     ],
   },
   {
-    name: 'Garv Gulati',
-    role: 'VP Operations',
+    name: "Garv Gulati",
+    role: "VP Operations",
     photo: assets.teamPage.garv,
-    photoFit: 'cover' as const,
+    hoverPhoto: assets.teamPage.garvColor,
+    photoFit: "cover" as const,
     offset: 2,
     bio: [
-      'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+      "Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.",
     ],
   },
   {
-    name: 'Tanvi Saxena',
-    role: 'Ast. Manager Sales & Operations',
+    name: "Tanvi Saxena",
+    role: "Ast. Manager Sales & Operations",
     photo: assets.teamPage.tanvi,
-    photoFit: 'cover' as const,
+    hoverPhoto: assets.teamPage.tanviColor,
+    photoFit: "cover" as const,
     offset: 3,
     bio: [
-      'Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.',
+      "Visionary leader with 20+ years of experience in business strategy, technology, and digital innovation.",
     ],
   },
 ] as const;
 
 const STRENGTH_STATS = [
-  { value: '50+', label: ['TEAM MEMBERS'] },
-  { value: '10+', label: ['YEARS OF COMBINED', 'EXPERIENCE'] },
-  { value: '100+', label: ['PROJECTS DELIVERED', 'SUCCESSFULLY'] },
+  { value: "50+", label: ["TEAM MEMBERS"] },
+  { value: "10+", label: ["YEARS OF COMBINED", "EXPERIENCE"] },
+  { value: "100+", label: ["PROJECTS DELIVERED", "SUCCESSFULLY"] },
 ] as const;
 
 export function TeamPage() {
@@ -156,7 +192,7 @@ export function TeamPage() {
                       A TEAM OF THINKERS, BUILDERS, AND INNOVATORS DRIVEN BY
                     </span>
                     <span className="team-hero__subtitle-line team-hero__subtitle-line--impact">
-                      PASSION AND FOCUSED ON{' '}
+                      PASSION AND FOCUSED ON{" "}
                       <span className="team-hero__impact">IMPACT.</span>
                       <img
                         className="team-hero__accent-mark"
@@ -172,6 +208,12 @@ export function TeamPage() {
                   <PeopleWhiteMark />
                 </div>
               </div>
+              <div className="team-hero__branding">
+                <div className="team-hero__branding-text">
+                  <span className="team-hero__branding-main">Delphic</span>
+                  <span className="team-hero__branding-global">Global</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -181,11 +223,12 @@ export function TeamPage() {
           {LEADERS.map((leader) => (
             <article
               key={leader.name}
-              className={`team-leader${leader.featured ? ' team-leader--featured' : ''}`}
+              className={`team-leader${leader.featured ? " team-leader--featured" : ""}`}
             >
               <div className="team-leader__photo">
                 <TeamPhoto
                   src={leader.photo}
+                  hoverSrc={leader.hoverPhoto}
                   alt={leader.name}
                   fit={leader.photoFit}
                   variant="leader"
@@ -206,9 +249,25 @@ export function TeamPage() {
           ))}
         </section>
 
+        {/* Get In Touch CTA — Team Page */}
+        <section className="team-get-in-touch" data-node-id="1:4311">
+          <div className="team-get-in-touch__inner">
+            <a href="/#contact" className="team-get-in-touch__btn">
+              <span className="team-get-in-touch__btn-text">Get In Touch</span>
+              <span className="team-get-in-touch__btn-icon">
+                <img src="/assets/header/cta-arrow.svg" alt="" width={24} height={24} />
+              </span>
+            </a>
+          </div>
+        </section>
+
         {/* Key team members — Figma 1:4312 / 1:4313 */}
         <div className="team-members__outline-wrap" data-node-id="1:4312">
-          <h2 className="team-members__outline" aria-hidden data-node-id="1:4407">
+          <h2
+            className="team-members__outline"
+            aria-hidden
+            data-node-id="1:4407"
+          >
             kEY team members
           </h2>
         </div>
@@ -224,6 +283,7 @@ export function TeamPage() {
                   <div className="team-card__photo">
                     <TeamPhoto
                       src={member.photo}
+                      hoverSrc={member.hoverPhoto}
                       alt={member.name}
                       fit={member.photoFit}
                       variant="member"
@@ -258,13 +318,21 @@ export function TeamPage() {
             </p>
             <Link to="/career" className="team-join__btn">
               Join US
-              <img src="/assets/header/cta-arrow.svg" alt="" width={24} height={24} />
+              <img
+                src="/assets/header/cta-arrow.svg"
+                alt=""
+                width={24}
+                height={24}
+              />
             </Link>
           </div>
         </section>
 
         {/* Strength stats — Figma 1:4373 */}
-        <section className="team-strength-wrap frame-inner" data-node-id="1:4373">
+        <section
+          className="team-strength-wrap frame-inner"
+          data-node-id="1:4373"
+        >
           <div className="team-strength" data-node-id="1:4374">
             <div className="team-strength__copy">
               <p className="team-strength__label">OUR STRENGTH</p>
@@ -291,11 +359,7 @@ export function TeamPage() {
           </div>
         </section>
 
-        <CultureBandSection inset={96} />
-
-        <SocialMediaSection inset={96} />
-
-        <ActivitiesMomentsSection inset={96} />
+        
       </div>
     </PageLayout>
   );

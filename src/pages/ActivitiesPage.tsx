@@ -4,6 +4,12 @@ import { CultureBandSection } from '../components/CultureBandSection';
 import { SocialMediaSection } from '../components/SocialMediaSection';
 import './ActivitiesPage.css';
 
+const HERO_IMAGES = [
+  '/assets/activities/culture-1.png',
+  '/assets/activities/activity-1.png',
+  '/assets/activities/activity-3.png',
+] as const;
+
 export function ActivitiesPage() {
   return (
     <PageLayout>
@@ -44,14 +50,21 @@ export function ActivitiesPage() {
                   </p>
                 </div>
                 <div className="activities-hero__aside" data-node-id="1:2581">
-                  <div className="activities-hero__shapes" aria-hidden data-node-id="1:2587">
-                    <div className="activities-hero__shape activities-hero__shape--tall" />
-                    <div className="activities-hero__shape" />
-                    <div className="activities-hero__shape" />
+                  <div className="activities-hero__shapes" data-node-id="1:2587">
+                    {HERO_IMAGES.map((src, index) => (
+                      <div
+                        key={src}
+                        className={`activities-hero__shape${
+                          index === 0 ? ' activities-hero__shape--tall' : ''
+                        }`}
+                      >
+                        <img src={src} alt="" />
+                      </div>
+                    ))}
                   </div>
-                  <div className="activities-hero__wordmark" data-node-id="1:2591">
+                  <div className="activities-hero__wordmark flex " data-node-id="1:2591">
                     <img src="/assets/global-wordmark.png" alt="" width={248} height={126} />
-                    <span>Global</span>
+                    <span className=''>Global</span>
                   </div>
                 </div>
               </div>

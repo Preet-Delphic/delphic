@@ -49,6 +49,9 @@
   background: #ffffff;
   padding: 48px;
   box-sizing: border-box;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
 }
 
 .team-hero__layout {
@@ -128,6 +131,38 @@
   background: #0048a0;
 }
 
+.team-hero__branding {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 48px;
+}
+
+.team-hero__branding-text {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.team-hero__branding-main {
+  font-family: var(--font-industrial);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: capitalize;
+  color: #0048a0;
+}
+
+.team-hero__branding-global {
+  font-family: var(--font-clash);
+  font-size: 18px;
+  font-weight: 500;
+  color: #808080;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
 /* ─── Leadership — Figma 1:4281 ─── */
 .team-leaders {
   display: flex;
@@ -193,7 +228,23 @@
   display: block;
   width: 100%;
   height: 100%;
-  filter: grayscale(100%);
+}
+
+.team-photo__img--base {
+  filter: grayscale(100%) brightness(0.85);
+}
+
+.team-photo__img--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.team-photo:hover .team-photo__img--hover,
+.team-photo:focus-within .team-photo__img--hover {
+  opacity: 1;
 }
 
 .team-photo__img--contain {
@@ -266,25 +317,90 @@
   margin-bottom: 0;
 }
 
-.team-card__arrow,
-.team-leader .team-card__arrow {
+.team-card__social {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  align-self: flex-start;
+  gap: 10px;
   width: 32px;
   height: 32px;
   margin-top: 12px;
-  padding: 8px;
   border-radius: 50%;
   background: #0048a0;
+  overflow: hidden;
   box-sizing: border-box;
+  transition:
+    width 280ms ease,
+    border-radius 280ms ease,
+    padding-right 280ms ease;
+}
+
+.team-card__social:hover,
+.team-card__social:focus-within {
+  width: 152px;
+  border-radius: 999px;
+  padding-right: 12px;
+}
+
+.team-card__arrow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  min-width: 32px;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  box-sizing: border-box;
+  color: #ffffff;
 }
 
 .team-card__arrow img {
   display: block;
   width: 16px;
   height: 16px;
-  transform: rotate(90deg);
+  transition: transform 260ms ease;
+}
+
+.team-card__social:hover .team-card__arrow img,
+.team-card__social:focus-within .team-card__arrow img {
+  transform: rotate(45deg);
+}
+
+.team-card__social-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 180ms ease,
+    transform 220ms ease;
+}
+
+.team-card__social:hover .team-card__social-icons,
+.team-card__social:focus-within .team-card__social-icons {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.team-card__social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.team-card__social-icons img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
 }
 
 /* ─── Key members outline — Figma 1:4312 / 1:4407 ─── */
@@ -381,6 +497,7 @@
   position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 .team-photo--member .team-photo__frame--contain .team-photo__img {
@@ -445,6 +562,10 @@
 }
 
 .team-card .team-card__arrow {
+  margin-top: 0;
+}
+
+.team-card .team-card__social {
   margin-top: 24px;
 }
 
@@ -506,6 +627,101 @@
   box-shadow:
     0 0 2px rgba(0, 0, 0, 0.1),
     0 1px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-join__btn img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  transform-origin: center;
+  transition: transform 260ms ease;
+}
+
+.team-join__btn:hover img,
+.team-join__btn:focus-visible img {
+  transform: rotate(45deg);
+}
+
+/* ─── Get In Touch CTA — Team Page ─── */
+.team-get-in-touch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 48px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.team-get-in-touch__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+}
+
+.team-get-in-touch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 16px 55px 16px 55px;
+  background: #0048a0;
+  border-radius: 33554400px;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: all 260ms ease;
+  z-index: 1;
+}
+
+.team-get-in-touch__btn-text {
+  font-family: var(--font-clash);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.team-get-in-touch__btn-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+}
+
+.team-get-in-touch__btn-icon img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: transform 260ms ease;
+}
+
+.team-get-in-touch__btn:hover .team-get-in-touch__btn-icon img {
+  transform: rotate(45deg);
+}
+
+.team-get-in-touch__btn:active .team-get-in-touch__btn-icon img {
+  transform: rotate(45deg) scale(0.95);
+}
+
+.team-get-in-touch__btn:hover {
+  background-color: #003a85;
+  box-shadow: 0 4px 16px rgba(0, 72, 160, 0.35);
+}
+
+.team-get-in-touch__btn:hover .team-get-in-touch__btn-icon img {
+  transform: rotate(45deg);
+}
+
+.team-get-in-touch__btn:active {
+  background-color: #002f6e;
+  transform: scale(0.98);
 }
 
 /* ─── Strength — Figma 1:4373 ─── */

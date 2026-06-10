@@ -94,6 +94,42 @@ export function CareerPage() {
 
         {/* Marquee + team photo — Figma 1:4040 (full section export) */}
         <section className="career-marquee" data-node-id="1:4040">
+          <div className="career-marquee__text" aria-hidden>
+            {Array.from({ length: 3 }).map((_, setIndex) => (
+              <div className="career-marquee__set" key={setIndex}>
+                <div className="career-marquee__row">
+                  <span>PASSION</span>
+                  <span>FUTURE</span>
+                  <span>GROWTH</span>
+                  <span>WIN AS ONE</span>
+                  <span>INNOVATE</span>
+                  <span>PASSION</span>
+                  <span>IMPACT</span>
+                  <span>WIN AS ONE</span>
+                </div>
+                <div className="career-marquee__row">
+                  <span>PASSION</span>
+                  <span>FUTURE</span>
+                  <span>GROWTH</span>
+                  <span>WIN AS ONE</span>
+                  <span>INNOVATE</span>
+                  <span>PASSION</span>
+                  <span>IMPACT</span>
+                  <span>WIN AS ONE</span>
+                </div>
+                <div className="career-marquee__row">
+                  <span>PASSION</span>
+                  <span>FUTURE</span>
+                  <span>GROWTH</span>
+                  <span>WIN AS ONE</span>
+                  <span>INNOVATE</span>
+                  <span>PASSION</span>
+                  <span>IMPACT</span>
+                  <span>WIN AS ONE</span>
+                </div>
+              </div>
+            ))}
+          </div>
           <img
             className="career-marquee__image"
             src={assets.career.marqueeSection}

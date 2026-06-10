@@ -235,15 +235,84 @@
   margin-right: calc(50% - 50vw);
   margin-bottom: 40px;
   box-sizing: border-box;
+  aspect-ratio: 1440 / 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #004fa8;
+  border-radius: 16px;
+}
+
+.career-marquee__text {
+  --career-marquee-start: -33.3333%;
+
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  width: max-content;
+  min-width: 300%;
+  background: #ffffff;
+  padding: 12px 0 16px;
+  transform: translate3d(var(--career-marquee-start), -50%, 0);
+  animation: career-marquee-slide 28s linear infinite;
+  will-change: transform;
+}
+
+.career-marquee__set {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 34px;
+}
+
+.career-marquee__row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+  color: transparent;
+  font-family: var(--font-industrial);
+  font-size: clamp(40px, 4.25vw, 58px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  -webkit-text-stroke: 1.3px #004fa8;
+  text-stroke: 1.3px #004fa8;
 }
 
 .career-marquee__image {
+  content: url('/assets/career/team-photo.png');
+  position: relative;
+  z-index: 2;
   display: block;
-  width: 100%;
+  width: min(63.55vw, 915px);
   height: auto;
-  aspect-ratio: 1440 / 400;
-  object-fit: cover;
+  max-height: 100%;
+  aspect-ratio: 915 / 400;
+  object-fit: contain;
   object-position: center;
+}
+
+@keyframes career-marquee-slide {
+  from {
+    transform: translate3d(var(--career-marquee-start), -50%, 0);
+  }
+
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-marquee__text {
+    animation: none;
+  }
 }
 
 /* ─── Innovation — Figma 1:4072 ─── */
