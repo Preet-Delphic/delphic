@@ -39,8 +39,8 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
         <p className="social-media__outline" aria-hidden data-node-id="1:2614">
           Social Media
         </p>
-        <div className="social-media__copy" data-node-id="1:2616">
-          <p className="social-media__label" data-node-id="1:2620">
+        <div className="social-media__copy experts__intro" data-node-id="1:2616">
+          <p className="social-media__label section-label" data-node-id="1:2620">
             Social Media
           </p>
           <h2 className="social-media__title" data-node-id="1:2621">

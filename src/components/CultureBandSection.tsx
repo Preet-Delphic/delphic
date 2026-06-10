@@ -38,8 +38,8 @@ export function CultureBandSection({ inset = 48 }: CultureBandSectionProps) {
     >
       <div className="culture-band__header" data-node-id="1:2596">
         <div className="culture-band__blue" aria-hidden data-node-id="1:2595" />
-        <div className="culture-band__header-inner">
-          <p className="culture-band__label" data-node-id="1:2599">
+        <div className=" experts__intro culture-band__header-inner ">
+          <p className="section-label culture-band__label " data-node-id="1:2599">
             Delphic Culture
           </p>
           <h2 className="culture-band__title" data-node-id="1:2600">

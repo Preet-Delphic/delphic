@@ -52,13 +52,7 @@ export function CareerPage() {
                     </span>
                     <span className="career-hero__title-line career-hero__title-line--dark">
                       <span>the future.</span>
-                      <img
-                        className="career-hero__title-mark"
-                        src={assets.expertise.headingAccent}
-                        alt=""
-                        width={48}
-                        height={24}
-                      />
+                      
                     </span>
                   </h1>
                   <div className="career-hero__copy-body">
@@ -191,8 +185,8 @@ export function CareerPage() {
 
             <div className="career-form__inner">
               <header className="career-form__hero" data-node-id="1:4177">
-                <div className="career-form__hero-copy" data-node-id="1:4178">
-                  <p className="career-form__label" data-node-id="1:4181">
+                <div className="career-form__hero-copy experts__intro" data-node-id="1:4178">
+                  <p className="career-form__label section-label" data-node-id="1:4181">
                     cAREERS
                   </p>
                   <h2 className="career-form__heading" data-node-id="1:4182">
@@ -200,13 +194,7 @@ export function CareerPage() {
                     <span className="career-form__heading-line">
                       build THE{' '}
                       <span className="career-form__heading-accent">FUTURE.</span>
-                      <img
-                        className="career-form__heading-mark"
-                        src={assets.expertise.headingAccent}
-                        alt=""
-                        width={48}
-                        height={24}
-                      />
+                      
                     </span>
                   </h2>
                   <p className="career-form__hero-desc" data-node-id="1:4184">

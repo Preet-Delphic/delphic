@@ -5,34 +5,42 @@ const ACTIVITY_ITEMS = [
   {
     title: 'Team Outing - Lonavala Trip',
     desc: 'A refreshing break in the hills of relax, reconnect and recharge.',
+    instagramUrl: 'https://instagram.com',
   },
   {
     title: 'Diwali Celebration',
     desc: 'Lights, laughter and lots of joy as we celebrated the festival of lights together.',
+    instagramUrl: 'https://instagram.com',
   },
   {
     title: 'Leadership Workshop',
     desc: 'Learning, sharing, and growing together through insightful sessions.',
+    instagramUrl: 'https://instagram.com',
   },
   {
     title: 'Cricket Tournament',
     desc: 'Team spirit in action as employees enjoyed friendly competition and camaraderie.',
+    instagramUrl: 'https://instagram.com',
   },
   {
     title: "Women's Day Celebration",
     desc: 'Honoring the incredible women who inspire and lead every day.',
+    instagramUrl: 'https://instagram.com',
   },
   {
     title: 'Food Festival',
     desc: 'A delicious spread and great company made it a memorable day.',
+    instagramUrl: 'https://instagram.com',
   },
   {
     title: 'Community Clean-up Drive',
     desc: 'Giving back to society and making a positive impact together.',
+    instagramUrl: 'https://instagram.com',
   },
   {
     title: 'Christmas Celebration',
     desc: 'Spreading cheer and holiday vibes with fun games and festivities.',
+    instagramUrl: 'https://instagram.com',
   },
 ] as const;
 
@@ -48,8 +56,8 @@ export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectio
     >
       <div className="moments-section__white-head" data-node-id="1:2658">
         <div className="moments-section__head" data-node-id="1:2659">
-          <div className="moments-section__copy" data-node-id="1:2660">
-            <p className="moments-section__label" data-node-id="1:2663">
+          <div className="moments-section__copy experts__intro" data-node-id="1:2660">
+            <p className="moments-section__label section-label" data-node-id="1:2663">
               Delphic Culture
             </p>
             <h2 className="moments-section__title" data-node-id="1:2664">
@@ -99,12 +107,30 @@ export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectio
           <div className="moments-section__grid">
             {ACTIVITY_ITEMS.map((item, index) => (
               <article key={item.title} className="moments-section__card">
-                <div className="moments-section__card-img">
+                <a
+                  href={item.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="moments-section__card-img"
+                >
                   <img
                     src={assets.activities.activityCards[index]}
-                    alt=""
+                    alt={item.title}
                   />
-                </div>
+                  <svg
+                    className="moments-section__instagram-icon"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <circle cx="17.5" cy="6.5" r="1.5" />
+                  </svg>
+                </a>
                 <div className="moments-section__card-body">
                   <h3>{item.title}</h3>
                   <p>{item.desc}</p>

@@ -208,12 +208,6 @@ export function TeamPage() {
                   <PeopleWhiteMark />
                 </div>
               </div>
-              <div className="team-hero__branding">
-                <div className="team-hero__branding-text">
-                  <span className="team-hero__branding-main">Delphic</span>
-                  <span className="team-hero__branding-global">Global</span>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -255,7 +249,12 @@ export function TeamPage() {
             <a href="/#contact" className="team-get-in-touch__btn">
               <span className="team-get-in-touch__btn-text">Get In Touch</span>
               <span className="team-get-in-touch__btn-icon">
-                <img src="/assets/header/cta-arrow.svg" alt="" width={24} height={24} />
+                <img
+                  src="/assets/header/cta-arrow.svg"
+                  alt=""
+                  width={24}
+                  height={24}
+                />
               </span>
             </a>
           </div>
@@ -334,8 +333,8 @@ export function TeamPage() {
           data-node-id="1:4373"
         >
           <div className="team-strength" data-node-id="1:4374">
-            <div className="team-strength__copy">
-              <p className="team-strength__label">OUR STRENGTH</p>
+            <div className="team-strength__copy experts__intro">
+              <p className="team-strength__label section-label">OUR STRENGTH</p>
               <h2 className="team-strength__title">
                 stronger <span>IMPACT.</span>
               </h2>
@@ -358,8 +357,6 @@ export function TeamPage() {
             </div>
           </div>
         </section>
-
-        
       </div>
     </PageLayout>
   );
