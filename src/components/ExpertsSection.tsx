@@ -1,5 +1,15 @@
+import { motion } from 'framer-motion';
 import { assets } from '../assets';
 import { ExpertsOutline } from './ExpertsOutline';
+import {
+  fadeInLeft,
+  fadeInRight,
+  cardStagger,
+  staggerContainerCards,
+  progressBarGrow,
+  viewportOnce,
+  cardHover,
+} from './animations';
 import './ExpertsSection.css';
 
 const experts = [
@@ -25,42 +35,91 @@ export function ExpertsSection() {
   return (
     <section className="experts section-block frame" id="services" data-node-id="1:633">
       <div className="experts__grid frame-inner">
-        <div className="experts__intro" data-node-id="1:636">
-          <p className="section-label section-label--sm" data-node-id="1:639">
+        <motion.div
+          className="experts__intro"
+          data-node-id="1:636"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainerCards}
+        >
+          <motion.p
+            className="section-label section-label--sm"
+            data-node-id="1:639"
+            variants={fadeInLeft}
+          >
             EXPERTS
-          </p>
-          <h2 className="display-heading experts__heading" data-node-id="1:640">
-            <span>EXPERTS</span>
-            <span>WHO</span>
-            <span className="accent">DELIVER</span>
-            <span>REAL IMPACT.</span>
-          </h2>
-          <p className="body-text experts__desc" data-node-id="1:642">
+          </motion.p>
+
+          <motion.div variants={fadeInRight}>
+            <h2 className="display-heading experts__heading" data-node-id="1:640">
+              <span>EXPERTS</span>
+              <span>WHO</span>
+              <span className="accent">DELIVER</span>
+              <span>REAL IMPACT.</span>
+            </h2>
+          </motion.div>
+
+          <motion.p
+            className="body-text experts__desc"
+            data-node-id="1:642"
+            variants={fadeInLeft}
+          >
             From strategy to execution, our experts bring the right skills and
             experience to solve complex challenges and drive measurable results
             across industries.
-          </p>
-        </div>
+          </motion.p>
 
-        <div className="experts__right" data-node-id="1:643">
+          {/* Progress bar indicator */}
+          <motion.div
+            className="experts__progress-bar"
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            variants={progressBarGrow}
+            style={{
+              height: '2px',
+              background: '#0048A0',
+              marginTop: '16px',
+              borderRadius: '1px',
+            }}
+          />
+        </motion.div>
+
+        <motion.div className="experts__right" data-node-id="1:643">
           <div className="experts__outline-wrap">
             <ExpertsOutline />
           </div>
 
-          <div className="experts__cards">
-            {experts.map((item) => (
-              <article key={item.title} className="experts__card">
-                <div className="experts__img saturation-overlay">
+          <motion.div
+            className="experts__cards"
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            variants={staggerContainerCards}
+          >
+            {experts.map((item, index) => (
+              <motion.article
+                key={item.title}
+                className="experts__card"
+                variants={cardStagger}
+                whileHover="hover"
+                transition={{ duration: 0.3 }}
+              >
+                <motion.div
+                  className="experts__img saturation-overlay"
+                  variants={cardHover}
+                >
                   <img src={item.image} alt="" />
-                </div>
+                </motion.div>
                 <h3>{item.title}</h3>
                 <p className={item.multiline ? 'experts__desc-multiline' : ''}>
                   {item.desc}
                 </p>
-              </article>
+              </motion.article>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

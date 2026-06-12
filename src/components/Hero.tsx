@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Header } from './Header';
 import { HeroSideScroll } from './HeroSideScroll';
 import './Hero.css';
@@ -54,29 +55,45 @@ export function Hero() {
               </p>
             </div>
 
-            <a href="#contact" className="hero__btn-primary" data-node-id="1:539">
+            <motion.a
+              href="#contact"
+              className="hero__btn-primary"
+              data-node-id="1:539"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+            >
               <span className="hero__btn-primary-text" data-node-id="1:541">
                 Get In Touch
               </span>
-              <span className="hero__btn-primary-icon" data-node-id="1:542">
+              <motion.span
+                className="hero__btn-primary-icon"
+                data-node-id="1:542"
+                animate={{ x: [0, 8, 0], opacity: [1, 0.8, 1] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              >
                 <img
                   src="/assets/hero/arrow-white.svg"
                   alt=""
                   width={24}
                   height={24}
                 />
-              </span>
-            </a>
+              </motion.span>
+            </motion.a>
           </div>
 
-          <div className="hero__scroll" data-node-id="1:545">
+          <motion.div
+            className="hero__scroll"
+            data-node-id="1:545"
+            animate={{ y: [0, 10, 0], opacity: [1, 0.6, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          >
             <img
               src="/assets/hero/scroll.svg"
               alt=""
               width={37}
               height={55}
             />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

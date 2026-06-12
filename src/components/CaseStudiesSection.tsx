@@ -1,5 +1,13 @@
+import { motion } from 'framer-motion';
 import { assets } from '../assets';
 import { PeopleWhiteMark } from './PeopleWhiteMark';
+import {
+  fadeInLeft,
+  fadeInRight,
+  fadeUp,
+  staggerContainerCards,
+  viewportOnce,
+} from './animations';
 import './CaseStudiesSection.css';
 
 const CASE_STUDIES = [
@@ -42,8 +50,14 @@ export function CaseStudiesSection() {
   return (
     <section className="case-studies frame">
       <div className="case-studies__inner">
-        <div className="case-studies__header">
-          <div className="case-studies__intro">
+        <motion.div
+          className="case-studies__header"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainerCards}
+        >
+          <motion.div className="case-studies__intro" variants={fadeUp}>
             <p className="section-label section-label--sm">CASE STUDIES</p>
             <h2 className="display-heading case-studies__heading">
               <span>REAL CHALLENGES.</span>
@@ -55,7 +69,7 @@ export function CaseStudiesSection() {
               We partner with forward-thinking organizations to build solutions
               that drive measurable results and long-term value.
             </p>
-          </div>
+          </motion.div>
 
           <img
             className="case-studies__watermark"
@@ -67,21 +81,42 @@ export function CaseStudiesSection() {
           <div className="case-studies__mark" aria-hidden>
             <PeopleWhiteMark />
           </div>
-        </div>
+        </motion.div>
 
-        <div className="case-studies__projects">
+        <motion.div
+          className="case-studies__projects"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainerCards}
+        >
           {CASE_STUDIES.map((item) => (
-            <article key={item.title} className="case-studies__project">
+            <motion.article
+              key={item.title}
+              className="case-studies__project"
+              variants={fadeUp}
+              whileHover={{ y: -8 }}
+              transition={{ duration: 0.3 }}
+            >
               <img className="case-studies__project-img" src={item.image} alt="" />
               <div className="case-studies__project-shade" aria-hidden />
               <div className="case-studies__project-content">
                 <p className="case-studies__project-kicker">{item.category}</p>
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
-                <a href="#contact" className="case-studies__project-link">
+                <motion.a
+                  href="#contact"
+                  className="case-studies__project-link"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.98 }}
+                >
                   <span>View Case Study</span>
-                  <img className="case-studies__project-arrow" src={assets.caseStudies.arrow} alt="" />
-                </a>
+                  <img
+                    className="case-studies__project-arrow"
+                    src={assets.caseStudies.arrow}
+                    alt=""
+                  />
+                </motion.a>
               </div>
               <div className="case-studies__project-stats" aria-hidden>
                 {item.stats.map((stat) => (
@@ -91,9 +126,9 @@ export function CaseStudiesSection() {
                   </div>
                 ))}
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
       <div className="case-studies__bottom-bar" aria-hidden />
     </section>

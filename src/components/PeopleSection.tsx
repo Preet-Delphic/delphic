@@ -1,4 +1,11 @@
+import { motion } from 'framer-motion';
 import { PeopleWhiteMark } from './PeopleWhiteMark';
+import {
+  headingLineDown,
+  fadeUp,
+  staggerContainerCards,
+  viewportOnce,
+} from './animations';
 import './PeopleSection.css';
 
 /** Figma 1:605 — portrait slots with exact crops; color on hover */
@@ -53,29 +60,51 @@ export function PeopleSection() {
       </div>
 
       <div className="people__container" data-node-id="1:599">
-        <div className="people__heading-wrap" data-node-id="1:601">
+        <motion.div
+          className="people__heading-wrap"
+          data-node-id="1:601"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainerCards}
+        >
           <h2 className="people__heading" data-node-id="1:602">
-            <span className="people__heading-line people__heading-line--white people__heading-line--icon">
+            <motion.span
+              className="people__heading-line people__heading-line--white people__heading-line--icon"
+              variants={headingLineDown}
+            >
               <span className="people__heading-text">PEOPLE.</span>
-              
-            </span>
-            <span className="people__heading-line people__heading-line--white people__heading-line--icon">
+            </motion.span>
+            <motion.span
+              className="people__heading-line people__heading-line--white people__heading-line--icon"
+              variants={headingLineDown}
+            >
               <span className="people__heading-text">PASSION.</span>
-             
-            </span>
-            <span className="people__heading-line people__heading-line--fade">
+            </motion.span>
+            <motion.span
+              className="people__heading-line people__heading-line--fade"
+              variants={headingLineDown}
+            >
               POSSIBILITIES.
-            </span>
+            </motion.span>
           </h2>
-        </div>
+        </motion.div>
 
         <div className="people__row" data-node-id="1:604">
-          <div className="people__gallery" data-node-id="1:605">
+          <motion.div
+            className="people__gallery"
+            data-node-id="1:605"
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            variants={staggerContainerCards}
+          >
             {TEAM_PHOTOS.map((photo, index) => (
-              <div
+              <motion.div
                 key={photo.src}
                 className={`people__photo${photo.bordered ? ' people__photo--bordered' : ''}`}
                 data-node-id={`1:${606 + index}`}
+                variants={fadeUp}
               >
                 <div className="people__photo-crop">
                   <img
@@ -90,21 +119,34 @@ export function PeopleSection() {
                     }}
                   />
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
-          <div className="people__content" data-node-id="1:625">
+          <motion.div
+            className="people__content"
+            data-node-id="1:625"
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            variants={fadeUp}
+          >
             <p className="people__text" data-node-id="1:626">
               We believe great technology starts with great people. Our team of
               thinkers, builders, and problem solvers bring together diverse
               perspectives and deep expertise to create solutions that make a
               difference. Together, we turn ideas into impact.
             </p>
-            <a href="#contact" className="people__btn" data-node-id="1:627">
+            <motion.a
+              href="#contact"
+              className="people__btn"
+              data-node-id="1:627"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+            >
               Know More
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         </div>
       </div>
     </section>

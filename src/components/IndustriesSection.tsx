@@ -1,5 +1,15 @@
+import { motion } from 'framer-motion';
 import { assets } from '../assets';
 import { MissionDelphicMark } from './MissionDelphicMark';
+import {
+  fadeInLeft,
+  fadeInRight,
+  cardStagger,
+  staggerContainerCards,
+  progressBarGrow,
+  viewportOnce,
+  cardHover,
+} from './animations';
 import './IndustriesSection.css';
 
 const industries = [
@@ -62,36 +72,82 @@ export function IndustriesSection() {
       <div className="industries__accent" aria-hidden />
 
       <div className="container industries__layout">
-        <div className="industries__intro">
-          <p className="section-label section-label--xs">INDUSTRIES WE SERVE</p>
-          <h2 className="display-heading industries__heading">
-            <span>SOLUTIONS</span>
-            <span>BUILT FOR</span>
-            <span className="accent">EVERY INDUSTRY.</span>
-          </h2>
-          <p className="body-text industries__desc">
+        <motion.div
+          className="industries__intro"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainerCards}
+        >
+          <motion.p
+            className="section-label section-label--xs"
+            variants={fadeInLeft}
+          >
+            INDUSTRIES WE SERVE
+          </motion.p>
+
+          <motion.div variants={fadeInRight}>
+            <h2 className="display-heading industries__heading">
+              <span>SOLUTIONS</span>
+              <span>BUILT FOR</span>
+              <span className="accent">EVERY INDUSTRY.</span>
+            </h2>
+          </motion.div>
+
+          <motion.p className="body-text industries__desc" variants={fadeInLeft}>
             We combine domain expertise with technology innovation to deliver
             industry specific solutions that drive growth, efficiency, and
             impact.
-          </p>
+          </motion.p>
+
+          {/* Progress bar indicator */}
+          <motion.div
+            className="industries__progress-bar"
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            variants={progressBarGrow}
+            style={{
+              height: '2px',
+              background: '#0048A0',
+              marginTop: '16px',
+              borderRadius: '1px',
+            }}
+          />
+
           <div className="industries__mark" aria-hidden>
             <MissionDelphicMark />
           </div>
-        </div>
+        </motion.div>
 
-        <div className="industries__grid">
+        <motion.div
+          className="industries__grid"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainerCards}
+        >
           {industries.map((item) => (
-            <article key={item.key} className="industries__card">
-              <div className="industries__img saturation-overlay">
+            <motion.article
+              key={item.key}
+              className="industries__card"
+              variants={cardStagger}
+              whileHover="hover"
+              transition={{ duration: 0.3 }}
+            >
+              <motion.div
+                className="industries__img saturation-overlay"
+                variants={cardHover}
+              >
                 <img src={item.image} alt="" />
-              </div>
+              </motion.div>
               <div className="industries__card-body">
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
