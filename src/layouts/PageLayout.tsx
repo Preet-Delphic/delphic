@@ -1,5 +1,4 @@
 import { Header } from '../components/Header';
-import './PageLayout.css';
 
 type PageLayoutProps = {
   children: React.ReactNode;
@@ -7,9 +6,9 @@ type PageLayoutProps = {
 
 export function PageLayout({ children }: PageLayoutProps) {
   return (
-    <div className="page-layout">
+    <div className="min-h-screen bg-white">
       <Header variant="fixed" />
-      <main className="page-layout__main">{children}</main>
+      <main className="pt-[88px]">{children}</main>
     </div>
   );
 }

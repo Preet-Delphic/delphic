@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { assets } from '../assets';
-import './Footer.css';
 
 const FOOTER_NAV = [
   { label: 'Company', to: '/' },
@@ -11,19 +10,24 @@ const FOOTER_NAV = [
 
 export function Footer() {
   return (
-    <footer className="footer frame" data-node-id="1:4408">
-      <div className="footer__cta-wrap" data-node-id="1:4469">
+    <footer className="frame box-border max-w-none min-h-[579px] overflow-visible bg-white max-[1024px]:min-h-0 max-[1024px]:pb-12" data-node-id="1:4408">
+      <div className="absolute top-0 right-[83px] z-10 h-[132px] w-[393px] max-[1320px]:right-12 max-[1024px]:left-12 max-[1024px]:right-12 max-[1024px]:top-4 max-[1024px]:w-auto" data-node-id="1:4469">
         <img
-          className="footer__cta-tab footer__cta-tab--left"
+          className="absolute top-1/2 z-[2] h-[61.5px] w-[66.5px] -translate-y-1/2 left-[-51px] pointer-events-none max-[1024px]:hidden"
           src={assets.footer.tabLeft}
           alt=""
           aria-hidden
           data-node-id="1:4411"
         />
-        <div className="footer__cta-card">
-          <Link to="/#contact" className="footer__cta-btn" data-node-id="1:4470">
+        <div className="relative box-border h-full w-full rounded-2xl border-[8px] border-[#212121] bg-white px-8 py-10 shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
+          <Link
+            to="/#contact"
+            className="inline-flex box-border w-full min-h-[52px] items-center justify-center gap-1 rounded-lg bg-primary px-8 py-4 font-clash text-lg leading-none font-bold tracking-[-0.18px] text-white uppercase no-underline hover:opacity-[0.92]"
+            data-node-id="1:4470"
+          >
             <span data-node-id="1:4471">Contact US</span>
             <img
+              className="block h-5 w-5 shrink-0"
               src={assets.footer.arrowUpRight}
               alt=""
               width={20}
@@ -34,7 +38,7 @@ export function Footer() {
           </Link>
         </div>
         <img
-          className="footer__cta-tab footer__cta-tab--right"
+          className="absolute top-1/2 z-[2] h-[61.5px] w-[66.5px] -translate-y-1/2 right-[-50px] -scale-x-100 pointer-events-none max-[1024px]:hidden"
           src={assets.footer.tabRight}
           alt=""
           aria-hidden
@@ -42,100 +46,122 @@ export function Footer() {
         />
       </div>
 
-      <div className="footer__panel" data-node-id="1:4409">
-        <div className="footer__grid" aria-hidden data-node-id="1:4432" />
+      <div className="absolute left-0 top-[64.75px] h-[514px] w-full overflow-visible bg-primary max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:mt-[148px] max-[1024px]:box-border max-[1024px]:h-auto max-[1024px]:min-h-[514px] max-[1024px]:px-12 max-[1024px]:pt-[100px] max-[640px]:px-6" data-node-id="1:4409">
+        <div
+          className="absolute top-[2.59px] left-[75px] z-0 h-[507.41px] w-[1282px] max-w-[calc(100%-150px)] pointer-events-none bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.07)_0,rgba(255,255,255,0.07)_1px,transparent_1px,transparent_71.22px)] max-[1024px]:top-0 max-[1024px]:left-12 max-[1024px]:h-full max-[1024px]:w-[calc(100%-96px)]"
+          aria-hidden
+          data-node-id="1:4432"
+        />
 
-        <div className="footer__tagline" data-node-id="1:4410">
-          <p className="footer__tagline-line footer__tagline-line--dark">
+        <div
+          className="absolute top-[-55px] left-[75px] z-[1] w-[850px] max-w-[calc(100%-460px)] font-industrial text-[60px] leading-[1.2] font-normal tracking-[1.2px] uppercase max-[1320px]:max-w-[calc(100%-420px)] max-[1320px]:text-[clamp(36px,4.5vw,60px)] max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:left-0 max-[1024px]:max-w-full max-[1024px]:mb-12"
+          data-node-id="1:4410"
+        >
+          <p className="m-0 text-[#212121] tracking-[-1px] leading-[73px]">
             Reach out to discuss
           </p>
-          <p className="footer__tagline-line footer__tagline-white">
+          <p className="m-0 text-white">
             IT solutions, strategic partnerships,
           </p>
-          <p className="footer__tagline-line">
-            <span className="footer__tagline-white">and career </span>
-            <span className="footer__tagline-line--dark">opportunities.</span>
+          <p className="m-0">
+            <span className="text-white">and career </span>
+            <span className="text-[#212121] tracking-[-1px] leading-[73px]">opportunities.</span>
           </p>
         </div>
 
-        <div className="footer__brand" data-node-id="1:4452">
-          <p className="footer__brand-name" data-node-id="1:4453">
+        <div className="absolute top-[199.4px] left-[75px] z-[1] w-[311px] max-w-[calc(50%-48px)] max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:left-0 max-[1024px]:max-w-full max-[1024px]:mb-8" data-node-id="1:4452">
+          <p className="m-0 font-industrial text-5xl leading-[1.2] font-normal tracking-[-1.92px] text-white/80 uppercase whitespace-nowrap max-[480px]:text-4xl max-[360px]:text-3xl" data-node-id="1:4453">
             dELPHIC Global
           </p>
-          <ul className="footer__contact-list" data-node-id="1:4454">
-            <li data-node-id="1:4455">
+          <ul className="mt-[3px] mr-0 mb-0 ml-0 flex flex-col gap-3 list-none p-0" data-node-id="1:4454">
+            <li className="flex items-start gap-[22px]" data-node-id="1:4455">
               <img
+                className="block h-6 w-6 shrink-0"
                 src={assets.footer.iconPhone}
                 alt=""
                 width={24}
                 height={24}
                 aria-hidden
               />
-              <a href="tel:+917088618909">+91-70886 18909</a>
+              <a className="font-clash text-base leading-[1.4] font-normal tracking-[-0.32px] text-white/90 no-underline max-w-[265px] hover:underline" href="tel:+917088618909">+91-70886 18909</a>
             </li>
-            <li data-node-id="1:4459">
+            <li className="flex items-start gap-[22px]" data-node-id="1:4459">
               <img
+                className="block h-6 w-6 shrink-0"
                 src={assets.footer.iconMail}
                 alt=""
                 width={24}
                 height={24}
                 aria-hidden
               />
-              <a href="mailto:info@delphic.in">info@delphic.in</a>
+              <a className="font-clash text-base leading-[1.4] font-normal tracking-[-0.32px] text-white/90 no-underline max-w-[265px] hover:underline" href="mailto:info@delphic.in">info@delphic.in</a>
             </li>
-            <li data-node-id="1:4465">
+            <li className="flex items-start gap-[22px]" data-node-id="1:4465">
               <img
+                className="block h-6 w-6 shrink-0"
                 src={assets.footer.iconLocation}
                 alt=""
                 width={24}
                 height={24}
                 aria-hidden
               />
-              <address>
+              <address className="font-clash text-base leading-[1.4] font-normal tracking-[-0.32px] text-white/90 max-w-[265px]">
                 Ahmedabad | Gurugram | Indore
               </address>
             </li>
           </ul>
         </div>
 
-        <nav className="footer__nav" aria-label="Footer" data-node-id="1:4425">
+        <nav
+          className="absolute top-[274px] left-[645px] z-[2] flex items-center gap-12 max-[1320px]:left-[48%] max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:left-0 max-[1024px]:flex-wrap max-[1024px]:gap-x-8 max-[1024px]:gap-y-6 max-[1024px]:mb-12"
+          aria-label="Footer"
+          data-node-id="1:4425"
+        >
           {FOOTER_NAV.map((item) =>
             item.to.startsWith('/#') ? (
-              <a key={item.label} href={item.to}>
+              <a
+                key={item.label}
+                href={item.to}
+                className="font-clash text-lg leading-normal font-normal tracking-[-0.54px] text-white uppercase no-underline whitespace-nowrap hover:opacity-85"
+              >
                 {item.label}
               </a>
             ) : (
-              <Link key={item.label} to={item.to}>
+              <Link
+                key={item.label}
+                to={item.to}
+                className="font-clash text-lg leading-normal font-normal tracking-[-0.54px] text-white uppercase no-underline whitespace-nowrap hover:opacity-85"
+              >
                 {item.label}
               </Link>
             ),
           )}
         </nav>
 
-        <div className="footer__bottom" data-node-id="1:4412">
+        <div className="absolute bottom-0 left-[75px] right-[75px] z-[2] max-[1024px]:relative max-[1024px]:left-0 max-[1024px]:right-0 max-[1024px]:mt-8" data-node-id="1:4412">
           <img
-            className="footer__bottom-curve"
+            className="block h-7 w-full pointer-events-none"
             src={assets.footer.bottomCurve}
             alt=""
             aria-hidden
           />
-          <div className="footer__bottom-inner">
-            <p className="footer__copy" data-node-id="1:4413">
+          <div className="box-border grid grid-cols-[1fr_auto_1fr] items-center pt-[10px] px-[71px] pb-7 max-[1024px]:grid-cols-1 max-[1024px]:gap-4 max-[1024px]:pt-4 max-[1024px]:pr-0 max-[1024px]:pb-6 max-[1024px]:pl-0">
+            <p className="m-0 justify-self-start font-clash text-sm leading-[1.8] font-normal tracking-[-0.14px] text-white/80 uppercase whitespace-nowrap max-[1024px]:justify-self-start max-[480px]:whitespace-normal" data-node-id="1:4413">
               Copyrights <strong className="mx-3" style={{margin : "5px 5px"}}> Delphic</strong> All right Reserved.
             </p>
-            <nav className="footer__legal" aria-label="Legal" data-node-id="1:4414">
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms &amp; Conditions</a>
+            <nav className="flex items-center gap-8 justify-self-center max-[1024px]:justify-self-start" aria-label="Legal" data-node-id="1:4414">
+              <a className="font-clash text-sm leading-[1.8] font-normal tracking-[-0.14px] text-white/80 uppercase no-underline whitespace-nowrap hover:underline" href="#">Privacy Policy</a>
+              <a className="font-clash text-sm leading-[1.8] font-normal tracking-[-0.14px] text-white/80 uppercase no-underline whitespace-nowrap hover:underline" href="#">Terms &amp; Conditions</a>
             </nav>
-            <div className="footer__social" data-node-id="1:4417">
-              <a href="#" aria-label="Twitter">
-                <img src={assets.footer.socialTwitter} alt="" width={26} height={26} />
+            <div className="flex items-center gap-2 justify-self-end max-[1024px]:justify-self-start" data-node-id="1:4417">
+              <a className="block leading-[0] hover:opacity-85" href="#" aria-label="Twitter">
+                <img className="block h-[26px] w-[26px]" src={assets.footer.socialTwitter} alt="" width={26} height={26} />
               </a>
-              <a href="#" aria-label="Instagram">
-                <img src={assets.footer.socialInstagram} alt="" width={26} height={26} />
+              <a className="block leading-[0] hover:opacity-85" href="#" aria-label="Instagram">
+                <img className="block h-[26px] w-[26px]" src={assets.footer.socialInstagram} alt="" width={26} height={26} />
               </a>
-              <a href="#" aria-label="Facebook">
-                <img src={assets.footer.socialFacebook} alt="" width={26} height={26} />
+              <a className="block leading-[0] hover:opacity-85" href="#" aria-label="Facebook">
+                <img className="block h-[26px] w-7" src={assets.footer.socialFacebook} alt="" width={26} height={26} />
               </a>
             </div>
           </div>

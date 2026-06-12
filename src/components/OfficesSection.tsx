@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { assets } from '../assets';
-import './OfficesSection.css';
 
 const mapPins = [
   { left: '16.4%', top: '31.6%', city: 'United States' },
@@ -21,41 +20,66 @@ const mapPins = [
   },
 ] as const;
 
+const pinActiveClasses =
+  'shadow-[0_0_0_10px_rgba(0,72,160,0.12),0_0_22px_rgba(0,56,255,0.45),0_1px_3px_rgba(0,0,0,0.1)] outline-none';
+
 export function OfficesSection() {
   const [activePin, setActivePin] = useState<number | null>(null);
 
   return (
-    <section className="offices" data-node-id="1:3920">
-      <div className="offices__top-bar" aria-hidden data-node-id="1:3830">
-        <p className="offices__watermark" data-node-id="1:3832">
+    <section
+      className="relative box-border w-full max-w-none min-h-[716px] overflow-hidden bg-white max-[768px]:min-h-0"
+      data-node-id="1:3920"
+    >
+      <div
+        className="absolute top-0 left-0 right-0 z-[3] h-[110px] w-full overflow-hidden bg-primary pointer-events-none max-[768px]:h-24"
+        aria-hidden
+        data-node-id="1:3830"
+      >
+        <p
+          className="m-0 absolute top-6 right-15 font-industrial text-[160px] leading-[157px] font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgba(255,255,255,0.85)] [paint-order:stroke_fill] max-[1100px]:text-[clamp(72px,14vw,160px)] max-[1100px]:leading-none max-[768px]:top-4 max-[768px]:right-6 max-[768px]:text-[clamp(48px,12vw,96px)]"
+          data-node-id="1:3832"
+        >
           Find US
         </p>
       </div>
-      <p className="offices__watermark offices__watermark--body" aria-hidden>
+      <p
+        className="m-0 absolute z-[1] top-6 right-15 font-industrial text-[160px] leading-[157px] font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_#0048a0] [paint-order:stroke_fill] max-[1100px]:text-[clamp(72px,14vw,160px)] max-[1100px]:leading-none max-[768px]:top-4 max-[768px]:right-6 max-[768px]:text-[clamp(48px,12vw,96px)]"
+        aria-hidden
+      >
         Find US
       </p>
 
-      <div className="offices__inner">
-        <div className="offices__grid">
-          <div className="offices__intro" data-node-id="1:3834">
+      <div className="relative z-[2] box-border w-full max-w-none px-15 pt-[127px] pb-[133px] max-[768px]:px-6 max-[768px]:py-[120px]">
+        <div className="grid grid-cols-[minmax(0,467px)_minmax(0,1fr)] items-start gap-8 min-h-[456px] mt-[70px] transition-[grid-template-columns,gap] duration-[420ms] ease-[ease] max-[1100px]:grid-cols-[1fr] max-[1100px]:gap-10 max-[1100px]:min-h-0">
+          <div
+            className="box-border max-w-[467px] pt-2 pb-6 animate-offices-fade-up min-[1101px]:max-[1366px]:ml-[-40px] min-[1101px]:max-[1366px]:max-w-[392px] max-[1100px]:max-w-none max-[1100px]:pt-0 max-[1100px]:pb-2"
+            data-node-id="1:3834"
+          >
             <p className="section-label" data-node-id="1:3837">
               Welcome To our space
             </p>
 
-            <h2 className="offices__heading" data-node-id="1:3838">
-              <span className="offices__heading-line">
+            <h2
+              className="m-0 max-w-[467px] font-industrial text-[83px] leading-[73px] font-normal tracking-[-2px] text-[#101010] uppercase min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[64px] min-[1101px]:max-[1366px]:tracking-[2px] max-[1100px]:max-w-full max-[768px]:text-[clamp(40px,10vw,79px)] max-[768px]:tracking-[2px]"
+              data-node-id="1:3838"
+            >
+              <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
                 <span>OUR OFFICES.</span>
               </span>
-              <span className="offices__heading-line">
+              <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
                 <span>GLOBAL PRESENCE.</span>
               </span>
-              <span className="offices__heading-line">
+              <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
                 <span>LOCAL </span>
-                <span className="offices__heading-accent">IMPACT.</span>
+                <span className="text-primary">IMPACT.</span>
               </span>
             </h2>
 
-            <p className="offices__desc" data-node-id="1:3840">
+            <p
+              className="mt-6 mr-0 mb-0 ml-0 max-w-[423px] font-clash text-base leading-[22.75px] font-medium text-ink/80 min-[1101px]:max-[1366px]:mt-[18px] min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[15px] min-[1101px]:max-[1366px]:leading-[18px] min-[1101px]:max-[1366px]:tracking-normal max-[1100px]:max-w-none"
+              data-node-id="1:3840"
+            >
               Every corner of our office is designed to spark creativity,
               encourage teamwork, and drive meaningful impact. From open
               collaboration zones to quiet focus areas, we&apos;ve created a
@@ -63,9 +87,12 @@ export function OfficesSection() {
             </p>
           </div>
 
-          <div className="offices__map-wrap" data-node-id="1:3841">
+          <div
+            className="relative mt-2 w-full max-w-[917px] aspect-[917/300.667] justify-self-end max-[1100px]:mt-0 max-[1100px]:max-w-full max-[1100px]:justify-self-stretch"
+            data-node-id="1:3841"
+          >
             <img
-              className="offices__map"
+              className="block h-full w-full object-cover"
               src={assets.offices.worldMap}
               alt="Global office locations map"
               data-node-id="1:3842"
@@ -73,14 +100,13 @@ export function OfficesSection() {
             {mapPins.map((mapPin, index) => {
               const locations =
                 'locations' in mapPin ? mapPin.locations : undefined;
+              const isActive = activePin === index;
 
               return (
                 <button
                   key={`${mapPin.left}-${mapPin.top}`}
                   type="button"
-                  className={`offices__pin${
-                    activePin === index ? ' offices__pin--active' : ''
-                  }`}
+                  className={`group absolute z-[2] h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-default rounded-full border border-white bg-white p-0 pointer-events-auto shadow-[0_0_8px_rgba(0,56,255,0.4),0_1px_3px_rgba(0,0,0,0.1)] after:absolute after:top-1/2 after:left-1/2 after:h-2.5 after:w-2.5 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:bg-primary after:content-[''] hover:shadow-[0_0_0_10px_rgba(0,72,160,0.12),0_0_22px_rgba(0,56,255,0.45),0_1px_3px_rgba(0,0,0,0.1)] hover:outline-none focus-visible:shadow-[0_0_0_10px_rgba(0,72,160,0.12),0_0_22px_rgba(0,56,255,0.45),0_1px_3px_rgba(0,0,0,0.1)] focus-visible:outline-none${isActive ? ` ${pinActiveClasses}` : ''}`}
                   style={{ left: mapPin.left, top: mapPin.top }}
                   aria-label={
                     locations
@@ -93,12 +119,22 @@ export function OfficesSection() {
                   onBlur={() => setActivePin(null)}
                   data-node-id={`1:${3843 + index}`}
                 >
-                  <span className="offices__pin-tooltip" role="status">
-                    <strong>{mapPin.city}</strong>
+                  <span
+                    className={`absolute left-1/2 bottom-[calc(100%+12px)] min-w-[132px] -translate-x-1/2 translate-y-1.5 rounded-lg border border-[rgba(0,72,160,0.12)] bg-white px-3 pt-2 pb-[9px] text-left font-clash text-ink opacity-0 shadow-[0_10px_28px_rgba(0,72,160,0.18)] pointer-events-none transition-[opacity,transform] duration-[160ms] ease-[ease] after:absolute after:left-1/2 after:-bottom-1.5 after:h-3 after:w-3 after:-translate-x-1/2 after:rotate-45 after:border-b after:border-r after:border-[rgba(0,72,160,0.12)] after:bg-white after:content-[''] group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0${isActive ? ' opacity-100 translate-y-0' : ''}`}
+                    role="status"
+                  >
+                    <strong className="block text-[15px] leading-[1.2] font-semibold text-primary whitespace-nowrap">
+                      {mapPin.city}
+                    </strong>
                     {locations && (
-                      <ul className="offices__pin-list">
+                      <ul className="mt-1.5 mr-0 mb-0 ml-0 list-none p-0">
                         {locations.map((location) => (
-                          <li key={location}>{location}</li>
+                          <li
+                            key={location}
+                            className="relative pl-[14px] text-xs leading-[1.6] font-medium text-ink/62 whitespace-nowrap before:absolute before:left-0.5 before:top-[0.55em] before:h-[5px] before:w-[5px] before:rounded-full before:bg-primary before:content-['']"
+                          >
+                            {location}
+                          </li>
                         ))}
                       </ul>
                     )}
@@ -110,7 +146,11 @@ export function OfficesSection() {
         </div>
       </div>
 
-      <div className="offices__bottom-bar" aria-hidden data-node-id="1:3831" />
+      <div
+        className="absolute bottom-0 left-0 right-0 h-[110px] w-full bg-primary pointer-events-none max-[768px]:h-24"
+        aria-hidden
+        data-node-id="1:3831"
+      />
     </section>
   );
 }

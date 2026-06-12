@@ -173,25 +173,6 @@ export function useCounterDisplay(
   return displayValue.current;
 }
 
-export function AnimatedCounter({
-  from = 0,
-  to,
-  duration = 2,
-  suffix = '',
-  prefix = '',
-  isActive = true,
-}: {
-  from?: number;
-  to: number | string;
-  duration?: number;
-  suffix?: string;
-  prefix?: string;
-  isActive?: boolean;
-}) {
-  const displayValue = useCounterDisplay(from, to, duration, isActive);
-  return <span>{prefix}{displayValue}{suffix}</span>;
-}
-
 export const revealOverlay: Variants = {
   hidden: { scaleY: 0 },
   visible: {

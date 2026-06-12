@@ -10,7 +10,6 @@ import {
   viewportOnce,
   cardHover,
 } from './animations';
-import './IndustriesSection.css';
 
 const industries = [
   {
@@ -65,36 +64,39 @@ const industries = [
 
 export function IndustriesSection() {
   return (
-    <section className="industries frame">
-      <p className="outline-text industries__bg" aria-hidden>
+    <section className="frame relative min-h-[808px] overflow-hidden pt-12 pb-14">
+      <p
+        className="outline-text absolute bottom-[75px] left-[2.36%] z-0 text-[180px] leading-[144px] opacity-[0.12]"
+        aria-hidden
+      >
         Industries
       </p>
-      <div className="industries__accent" aria-hidden />
+      <div className="absolute bottom-0 left-0 z-[1] h-14 w-[64.44%] bg-primary" aria-hidden />
 
-      <div className="container industries__layout">
+      <div className="relative z-[2] my-5 box-border flex w-full max-w-none items-start gap-16 px-15 max-[1200px]:flex-col max-[640px]:px-6">
         <motion.div
-          className="industries__intro"
+          className="relative min-h-[712px] flex-[0_0_320px] max-[1200px]:min-h-0 max-[1200px]:flex-none min-[1201px]:max-[1366px]:flex-[0_0_292px]"
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
           variants={staggerContainerCards}
         >
-          <motion.p
-            className="section-label section-label--xs"
-            variants={fadeInLeft}
-          >
+          <motion.p className="section-label align-middle" variants={fadeInLeft}>
             INDUSTRIES WE SERVE
           </motion.p>
 
           <motion.div variants={fadeInRight}>
-            <h2 className="display-heading industries__heading">
-              <span>SOLUTIONS</span>
-              <span>BUILT FOR</span>
-              <span className="accent">EVERY INDUSTRY.</span>
+            <h2 className="display-heading mb-6 align-middle text-[60px] leading-[70px] tracking-[-2px] min-[1201px]:max-[1366px]:text-[56px] min-[1201px]:max-[1366px]:leading-[54px] max-[640px]:text-[clamp(36px,9vw,60px)] max-[640px]:leading-[1.1]">
+              <span className="block">SOLUTIONS</span>
+              <span className="block">BUILT FOR</span>
+              <span className="block text-primary">EVERY INDUSTRY.</span>
             </h2>
           </motion.div>
 
-          <motion.p className="body-text industries__desc" variants={fadeInLeft}>
+          <motion.p
+            className="body-text align-middle font-normal leading-[100%] tracking-[1px] text-ink min-[1201px]:max-[1366px]:max-w-[292px]"
+            variants={fadeInLeft}
+          >
             We combine domain expertise with technology innovation to deliver
             industry specific solutions that drive growth, efficiency, and
             impact.
@@ -102,7 +104,6 @@ export function IndustriesSection() {
 
           {/* Progress bar indicator */}
           <motion.div
-            className="industries__progress-bar"
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
@@ -115,13 +116,16 @@ export function IndustriesSection() {
             }}
           />
 
-          <div className="industries__mark" aria-hidden>
+          <div
+            className="absolute top-[371px] left-6 min-[1201px]:max-[1366px]:top-[354px] min-[1201px]:max-[1366px]:left-7"
+            aria-hidden
+          >
             <MissionDelphicMark />
           </div>
         </motion.div>
 
         <motion.div
-          className="industries__grid"
+          className="min-w-0 flex-1 grid grid-cols-4 grid-rows-[342.5px_370.5px] gap-px border border-[rgba(0,72,160,0.63)] bg-[rgba(0,72,160,0.1)] p-px max-[1200px]:grid-cols-2 max-[1200px]:grid-rows-none max-[600px]:grid-cols-1"
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
@@ -130,20 +134,22 @@ export function IndustriesSection() {
           {industries.map((item) => (
             <motion.article
               key={item.key}
-              className="industries__card"
+              className="flex flex-col overflow-hidden bg-white [&:nth-child(n+5)]:min-h-[370.5px]"
               variants={cardStagger}
               whileHover="hover"
               transition={{ duration: 0.3 }}
             >
               <motion.div
-                className="industries__img saturation-overlay"
+                className="saturation-overlay relative h-[160px] shrink-0 overflow-hidden"
                 variants={cardHover}
               >
-                <img src={item.image} alt="" />
+                <img className="mt-[-5.36%] h-[110.71%] w-full object-cover" src={item.image} alt="" />
               </motion.div>
-              <div className="industries__card-body">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="mx-0 mt-4 mb-2 font-clash text-lg leading-7 font-bold tracking-[0.45px] uppercase">
+                  {item.title}
+                </h3>
+                <p className="text-xs leading-[19.5px] font-medium text-ink/50">{item.desc}</p>
               </div>
             </motion.article>
           ))}

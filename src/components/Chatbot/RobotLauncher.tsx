@@ -52,7 +52,9 @@ export function RobotLauncher({ isOpen }: RobotLauncherProps) {
   return (
     <div
       ref={containerRef}
-      className="chatbot__launcher-lottie"
+      className={`h-[180px] w-[180px] max-[480px]:h-[150px] max-[480px]:w-[150px] bg-transparent border-0 rounded-none shadow-none overflow-visible pointer-events-none [&_svg]:!h-full [&_svg]:!w-full [&_svg]:origin-[center_bottom] [&_svg]:scale-[1.35] [&_svg]:[filter:drop-shadow(0_12px_28px_rgba(0,72,160,0.22))_drop-shadow(0_4px_10px_rgba(16,16,16,0.1))] max-[480px]:[&_svg]:scale-[1.3]${
+        isOpen ? ' [&_svg]:opacity-90' : ''
+      }`}
       aria-hidden
     />
   );

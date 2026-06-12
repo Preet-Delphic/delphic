@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { assets } from "../assets";
 import { PageLayout } from "../layouts/PageLayout";
 import { PeopleWhiteMark } from "../components/PeopleWhiteMark";
-import "./TeamPage.css";
 
 const SOCIAL_LINKS = [
   {
@@ -22,22 +21,32 @@ const SOCIAL_LINKS = [
   },
 ] as const;
 
-function ArrowBtn() {
+function ArrowBtn({ marginTopClass = "mt-3" }: { marginTopClass?: string }) {
   return (
-    <span className="team-card__social" tabIndex={0}>
-      <span className="team-card__arrow" aria-hidden>
-        <img src="/assets/header/cta-arrow.svg" alt="" width={16} height={16} />
+    <span
+      className={`group inline-flex items-center self-start gap-2.5 w-8 h-8 ${marginTopClass} rounded-full bg-primary overflow-hidden box-border [transition:width_280ms_ease,border-radius_280ms_ease,padding-right_280ms_ease] hover:w-[152px] hover:rounded-full hover:pr-3 focus-within:w-[152px] focus-within:rounded-full focus-within:pr-3`}
+      tabIndex={0}
+    >
+      <span className="relative z-[1] inline-flex items-center justify-center flex-[0_0_32px] min-w-8 w-8 h-8 p-2 box-border text-white" aria-hidden>
+        <img
+          className="block w-4 h-4 [transition:transform_260ms_ease] group-hover:rotate-45 group-focus-within:rotate-45"
+          src="/assets/header/cta-arrow.svg"
+          alt=""
+          width={16}
+          height={16}
+        />
       </span>
-      <span className="team-card__social-icons">
+      <span className="inline-flex items-center gap-2.5 opacity-0 -translate-x-1.5 [transition:opacity_180ms_ease,transform_220ms_ease] group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0">
         {SOCIAL_LINKS.map((social) => (
           <a
             key={social.label}
+            className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-transparent"
             href={social.href}
             aria-label={social.label}
             target="_blank"
             rel="noreferrer"
           >
-            <img src={social.icon} alt="" width={18} height={18} />
+            <img className="block w-4 h-4 [filter:brightness(0)_invert(1)]" src={social.icon} alt="" width={18} height={18} />
           </a>
         ))}
       </span>
@@ -58,20 +67,22 @@ function TeamPhoto({
   fit: "contain" | "cover";
   variant: "leader" | "member";
 }) {
+  const fitClass = fit === "contain" ? "object-contain" : "object-cover";
+  const rootClass =
+    variant === "leader"
+      ? "group flex flex-auto w-full h-full min-h-[420px] max-[900px]:min-h-[360px]"
+      : "group relative w-full h-full";
+  const frameClass =
+    variant === "leader"
+      ? "relative w-full h-full min-h-[420px] overflow-hidden border-[8px] border-white bg-[#222] box-border max-[900px]:min-h-[360px]"
+      : "relative w-full h-full overflow-hidden";
+
   return (
-    <div className={`team-photo team-photo--${variant}`}>
-      <div
-        className={`team-photo__frame${
-          fit === "contain" ? " team-photo__frame--contain" : ""
-        }`}
-      >
+    <div className={rootClass}>
+      <div className={frameClass}>
+        <img className={`block w-full h-full ${fitClass} grayscale brightness-[0.85]`} src={src} alt={alt} />
         <img
-          className={`team-photo__img team-photo__img--base team-photo__img--${fit}`}
-          src={src}
-          alt={alt}
-        />
-        <img
-          className={`team-photo__img team-photo__img--hover team-photo__img--${fit}`}
+          className={`block w-full h-full ${fitClass} absolute inset-0 opacity-0 pointer-events-none [transition:opacity_180ms_ease] group-hover:opacity-100 group-focus-within:opacity-100`}
           src={hoverSrc}
           alt=""
           aria-hidden="true"
@@ -166,16 +177,23 @@ const STRENGTH_STATS = [
   { value: "100+", label: ["PROJECTS DELIVERED", "SUCCESSFULLY"] },
 ] as const;
 
+const MEMBER_COL_CLASSES: Record<number, string> = {
+  0: "flex-[0_0_309px] w-[309px] min-w-0 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[640px]:flex-[1_1_100%] max-[640px]:w-full",
+  1: "flex-1 min-w-0 pt-20 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[640px]:flex-[1_1_100%] max-[640px]:w-full",
+  2: "flex-1 min-w-0 pt-40 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[640px]:flex-[1_1_100%] max-[640px]:w-full",
+  3: "flex-1 min-w-0 pt-60 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[640px]:flex-[1_1_100%] max-[640px]:w-full",
+};
+
 export function TeamPage() {
   return (
     <PageLayout>
-      <div className="team frame" data-node-id="1:4256">
+      <div className="frame overflow-hidden" data-node-id="1:4256">
         {/* Hero — Figma 1:4257 */}
-        <section className="team-hero" data-node-id="1:4257">
-          <div className="team-hero__outer">
-            <div className="team-hero__bg" aria-hidden data-node-id="1:4258">
+        <section className="relative box-border w-screen max-w-[100vw] mx-[calc(50%-50vw)] pb-10" data-node-id="1:4257">
+          <div className="relative box-border w-full overflow-hidden isolate p-12 max-[900px]:p-6">
+            <div className="absolute inset-0 z-0 pointer-events-none bg-primary overflow-hidden" aria-hidden data-node-id="1:4258">
               <video
-                className="team-hero__bg-video"
+                className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
                 src="/assets/hero/hero-bg.mp4"
                 autoPlay
                 loop
@@ -183,23 +201,22 @@ export function TeamPage() {
                 playsInline
               />
             </div>
-            <div className="team-hero__card" data-node-id="1:4260">
-              <div className="team-hero__layout">
-                <div className="team-hero__copy">
-                  <h1 className="team-hero__title">oUR tEAMS</h1>
-                  <p className="team-hero__subtitle">
-                    <span className="team-hero__subtitle-line">
+            <div className="relative z-[1] bg-white p-12 box-border max-[900px]:py-8 max-[900px]:px-6" data-node-id="1:4260">
+              <div className="flex items-center justify-between gap-12 w-full mx-auto max-[900px]:flex-col max-[900px]:items-start">
+                <div className="flex-1 min-w-0 max-w-[900px]">
+                  <h1 className="mt-0 mr-0 mb-4 ml-0 font-industrial text-[52px] font-normal leading-[73px] tracking-[-2px] uppercase text-primary">oUR tEAMS</h1>
+                  <p className="m-0 max-w-[724px] font-industrial text-[clamp(24px,3vw,36px)] font-normal tracking-[1px] leading-[1.2] uppercase text-ink/85">
+                    <span className="block">
                       A TEAM OF THINKERS, BUILDERS, AND INNOVATORS DRIVEN BY
                     </span>
-                    <span className="team-hero__subtitle-line team-hero__subtitle-line--impact">
+                    <span className="flex flex-row items-baseline flex-wrap gap-3">
                       PASSION AND FOCUSED ON{" "}
-                      <span className="team-hero__impact">IMPACT.</span>
-                      
+                      <span className="text-primary">IMPACT.</span>
                     </span>
                   </p>
                 </div>
-                <div className="team-hero__mark" data-node-id="1:4265">
-                  <PeopleWhiteMark />
+                <div className="shrink-0" data-node-id="1:4265">
+                  <PeopleWhiteMark quadClassName="bg-primary rounded-bl-full" />
                 </div>
               </div>
             </div>
@@ -207,13 +224,23 @@ export function TeamPage() {
         </section>
 
         {/* Leadership — Figma 1:4281 */}
-        <section className="team-leaders" data-node-id="1:4281">
+        <section className="flex flex-col gap-12 w-full max-w-none m-0 p-12 bg-primary box-border max-[640px]:p-6" data-node-id="1:4281">
           {LEADERS.map((leader) => (
             <article
               key={leader.name}
-              className={`team-leader${leader.featured ? " team-leader--featured" : ""}`}
+              className={
+                leader.featured
+                  ? "flex items-stretch w-full h-[420px] min-h-[420px] max-[900px]:flex-col max-[900px]:h-auto max-[900px]:min-h-0"
+                  : "flex items-stretch w-full max-[900px]:flex-col"
+              }
             >
-              <div className="team-leader__photo">
+              <div
+                className={
+                  leader.featured
+                    ? "flex flex-col flex-[0_0_315px] w-[315px] min-h-[420px] h-[420px] self-stretch overflow-hidden bg-[#222] max-[900px]:flex-[0_0_280px] max-[900px]:w-[280px] max-[900px]:min-h-[360px] max-[900px]:h-[360px]"
+                    : "flex flex-col flex-[0_0_315px] w-[315px] min-h-[420px] self-stretch overflow-hidden bg-[#222] max-[900px]:flex-[0_0_280px] max-[900px]:w-[280px] max-[900px]:min-h-[360px]"
+                }
+              >
                 <TeamPhoto
                   src={leader.photo}
                   hoverSrc={leader.hoverPhoto}
@@ -222,13 +249,13 @@ export function TeamPage() {
                   variant="leader"
                 />
               </div>
-              <div className="team-leader__body">
-                <h2>{leader.name}</h2>
-                <p className="team-leader__role">{leader.role}</p>
-                <span className="team-leader__divider" aria-hidden />
-                <div className="team-leader__bio">
+              <div className={leader.featured ? "flex flex-1 flex-col min-w-0 p-6 bg-white box-border h-full" : "flex flex-1 flex-col min-w-0 p-6 bg-white box-border"}>
+                <h2 className="m-0 font-clash text-2xl font-semibold leading-normal tracking-[-0.5px] uppercase text-primary">{leader.name}</h2>
+                <p className="mt-0 mr-0 mb-1.5 ml-0 font-clash text-xs font-bold leading-4 tracking-[0.6px] uppercase text-primary/70">{leader.role}</p>
+                <span className="block w-6 h-0.5 bg-primary/40 mb-[11px]" aria-hidden />
+                <div className="flex-auto">
                   {leader.bio.map((p) => (
-                    <p key={p.slice(0, 48)}>{p}</p>
+                    <p key={p.slice(0, 48)} className="mt-0 mr-0 mb-3 last:mb-0 ml-0 font-clash text-sm font-medium leading-[19.25px] tracking-[0.5px] text-primary/85">{p}</p>
                   ))}
                 </div>
                 <ArrowBtn />
@@ -255,9 +282,12 @@ export function TeamPage() {
         </section> */}
 
         {/* Key team members — Figma 1:4312 / 1:4313 */}
-        <div className="team-members__outline-wrap" data-node-id="1:4312">
+        <div
+          className="relative h-[150px] overflow-hidden bg-white border-t-[17px] border-r-[17px] border-l-[17px] border-primary box-border"
+          data-node-id="1:4312"
+        >
           <h2
-            className="team-members__outline"
+            className="absolute top-[60%] left-1/2 m-0 font-industrial text-[clamp(48px,10vw,140px)] font-normal leading-none tracking-[0px] uppercase whitespace-nowrap text-transparent [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_#0048a0] [paint-order:stroke_fill] pointer-events-none -translate-x-1/2 -translate-y-1/2 max-[480px]:text-[clamp(24px,11vw,48px)]"
             aria-hidden
             data-node-id="1:4407"
           >
@@ -265,15 +295,12 @@ export function TeamPage() {
           </h2>
         </div>
 
-        <section className="team-members" data-node-id="1:4313">
-          <div className="team-members__grid">
+        <section className="bg-white" data-node-id="1:4313">
+          <div className="flex gap-9 items-start min-h-[660px] box-border pt-20 px-12 pb-6 max-[1200px]:flex-wrap max-[1200px]:min-h-0 max-[640px]:pt-12 max-[640px]:px-6 max-[640px]:pb-6">
             {MEMBERS.map((member) => (
-              <div
-                key={member.name}
-                className={`team-members__col team-members__col--offset-${member.offset}`}
-              >
-                <article className="team-card">
-                  <div className="team-card__photo">
+              <div key={member.name} className={MEMBER_COL_CLASSES[member.offset]}>
+                <article className="flex flex-col w-full">
+                  <div className="flex h-[360px] flex-col justify-center overflow-hidden bg-[#222] cursor-pointer">
                     <TeamPhoto
                       src={member.photo}
                       hoverSrc={member.hoverPhoto}
@@ -282,16 +309,16 @@ export function TeamPage() {
                       variant="member"
                     />
                   </div>
-                  <div className="team-card__body">
-                    <h3>{member.name}</h3>
-                    <p className="team-card__role">{member.role}</p>
-                    <span className="team-card__divider" aria-hidden />
-                    <div className="team-card__bio">
+                  <div className="flex flex-auto flex-col justify-between min-h-[220px] p-6 bg-[#e6e6e4] box-border">
+                    <h3 className="m-0 font-clash text-xl font-bold leading-5 uppercase text-black">{member.name}</h3>
+                    <p className="mt-0 mr-0 mb-3 ml-0 font-clash text-xs font-bold leading-4 uppercase text-black/70">{member.role}</p>
+                    <span className="block w-6 h-0.5 bg-black/30 mb-2" aria-hidden />
+                    <div className="m-0">
                       {member.bio.map((line) => (
-                        <p key={line}>{line}</p>
+                        <p key={line} className="m-0 font-clash text-sm font-medium leading-[19.25px] text-black/85">{line}</p>
                       ))}
                     </div>
-                    <ArrowBtn />
+                    <ArrowBtn marginTopClass="mt-6" />
                   </div>
                 </article>
               </div>
@@ -300,18 +327,22 @@ export function TeamPage() {
         </section>
 
         {/* Join CTA — Figma 1:4363 */}
-        <section className="team-join frame-inner" data-node-id="1:4363">
-          <div className="team-join__photo" data-node-id="1:4364">
-            <img src={assets.teamPage.joinPhoto} alt="Delphic team" />
+        <section className="flex gap-[72px] items-center justify-center pt-6 px-24 pb-12 max-[900px]:flex-col max-[900px]:px-12 max-[640px]:px-6 frame-inner" data-node-id="1:4363">
+          <div className="flex-[0_0_504px] w-[504px] h-[241.5px] overflow-hidden leading-[0] max-[900px]:flex-none max-[900px]:w-full" data-node-id="1:4364">
+            <img className="block w-full h-full object-cover" src={assets.teamPage.joinPhoto} alt="Delphic team" />
           </div>
-          <div className="team-join__copy">
-            <p>
+          <div className="flex-1 max-w-[672px] flex flex-col gap-6">
+            <p className="m-0 font-clash text-lg font-medium tracking-[1px] uppercase text-black">
               OUR TEAM BRINGS TOGETHER DIVERSE PERSPECTIVES AND DEEP EXPERTISE
               TO SOLVE COMPLEX CHALLENGES AND BUILD FUTURE-READY SOLUTIONS.
             </p>
-            <Link to="/career" className="team-join__btn">
+            <Link
+              to="/career"
+              className="group inline-flex items-center gap-2 self-start py-4 px-[55px] rounded-full bg-primary text-white font-clash text-[17px] font-medium no-underline shadow-[0_0_2px_rgba(0,0,0,0.1),0_1px_8px_rgba(0,0,0,0.1)]"
+            >
               Join US
               <img
+                className="block w-6 h-6 origin-center [transition:transform_260ms_ease] group-hover:rotate-45 group-focus-visible:rotate-45"
                 src="/assets/header/cta-arrow.svg"
                 alt=""
                 width={24}
@@ -323,29 +354,29 @@ export function TeamPage() {
 
         {/* Strength stats — Figma 1:4373 */}
         <section
-          className="team-strength-wrap frame-inner"
+          className="box-border px-24 pb-[86px] max-[900px]:px-12 max-[900px]:pb-16 max-[640px]:px-6 max-[640px]:pb-12 frame-inner"
           data-node-id="1:4373"
         >
-          <div className="team-strength" data-node-id="1:4374">
-            <div className="team-strength__copy experts__intro">
-              <p className="team-strength__label section-label">OUR STRENGTH</p>
-              <h2 className="team-strength__title">
-                stronger <span>IMPACT.</span>
+          <div className="flex items-center justify-between gap-12 w-full p-12 bg-[#f2f2f0] box-border max-[900px]:flex-col max-[900px]:items-start max-[640px]:p-6" data-node-id="1:4374">
+            <div>
+              <p className="mb-2 font-['Industrial_Gothic_Single_Std',var(--font-industrial)] text-base font-normal not-italic leading-4 tracking-[1.4px] text-primary uppercase">OUR STRENGTH</p>
+              <h2 className="mt-0 mr-0 mb-2 ml-0 font-industrial text-[79px] tracking-[2px] uppercase text-black leading-none max-[900px]:text-[clamp(40px,8vw,79px)]">
+                stronger <span className="text-primary">IMPACT.</span>
               </h2>
-              <p className="team-strength__desc">
+              <p className="m-0 max-w-[254px] font-clash text-sm font-medium tracking-[1px] text-ink/70 capitalize">
                 Different Backgrounds, One Shared Mission. Maximum Impact.
               </p>
             </div>
-            <div className="team-strength__stats">
+            <div className="flex gap-16 pr-12 shrink-0 max-[900px]:flex-wrap max-[900px]:pr-0">
               {STRENGTH_STATS.map((stat) => (
-                <div key={stat.value} className="team-strength__stat">
-                  <p className="team-strength__value">{stat.value}</p>
-                  <p className="team-strength__stat-label">
+                <div key={stat.value}>
+                  <p className="mt-0 mr-0 mb-2 ml-0 font-clash text-[56px] font-bold tracking-[-1.4px] leading-[56px] text-black">{stat.value}</p>
+                  <p className="m-0 max-w-[180px] font-clash text-xs font-bold tracking-[0.6px] uppercase text-black flex flex-col">
                     {stat.label.map((line) => (
                       <span key={line}>{line}</span>
                     ))}
                   </p>
-                  <span className="team-strength__bar" aria-hidden />
+                  <span className="block w-6 h-[2.5px] bg-primary mt-3" aria-hidden />
                 </div>
               ))}
             </div>

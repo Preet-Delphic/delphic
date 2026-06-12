@@ -1,5 +1,5 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import './Header.css';
 
 const navItems = [
   { label: 'Home', to: '/' },
@@ -12,14 +12,27 @@ type HeaderProps = {
   variant?: 'hero' | 'fixed';
 };
 
+const headerVariantClasses = {
+  hero: 'absolute top-0 left-0 right-0',
+  fixed: 'fixed top-0 left-0 right-0 w-full border-b border-[rgba(16,16,16,0.6)]',
+} as const;
+
 export function Header({ variant = 'hero' }: HeaderProps) {
   const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
 
   return (
-    <header className={`header header--${variant}`} data-node-id="1:555">
+    <header
+      className={`relative z-20 box-border flex h-[88px] w-full items-center justify-between bg-white px-10 max-[768px]:px-6 max-[480px]:px-4 ${headerVariantClasses[variant]}`}
+      data-node-id="1:555"
+    >
       <Link
         to="/"
-        className="header__logo"
+        className="relative z-[1] block h-[51px] w-[100px] shrink-0"
         aria-label="Delphic Global home"
         data-node-id="1:556"
       >
@@ -28,22 +41,23 @@ export function Header({ variant = 'hero' }: HeaderProps) {
           alt="Delphic"
           width={100}
           height={51}
+          className="absolute inset-0 h-full max-w-none w-full object-contain object-left pointer-events-none"
         />
       </Link>
 
       <nav
-        className="header__nav-pill"
+        className="absolute left-1/2 -translate-x-1/2 shrink-0 flex items-center rounded-[64px] border border-black bg-white/30 px-6 py-3 max-[1100px]:hidden"
         aria-label="Main navigation"
         data-node-id="1:558"
       >
-        <ul className="header__links" data-node-id="1:559">
+        <ul className="flex shrink-0 items-start gap-10 m-0 p-0 list-none" data-node-id="1:559">
           {navItems.map((item) => (
             <li key={item.to}>
               <Link
                 to={item.to}
-                className={
-                  location.pathname === item.to ? 'header__link--active' : ''
-                }
+                className={`font-nav text-base font-normal leading-none uppercase whitespace-nowrap no-underline hover:text-[#003578] ${
+                  location.pathname === item.to ? 'text-primary' : 'text-[#101010]'
+                }`}
               >
                 {item.label}
               </Link>
@@ -52,19 +66,62 @@ export function Header({ variant = 'hero' }: HeaderProps) {
         </ul>
       </nav>
 
-      <a href="/#contact" className="header__cta" data-node-id="1:564">
-        <span className="header__cta-text" data-node-id="1:566">
-          Get In Touch
-        </span>
-        <span className="header__cta-icon" data-node-id="1:567">
-          <img
-            src="/assets/header/cta-arrow.svg"
-            alt=""
-            width={24}
-            height={24}
-          />
-        </span>
-      </a>
+      <div className="flex items-center gap-3">
+        <a
+          href="/#contact"
+          className="group relative z-[1] box-border inline-flex h-14 shrink-0 items-center gap-4 rounded-full bg-primary py-4 pr-[39px] pl-[55px] no-underline hover:bg-[#003a85] hover:shadow-[0_4px_16px_rgba(0,72,160,0.35)] active:bg-[#002f6e] active:scale-[0.98] max-[1100px]:h-12 max-[1100px]:gap-2 max-[1100px]:py-3 max-[1100px]:pl-6 max-[1100px]:pr-4 max-[400px]:pl-3.5 max-[400px]:pr-3.5"
+          data-node-id="1:564"
+        >
+          <span className="font-clash text-base leading-6 font-medium text-white text-center whitespace-nowrap max-[400px]:hidden" data-node-id="1:566">
+            Get In Touch
+          </span>
+          <span className="flex shrink-0 items-center self-stretch" data-node-id="1:567">
+            <img
+              src="/assets/header/cta-arrow.svg"
+              alt=""
+              width={24}
+              height={24}
+              className="block h-6 w-[23.781px] shrink-0 transition-opacity duration-[450ms] ease-in-out group-hover:opacity-[0.85]"
+            />
+          </span>
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className="hidden max-[1100px]:flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[5px] rounded-full border border-black/15 bg-white"
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-nav"
+        >
+          <span className={`block h-[2px] w-5 bg-[#101010] transition-transform duration-300 ${isMenuOpen ? 'translate-y-[7px] rotate-45' : ''}`} />
+          <span className={`block h-[2px] w-5 bg-[#101010] transition-opacity duration-300 ${isMenuOpen ? 'opacity-0' : ''}`} />
+          <span className={`block h-[2px] w-5 bg-[#101010] transition-transform duration-300 ${isMenuOpen ? '-translate-y-[7px] -rotate-45' : ''}`} />
+        </button>
+      </div>
+
+      {isMenuOpen && (
+        <div
+          id="mobile-nav"
+          className="absolute top-full left-0 right-0 z-30 hidden max-[1100px]:block border-b border-[rgba(16,16,16,0.6)] bg-white shadow-[0_12px_24px_rgba(16,16,16,0.08)]"
+        >
+          <ul className="m-0 flex list-none flex-col gap-1 p-4">
+            {navItems.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`block rounded-2xl px-4 py-3 font-nav text-base font-normal uppercase no-underline hover:bg-primary/5 hover:text-[#003578] ${
+                    location.pathname === item.to ? 'bg-primary/5 text-primary' : 'text-[#101010]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

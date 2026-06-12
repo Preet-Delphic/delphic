@@ -1,7 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import { fadeUp, staggerContainerCards, viewportOnce, ease } from './animations';
-import './StatsSection.css';
 
 const STATS = [
   {
@@ -37,9 +36,10 @@ const STATS = [
 
 interface StatItemProps {
   stat: (typeof STATS)[number];
+  isLast?: boolean;
 }
 
-function StatItem({ stat }: StatItemProps) {
+function StatItem({ stat, isLast = false }: StatItemProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
   const [displayValue, setDisplayValue] = useState(0);
@@ -77,16 +77,16 @@ function StatItem({ stat }: StatItemProps) {
   return (
     <motion.div
       ref={ref}
-      className="stats__item"
+      className="box-border flex w-[303px] flex-[0_0_303px] flex-col items-center justify-center gap-[13px] pb-[42px] max-[1320px]:w-auto max-[1320px]:max-w-[303px] max-[1320px]:min-w-[260px] max-[1320px]:flex-[1_1_260px] max-[700px]:max-w-[303px] max-[700px]:flex-[1_1_100%] max-[700px]:pb-0"
       data-node-id={stat.nodeId}
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
       variants={fadeUp}
     >
-      <div className="stats__icon-wrap">
+      <div className="h-[72px] w-[72px] shrink-0">
         <img
-          className="stats__icon"
+          className="block h-[72px] w-[72px]"
           src={stat.icon}
           alt=""
           width={72}
@@ -94,12 +94,18 @@ function StatItem({ stat }: StatItemProps) {
           decoding="async"
         />
       </div>
-      <div className="stats__copy">
-        <p className="stats__value">
+      <div className="flex w-[207px] flex-col items-center justify-center gap-1 text-center">
+        <p className="m-0 font-clash text-[42px] leading-none font-semibold text-black whitespace-nowrap">
           {displayValue}
           {suffix}
         </p>
-        <p className="stats__label">{stat.label}</p>
+        <p
+          className={`m-0 font-clash text-base leading-none font-semibold text-black ${
+            isLast ? 'max-w-[170px] whitespace-normal' : ''
+          }`}
+        >
+          {stat.label}
+        </p>
       </div>
     </motion.div>
   );
@@ -107,16 +113,19 @@ function StatItem({ stat }: StatItemProps) {
 
 export function StatsSection() {
   return (
-    <section className="stats frame" data-node-id="1:671">
+    <section
+      className="frame box-border min-h-[369px] border-t-[36px] border-b-[36px] border-[#0048a0] bg-white max-[700px]:min-h-0 max-[700px]:border-t-[24px] max-[700px]:border-b-[24px]"
+      data-node-id="1:671"
+    >
       <motion.div
-        className="stats__inner"
+        className="m-0 box-border flex flex-wrap items-center justify-center gap-[30px] px-[69px] py-[110px] max-[1320px]:px-0 max-[700px]:gap-10 max-[700px]:px-6 max-[700px]:py-16"
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
         variants={staggerContainerCards}
       >
-        {STATS.map((stat) => (
-          <StatItem key={stat.label} stat={stat} />
+        {STATS.map((stat, index) => (
+          <StatItem key={stat.label} stat={stat} isLast={index === STATS.length - 1} />
         ))}
       </motion.div>
     </section>

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import './CultureBandSection.css';
 
 const CULTURE_PHOTOS = [
   '/assets/activities/culture-1.png',
@@ -31,28 +30,43 @@ type CultureBandSectionProps = {
 export function CultureBandSection({ inset = 48 }: CultureBandSectionProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
+  const insetX =
+    inset === 96
+      ? 'px-24 max-[900px]:px-12 max-[640px]:px-6'
+      : 'px-12 max-[640px]:px-6';
+
   return (
-    <section
-      className={`culture-band culture-band--inset-${inset}`}
-      data-node-id="1:2594"
-    >
-      <div className="culture-band__header" data-node-id="1:2596">
-        <div className="culture-band__blue" aria-hidden data-node-id="1:2595" />
-        <div className=" experts__intro culture-band__header-inner ">
-          <p className="section-label culture-band__label " data-node-id="1:2599">
+    <section className="bg-white" data-node-id="1:2594">
+      <div
+        className="relative mx-[calc(50%-50vw)] box-border w-screen max-w-[100vw]"
+        data-node-id="1:2596"
+      >
+        <div
+          className="absolute top-1 right-0 left-0 z-0 h-[170px] bg-primary"
+          aria-hidden
+          data-node-id="1:2595"
+        />
+        <div className={`relative z-[1] box-border pt-11 ${insetX}`}>
+          <p
+            className="section-label mt-0 mb-6 font-industrial text-base leading-4 font-normal text-white"
+            data-node-id="1:2599"
+          >
             Delphic Culture
           </p>
-          <h2 className="culture-band__title" data-node-id="1:2600">
+          <h2
+            className="m-0 font-industrial text-[87px] leading-[78px] font-normal text-white uppercase max-[900px]:text-[clamp(40px,8vw,87px)] max-[900px]:leading-[0.9]"
+            data-node-id="1:2600"
+          >
             Work Hard, Have Fun, Grow{' '}
-            <span className="culture-band__accent">Together</span>
+            <span className="text-[#101010]">Together</span>
           </h2>
-          <div className="culture-band__spacer" aria-hidden data-node-id="1:2601" />
+          <div className="h-[23px]" aria-hidden data-node-id="1:2601" />
         </div>
       </div>
 
-      <div className="culture-band__content">
+      <div className={`box-border pt-6 pb-[72px] ${insetX}`}>
         <div
-          className="culture-band__mosaic"
+          className="flex h-[501.328px] w-full gap-1 max-[900px]:h-auto max-[900px]:flex-wrap"
           data-node-id="1:2602"
           onMouseLeave={() => setActiveIndex(null)}
         >
@@ -61,17 +75,19 @@ export function CultureBandSection({ inset = 48 }: CultureBandSectionProps) {
               activeIndex === null
                 ? DEFAULT_FLEX[index]
                 : HOVER_FLEX[activeIndex][index];
+            const isActive = activeIndex === index;
 
             return (
               <div
                 key={src}
-                className={`culture-band__tile${
-                  activeIndex === index ? ' culture-band__tile--active' : ''
+                className={`relative h-full min-w-[28px] shrink overflow-hidden [mix-blend-mode:luminosity] cursor-pointer transition-[flex-grow] duration-[0.55s] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none after:absolute after:inset-0 after:pointer-events-none after:transition-[background] after:duration-[0.55s] after:ease-in-out motion-reduce:after:transition-none after:content-[''] max-[900px]:min-h-[200px] max-[900px]:!flex-[1_1_calc(33%-4px)] ${
+                  isActive ? 'z-[1] after:bg-black/8' : 'after:bg-black/20'
                 }`}
                 style={{ flexGrow: flex, flexBasis: 0 }}
                 onMouseEnter={() => setActiveIndex(index)}
               >
                 <img
+                  className="block h-full w-full object-cover"
                   src={src}
                   alt=""
                   loading={index < 3 ? 'eager' : 'lazy'}

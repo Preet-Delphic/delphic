@@ -6,7 +6,6 @@ import {
   staggerContainerCards,
   viewportOnce,
 } from './animations';
-import './PeopleSection.css';
 
 /** Figma 1:605 — portrait slots with exact crops; color on hover */
 const TEAM_PHOTOS = [
@@ -50,39 +49,60 @@ const TEAM_PHOTOS = [
 
 export function PeopleSection() {
   return (
-    <section className="people frame" data-node-id="1:595">
-      <div className="people__top-bar" aria-hidden data-node-id="1:597" />
-      <div className="people__bottom-bar" aria-hidden data-node-id="1:596" />
-      <div className="people__side-glow" aria-hidden data-node-id="1:598" />
+    <section
+      className="frame mx-0 box-border h-[818px] max-w-none overflow-hidden border-b border-white/20 bg-white max-[1200px]:h-auto max-[1200px]:min-h-[818px]"
+      data-node-id="1:595"
+    >
+      <div
+        className="absolute top-[-10.5px] left-0 z-[1] h-[242px] w-full bg-primary pointer-events-none"
+        aria-hidden
+        data-node-id="1:597"
+      />
+      <div
+        className="absolute top-[705px] left-0 z-[1] h-[161px] w-full bg-primary pointer-events-none"
+        aria-hidden
+        data-node-id="1:596"
+      />
+      <div
+        className="absolute top-[835.5px] left-[-71px] z-0 h-[1582px] w-[77px] origin-center rotate-90 rounded-br-[999px] bg-[rgba(0,72,160,0.4)] blur-[50px] pointer-events-none"
+        aria-hidden
+        data-node-id="1:598"
+      />
 
-      <div className="people__mark">
+      <div className="absolute top-[15.5px] right-[26px] z-10 pointer-events-none max-[900px]:top-3 max-[900px]:right-4">
         <PeopleWhiteMark />
       </div>
 
-      <div className="people__container" data-node-id="1:599">
+      <div
+        className="absolute top-[81px] left-15 z-[2] box-border flex h-[624px] w-[min(1344px,calc(100%-50px))] flex-col max-[1200px]:relative max-[1200px]:top-auto max-[1200px]:left-auto max-[1200px]:right-auto max-[1200px]:m-0 max-[1200px]:h-auto max-[1200px]:min-h-[624px] max-[1200px]:w-full max-[1200px]:max-w-none max-[1200px]:px-[25px] max-[1200px]:pt-[81px] max-[1200px]:pb-[113px] max-[900px]:pt-16 max-[900px]:pb-24"
+        data-node-id="1:599"
+      >
         <motion.div
-          className="people__heading-wrap"
+          className="h-[234px] w-full max-w-[408px] flex-[0_0_234px] max-[900px]:h-auto max-[900px]:min-h-[180px] max-[900px]:max-w-none"
           data-node-id="1:601"
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
           variants={staggerContainerCards}
         >
-          <h2 className="people__heading" data-node-id="1:602">
+          <h2
+            className="m-0 font-industrial text-[87px] leading-[78px] font-normal tracking-[3px] uppercase max-[900px]:text-[clamp(48px,10vw,87px)] max-[900px]:leading-[0.9]"
+            data-node-id="1:602"
+          >
             <motion.span
-              className="people__heading-line people__heading-line--white people__heading-line--icon"
+              className="flex flex-row items-baseline gap-3 whitespace-nowrap text-white"
               variants={headingLineDown}
             >
-              <span className="people__heading-text">PEOPLE.</span>
+              <span className="shrink-0">PEOPLE.</span>
             </motion.span>
             <motion.span
-              className="people__heading-line people__heading-line--white people__heading-line--icon"
+              className="flex flex-row items-baseline gap-3 whitespace-nowrap text-white"
               variants={headingLineDown}
             >
-              <span className="people__heading-text">PASSION.</span>
+              <span className="shrink-0">PASSION.</span>
             </motion.span>
             <motion.span
-              className="people__heading-line people__heading-line--fade"
+              className="block whitespace-nowrap bg-[linear-gradient(180deg,#101010_0%,#101010_38%,rgba(16,16,16,0.4)_68%,rgba(16,16,16,0)_100%)] bg-clip-text text-[#101010] [-webkit-text-fill-color:transparent]"
               variants={headingLineDown}
             >
               POSSIBILITIES.
@@ -90,9 +110,12 @@ export function PeopleSection() {
           </h2>
         </motion.div>
 
-        <div className="people__row" data-node-id="1:604">
+        <div
+          className="flex h-[390px] flex-[0_0_390px] flex-row items-start gap-16 max-[1344px]:gap-12 max-[1200px]:h-auto max-[1200px]:flex-none max-[1200px]:flex-col"
+          data-node-id="1:604"
+        >
           <motion.div
-            className="people__gallery"
+            className="relative flex h-[390px] w-[792px] flex-[0_0_792px] items-stretch gap-2 max-[1344px]:w-auto max-[1344px]:min-w-0 max-[1344px]:max-w-[792px] max-[1344px]:flex-[1_1_auto] max-[1200px]:w-full max-[1200px]:max-w-[792px] max-[900px]:max-w-full max-[900px]:overflow-x-auto"
             data-node-id="1:605"
             initial="hidden"
             whileInView="visible"
@@ -102,13 +125,15 @@ export function PeopleSection() {
             {TEAM_PHOTOS.map((photo, index) => (
               <motion.div
                 key={photo.src}
-                className={`people__photo${photo.bordered ? ' people__photo--bordered' : ''}`}
+                className={`group relative h-[390px] w-[126px] flex-[0_0_126px] cursor-pointer overflow-hidden ${
+                  photo.bordered ? 'box-border border-r border-ink/10 pr-px' : ''
+                }`}
                 data-node-id={`1:${606 + index}`}
                 variants={fadeUp}
               >
-                <div className="people__photo-crop">
+                <div className="absolute inset-0 overflow-hidden">
                   <img
-                    className="people__photo-img"
+                    className="absolute max-w-none object-cover grayscale brightness-[0.85] transition-none group-hover:grayscale-0 group-hover:brightness-100 group-focus-within:grayscale-0 group-focus-within:brightness-100"
                     src={photo.colorSrc}
                     alt=""
                     style={{
@@ -124,14 +149,14 @@ export function PeopleSection() {
           </motion.div>
 
           <motion.div
-            className="people__content"
+            className="box-border flex h-[390px] w-[488px] flex-[0_0_488px] flex-col items-stretch pt-6 max-[1344px]:w-auto max-[1344px]:min-w-[280px] max-[1344px]:flex-[1_1_488px] max-[1200px]:h-auto max-[1200px]:min-h-0 max-[1200px]:w-full max-[1200px]:max-w-[488px]"
             data-node-id="1:625"
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
             variants={fadeUp}
           >
-            <p className="people__text" data-node-id="1:626">
+            <p className="m-0 w-full font-clash text-2xl leading-[30px] font-medium text-black" data-node-id="1:626">
               We believe great technology starts with great people. Our team of
               thinkers, builders, and problem solvers bring together diverse
               perspectives and deep expertise to create solutions that make a
@@ -139,7 +164,7 @@ export function PeopleSection() {
             </p>
             <motion.a
               href="#contact"
-              className="people__btn"
+              className="mt-6 inline-flex self-center items-center justify-center gap-3 rounded-[18px] border border-primary bg-transparent px-4 py-2 font-clash text-lg leading-none font-medium text-primary no-underline whitespace-nowrap transition-colors duration-[0.45s] ease-in-out hover:bg-primary hover:text-white"
               data-node-id="1:627"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}

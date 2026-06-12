@@ -1,9 +1,7 @@
-import './ExpertsOutline.css';
-
 export function ExpertsOutline() {
   return (
     <svg
-      className="experts-outline"
+      className="block ml-28 h-[200px] w-full aspect-[886/200] overflow-visible pointer-events-none select-none max-[1200px]:h-full"
       xmlns="http://www.w3.org/2000/svg"
       width="558"
       height="168"

@@ -1,5 +1,4 @@
 import { assets } from '../assets';
-import './SocialMediaSection.css';
 
 const SOCIAL_LINKS = [
   { href: 'https://twitter.com/delphicglobal', icon: assets.activities.socialTwitter, label: 'X' },
@@ -10,7 +9,7 @@ const SOCIAL_LINKS = [
 function ReelPlayIcon() {
   return (
     <svg
-      className="social-media__play-icon"
+      className="block h-6 w-6 shrink-0"
       width="24"
       height="24"
       viewBox="0 0 24 24"
@@ -30,33 +29,51 @@ type SocialMediaSectionProps = {
 };
 
 export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
+  const insetX =
+    inset === 96
+      ? 'px-24 max-[900px]:px-12 max-[640px]:px-6'
+      : 'px-12 max-[640px]:px-6';
+
   return (
-    <section
-      className={`social-media social-media--inset-${inset}`}
-      data-node-id="1:2613"
-    >
-      <div className="social-media__inner" data-node-id="1:2615">
-        <p className="social-media__outline" aria-hidden data-node-id="1:2614">
+    <section className="relative box-border overflow-visible bg-white py-32 max-[640px]:py-20" data-node-id="1:2613">
+      <div
+        className={`relative mx-auto box-border flex max-w-[1440px] items-start gap-[41px] overflow-visible ${insetX} max-[1100px]:flex-col max-[1100px]:gap-12`}
+        data-node-id="1:2615"
+      >
+        <p
+          className="pointer-events-none absolute top-[77px] left-[69.3%] z-[2] m-0 font-industrial text-[100px] leading-none tracking-[-4px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_rgba(0,72,160,0.4)] [paint-order:stroke_fill] max-[1100px]:text-[clamp(48px,10vw,100px)] max-[640px]:top-12 max-[640px]:right-0 max-[640px]:left-auto max-[640px]:text-[48px] max-[640px]:[-webkit-text-stroke-width:1px]"
+          aria-hidden
+          data-node-id="1:2614"
+        >
           Social Media
         </p>
-        <div className="social-media__copy experts__intro" data-node-id="1:2616">
-          <p className="social-media__label section-label" data-node-id="1:2620">
+        <div
+          className="relative z-[1] flex-[0_0_423px] py-11 max-[1100px]:max-w-[423px] max-[1100px]:flex-none max-[1100px]:w-full"
+          data-node-id="1:2616"
+        >
+          <p
+            className="mb-6 font-industrial text-base leading-4 font-normal tracking-[1.4px] text-primary uppercase"
+            data-node-id="1:2620"
+          >
             Social Media
           </p>
-          <h2 className="social-media__title" data-node-id="1:2621">
-            <span className="social-media__title-line">Follow us</span>
-            <span className="social-media__title-line">
-              on <span className="social-media__title-accent">Instagram</span>
+          <h2
+            className="mb-1 font-industrial text-[87px] leading-[78px] text-[#101010] uppercase max-[1100px]:text-[clamp(40px,8vw,87px)] max-[1100px]:leading-[0.9]"
+            data-node-id="1:2621"
+          >
+            <span className="block">Follow us</span>
+            <span className="block">
+              on <span className="text-primary">Instagram</span>
             </span>
           </h2>
-          <p className="social-media__desc" data-node-id="1:2623">
+          <p className="m-0 max-w-[423px] font-clash text-base leading-normal font-medium text-ink/80" data-node-id="1:2623">
             Behind-the-scenes moments, team highlights, celebrations, and a peek
             into life at Delphic.
           </p>
-          <div className="social-media__links" data-node-id="1:2624">
+          <div className="mt-4 flex flex-col gap-6" data-node-id="1:2624">
             <a
               href="https://instagram.com/delphicglobal"
-              className="social-media__handle"
+              className="inline-flex items-center gap-2 pt-4 font-clash text-[39px] leading-normal text-primary no-underline lowercase max-[640px]:text-[clamp(28px,7vw,39px)]"
               target="_blank"
               rel="noopener noreferrer"
               data-node-id="1:2625"
@@ -69,12 +86,12 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
                 height={26}
               />
             </a>
-            <div className="social-media__icons" data-node-id="1:2629">
+            <div className="flex items-center gap-2 pt-4" data-node-id="1:2629">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="social-media__icon"
+                  className="flex leading-none"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={link.label}
@@ -86,19 +103,25 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
           </div>
         </div>
 
-        <div className="social-media__reels" data-node-id="1:2636">
+        <div
+          className="relative z-[3] flex h-[501.328px] min-w-0 flex-1 gap-1 max-[1100px]:h-[420px] max-[1100px]:w-full max-[640px]:h-auto max-[640px]:flex-wrap"
+          data-node-id="1:2636"
+        >
           {assets.activities.reels.map((src, index) => (
             <button
               key={src}
               type="button"
-              className="social-media__reel"
+              className="relative h-full min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden border border-primary bg-[#101010] p-0 max-[640px]:h-auto max-[640px]:min-h-[240px] max-[640px]:flex-[1_1_calc(50%-4px)]"
               aria-label={`Play Instagram reel ${index + 1}`}
             >
-              <span className="social-media__reel-media">
-                <img className="social-media__reel-img" src={src} alt="" />
+              <span className="absolute inset-0 z-0">
+                <img className="block h-full w-full max-w-none object-cover object-center" src={src} alt="" />
               </span>
-              <span className="social-media__play" aria-hidden>
-                <span className="social-media__play-circle">
+              <span
+                className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center before:absolute before:inset-0 before:bg-ink/12 before:content-['']"
+                aria-hidden
+              >
+                <span className="relative z-[1] box-border flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
                   <ReelPlayIcon />
                 </span>
               </span>
@@ -108,12 +131,12 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
       </div>
 
       <div
-        className="social-media__bar social-media__bar--top"
+        className="absolute top-0 left-0 z-0 h-14 w-[64.44%] bg-primary max-[640px]:w-1/2"
         aria-hidden
         data-node-id="1:2654"
       />
       <div
-        className="social-media__bar social-media__bar--bottom"
+        className="absolute bottom-0 left-[35.56%] z-0 h-14 w-[64.44%] bg-primary max-[640px]:left-1/2 max-[640px]:w-1/2"
         aria-hidden
         data-node-id="1:2653"
       />

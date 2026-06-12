@@ -1,10 +1,16 @@
-import './MissionDelphicMark.css';
+type MissionDelphicMarkProps = {
+  className?: string;
+  sizeClassName?: string;
+};
 
 /** Figma node 1:590 — exported mark asset */
-export function MissionDelphicMark() {
+export function MissionDelphicMark({
+  className = '',
+  sizeClassName = 'h-[158px] w-[158px]',
+}: MissionDelphicMarkProps) {
   return (
     <img
-      className="mission-mark"
+      className={`block shrink-0 ${sizeClassName} ${className}`}
       src="/assets/mission/delphic-mark.png"
       alt=""
       width={178}
