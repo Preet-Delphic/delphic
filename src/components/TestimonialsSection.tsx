@@ -7,6 +7,42 @@ const leftExtraPhoto = assets.testimonials.mosaicLeftExtra;
 const rightExtraPhoto = assets.testimonials.mosaicRightExtra;
 const rightGridPhotos = assets.testimonials.mosaicRight;
 
+type TestimonialThumbProps = {
+  src: string;
+  className?: string;
+  slotClassName?: string;
+  nodeId?: string;
+};
+
+function TestimonialCaption() {
+  return (
+    <span className="testimonials__thumb-caption" aria-hidden="true">
+      <span className="testimonials__thumb-name">Arjun Mehta</span>
+      <span className="testimonials__thumb-role">CTO</span>
+      <span className="testimonials__thumb-company">Finvest Solutions</span>
+    </span>
+  );
+}
+
+function TestimonialThumb({
+  src,
+  className = '',
+  slotClassName = '',
+  nodeId,
+}: TestimonialThumbProps) {
+  return (
+    <div
+      className={`testimonials__thumb-slot${slotClassName ? ` ${slotClassName}` : ''}`}
+      data-node-id={nodeId}
+    >
+      <div className={`testimonials__thumb${className ? ` ${className}` : ''}`}>
+        <img src={src} alt="" />
+        <TestimonialCaption />
+      </div>
+    </div>
+  );
+}
+
 export function TestimonialsSection() {
   return (
     <section className="testimonials frame" data-node-id="1:1129">
@@ -42,17 +78,18 @@ export function TestimonialsSection() {
               <div className="testimonials__cluster testimonials__cluster--left" data-node-id="1:1143">
                 <div className="testimonials__grid" data-node-id="1:1144">
                   {leftGridPhotos.map((src, index) => (
-                    <div
+                    <TestimonialThumb
                       key={src}
-                      className={`testimonials__thumb${index === 0 ? ' testimonials__thumb--overlay' : ''}`}
-                    >
-                      <img src={src} alt="" />
-                    </div>
+                      src={src}
+                      className={index === 0 ? 'testimonials__thumb--overlay' : ''}
+                    />
                   ))}
                 </div>
-                <div className="testimonials__thumb testimonials__thumb--solo" data-node-id="1:1153">
-                  <img src={leftExtraPhoto} alt="" />
-                </div>
+                <TestimonialThumb
+                  src={leftExtraPhoto}
+                  slotClassName="testimonials__thumb-slot--solo"
+                  nodeId="1:1153"
+                />
               </div>
 
               <article className="testimonials__featured" data-node-id="1:1167">
@@ -74,14 +111,14 @@ export function TestimonialsSection() {
               </article>
 
               <div className="testimonials__cluster testimonials__cluster--right" data-node-id="1:1155">
-                <div className="testimonials__thumb testimonials__thumb--solo" data-node-id="1:1156">
-                  <img src={rightExtraPhoto} alt="" />
-                </div>
+                <TestimonialThumb
+                  src={rightExtraPhoto}
+                  slotClassName="testimonials__thumb-slot--solo"
+                  nodeId="1:1156"
+                />
                 <div className="testimonials__grid" data-node-id="1:1158">
                   {rightGridPhotos.map((src) => (
-                    <div key={src} className="testimonials__thumb">
-                      <img src={src} alt="" />
-                    </div>
+                    <TestimonialThumb key={src} src={src} />
                   ))}
                 </div>
               </div>

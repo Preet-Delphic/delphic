@@ -1,4 +1,3 @@
-import { assets } from '../assets';
 import { MissionDelphicMark } from './MissionDelphicMark';
 import './ReasonsIntroSection.css';
 
@@ -14,13 +13,7 @@ export function ReasonsIntroSection() {
               <span className="reasons-intro__heading-line">
                 <span>WORK WITH </span>
                 <span className="reasons-intro__heading-accent">US.</span>
-                <img
-                  className="reasons-intro__heading-mark"
-                  src={assets.expertise.headingAccent}
-                  alt=""
-                  width={48}
-                  height={24}
-                />
+                
               </span>
             </h2>
             <p className="reasons-intro__desc">

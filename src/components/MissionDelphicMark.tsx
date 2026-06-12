@@ -7,8 +7,8 @@ export function MissionDelphicMark() {
       className="mission-mark"
       src="/assets/mission/delphic-mark.png"
       alt=""
-      width={158}
-      height={158}
+      width={178}
+      height={178}
       aria-hidden
       data-node-id="1:590"
     />

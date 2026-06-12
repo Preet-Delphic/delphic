@@ -54,10 +54,10 @@
   gap: 105.833px;
   width: fit-content;
   max-width: 100%;
-  min-height: 122px;
+  min-height: 100px;
   padding: 8px 42.333px;
   cursor: default;
-  transition: width var(--transition-duration-slow) var(--transition-ease);
+  transition: min-height var(--transition-duration) var(--transition-ease-in-out);
 }
 
 .why-choose__item-bg {
@@ -78,10 +78,10 @@
   flex: 0 0 auto;
   margin: 0;
   font-family: 'Monument Extended', var(--font-industrial);
-  font-size: 100px;
+  font-size: 76px;
   font-weight: 400;
   font-style: normal;
-  line-height: 1.4;
+  line-height: 140%;
   letter-spacing: 0;
   color: rgba(255, 255, 255, 0.6);
   transition:
@@ -90,7 +90,7 @@
 }
 
 .why-choose__item:last-child .why-choose__title {
-  font-size: 68px;
+  font-size: 76px;
 }
 
 .why-choose__detail {
@@ -129,6 +129,7 @@
 
 .why-choose__item.is-active {
   width: min(1270px, 100%);
+  min-height: 160px;
 }
 
 .why-choose__item.is-active .why-choose__item-bg {
@@ -136,7 +137,7 @@
 }
 
 .why-choose__item.is-active .why-choose__title {
-  font-size: 76px;
+  font-size: 90px;
   color: #faf7ef;
 }
 
@@ -152,15 +153,15 @@
   }
 
   .why-choose__title {
-    font-size: clamp(48px, 10vw, 100px);
+    font-size: clamp(32px, 5vw, 60px);
   }
 
   .why-choose__item:last-child .why-choose__title {
-    font-size: clamp(40px, 8vw, 68px);
+    font-size: clamp(32px, 5vw, 60px);
   }
 
   .why-choose__item.is-active .why-choose__title {
-    font-size: clamp(44px, 8vw, 76px);
+    font-size: clamp(64px, 8vw, 90px);
   }
 }
 

@@ -43,7 +43,8 @@
 .experts__heading {
   font-size: 87px;
   line-height: 0.88;
-  letter-spacing: 0;
+  letter-spacing: -2px;
+    line-height: 73px;
   margin: 0;
 }
 

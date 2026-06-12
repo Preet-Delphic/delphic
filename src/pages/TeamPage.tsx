@@ -194,13 +194,7 @@ export function TeamPage() {
                     <span className="team-hero__subtitle-line team-hero__subtitle-line--impact">
                       PASSION AND FOCUSED ON{" "}
                       <span className="team-hero__impact">IMPACT.</span>
-                      <img
-                        className="team-hero__accent-mark"
-                        src={assets.expertise.headingAccent}
-                        alt=""
-                        width={48}
-                        height={24}
-                      />
+                      
                     </span>
                   </p>
                 </div>
@@ -244,7 +238,7 @@ export function TeamPage() {
         </section>
 
         {/* Get In Touch CTA — Team Page */}
-        <section className="team-get-in-touch" data-node-id="1:4311">
+        {/* <section className="team-get-in-touch" data-node-id="1:4311">
           <div className="team-get-in-touch__inner">
             <a href="/#contact" className="team-get-in-touch__btn">
               <span className="team-get-in-touch__btn-text">Get In Touch</span>
@@ -258,7 +252,7 @@ export function TeamPage() {
               </span>
             </a>
           </div>
-        </section>
+        </section> */}
 
         {/* Key team members — Figma 1:4312 / 1:4313 */}
         <div className="team-members__outline-wrap" data-node-id="1:4312">

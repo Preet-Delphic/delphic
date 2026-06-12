@@ -29,7 +29,7 @@ export function GroupSection() {
               <span>MANY</span>
               <span className="group__heading-accent">
                 STRENGTH.
-                <span className="group__heading-rule" aria-hidden />
+                {/* <span className="group__heading-rule" aria-hidden /> */}
               </span>
             </h2>
             <p className="group__body" data-node-id="1:1499">

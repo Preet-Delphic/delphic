@@ -70,13 +70,7 @@ export function ContactSection() {
                 <span className="contact__heading-line">
                   <span>a </span>
                   <span className="contact__heading-accent">Conversation.</span>
-                  <img
-                    className="contact__heading-mark"
-                    src={assets.expertise.headingAccent}
-                    alt=""
-                    width={48}
-                    height={24}
-                  />
+                  
                 </span>
               </h2>
               <p className="contact__desc" data-node-id="1:1259">

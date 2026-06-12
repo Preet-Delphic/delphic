@@ -11,10 +11,6 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   font-family: var(--font-clash);
   font-weight: 400;
@@ -22,6 +18,27 @@ body {
   color: var(--color-text);
   background: var(--color-white);
   -webkit-font-smoothing: antialiased;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 img {
@@ -93,10 +110,19 @@ ul {
   text-transform: uppercase;
   line-height: 1;
   color: var(--color-text);
+ 
+
+  
+ 
+
+
+   
+
 }
 
 .display-heading .accent {
   color: var(--color-primary);
+  
 }
 
 .outline-text {

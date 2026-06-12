@@ -52,11 +52,14 @@
   font-size: 79px;
   font-weight: 400;
   font-style: normal;
-  line-height: 73px;
-  letter-spacing: 2px;
+  /* line-height: 73px;
+  letter-spacing: 2px; */
   text-transform: uppercase;
   color: #101010;
   max-width: 448px;
+  letter-spacing: -2px;
+  line-height: 73px;
+
 }
 
 .reasons-intro__heading > span {
@@ -108,8 +111,8 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 64px;
-  height: 64px;
+  width: 92px;
+  height: 92px;
 }
 
 .reasons-intro__watermark {
@@ -153,8 +156,8 @@
   .reasons-intro__decor .mission-mark {
     top: 0;
     right: 0;
-    width: 56px;
-    height: 56px;
+    width: 76px;
+    height: 76px;
   }
 
   .reasons-intro__watermark {

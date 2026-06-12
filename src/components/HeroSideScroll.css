@@ -13,9 +13,9 @@
 .hero-side-scroll__viewport {
   position: absolute;
   left: 0;
-  top: 96px;
+  top: 0;
   width: 140px;
-  height: calc(777px - 96px);
+  height: 777px;
   overflow: hidden;
 }
 
@@ -23,8 +23,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
-  padding-bottom: 24px;
+  gap: 0;
+  padding-bottom: 0;
   animation: hero-side-scroll-down 22s linear infinite;
   will-change: transform;
 }

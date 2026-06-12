@@ -5,11 +5,13 @@ import { TeamPage } from './pages/TeamPage';
 import { ActivitiesPage } from './pages/ActivitiesPage';
 import { Chatbot } from './components/Chatbot';
 import { Footer } from './components/Footer';
+import { SmoothScroll } from './components/SmoothScroll';
 import { ScrollToTop } from './components/ScrollToTop';
 
 function App() {
   return (
     <BrowserRouter>
+      <SmoothScroll />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />

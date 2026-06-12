@@ -34,13 +34,7 @@ export function ActivitiesPage() {
                     <span className="activities-hero__blue">Company Fun &amp;</span>
                     <span className="activities-hero__dark-line">
                       ACTIVITIES.
-                      <img
-                        className="activities-hero__accent"
-                        src="/assets/expertise/heading-accent.svg"
-                        alt=""
-                        width={48}
-                        height={24}
-                      />
+                      
                     </span>
                   </h1>
                   <p className="activities-hero__desc" data-node-id="1:2580">
@@ -62,7 +56,7 @@ export function ActivitiesPage() {
                       </div>
                     ))}
                   </div>
-                  <div className="activities-hero__wordmark flex " data-node-id="1:2591">
+                  <div className="activities-hero__wordmark  " data-node-id="1:2591">
                     <img src="/assets/global-wordmark.png" alt="" width={248} height={126} />
                     <span className=''>Global</span>
                   </div>

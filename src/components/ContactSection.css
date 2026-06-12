@@ -88,7 +88,7 @@
   font-weight: 400;
   font-style: normal;
   line-height: 73px;
-  letter-spacing: 2px;
+  letter-spacing: -2px;
   text-transform: uppercase;
   color: #101010;
 }
@@ -140,8 +140,8 @@
 }
 
 .contact__mark-wrap .mission-mark {
-  width: 64px;
-  height: 64px;
+  width: 112px;
+  height: 112px;
 }
 
 .contact__watermark {

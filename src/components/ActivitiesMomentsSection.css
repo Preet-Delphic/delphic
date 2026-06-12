@@ -46,8 +46,9 @@
   font-family: var(--font-industrial);
   font-size: 79px;
   line-height: 73px;
-  letter-spacing: 2px;
+  letter-spacing: -2px;
   text-transform: uppercase;
+  font-weight: 500;
   color: #101010;
 }
 

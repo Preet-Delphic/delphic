@@ -13,13 +13,13 @@ const TEAM_PHOTOS = [
     src: '/assets/people/photo-1.jpg',
     colorSrc: '/assets/people/photo-1-color.jpg',
     bordered: false,
-    crop: { width: '396.71%', height: '237.95%', left: '-155.3%', top: '0.12%' },
+    crop: { width: '396.71%', height: '237.95%', left: '-155.3%', top: '0%' },
   },
   {
     src: '/assets/people/photo-2.jpg',
     colorSrc: '/assets/people/photo-2-color.jpg',
     bordered: true,
-    crop: { width: '348.07%', height: '227.67%', left: '-136.89%', top: '-8.89%' },
+    crop: { width: '360%', height: '236%', left: '-142%', top: '0%' },
   },
   {
     src: '/assets/people/photo-3.jpg',
@@ -31,13 +31,13 @@ const TEAM_PHOTOS = [
     src: '/assets/people/photo-4.jpg',
     colorSrc: '/assets/people/photo-4-color.jpg',
     bordered: true,
-    crop: { width: '361.97%', height: '208.68%', left: '-128.22%', top: '0.04%' },
+    crop: { width: '396%', height: '228%', left: '-145%', top: '0%' },
   },
   {
     src: '/assets/people/photo-5.jpg',
     colorSrc: '/assets/people/photo-5-color.jpg',
     bordered: true,
-    crop: { width: '292.52%', height: '190.79%', left: '-93.62%', top: '-3.08%' },
+    crop: { width: '292.52%', height: '190.79%', left: '-93.62%', top: '0%' },
   },
 ] as const;
 

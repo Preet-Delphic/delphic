@@ -48,13 +48,7 @@ export function ExpertiseSection() {
             <span className="expertise__heading-line expertise__heading-line--icon">
               <span className="expertise__heading-text">REAL </span>
               <span className="expertise__heading-accent-text">IMPACT.</span>
-              <img
-                className="expertise__heading-mark"
-                src={assets.expertise.headingAccent}
-                alt=""
-                width={48}
-                height={24}
-              />
+              
             </span>
           </h2>
           <p className="expertise__desc" data-node-id="1:1010">

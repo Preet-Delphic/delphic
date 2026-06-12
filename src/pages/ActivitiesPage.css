@@ -61,7 +61,7 @@
   justify-content: space-between;
   max-width: 1272px;
   width: 100%;
-  min-height: 390px;
+  min-height: 320px;
   margin: 0;
 }
 
@@ -78,8 +78,8 @@
   font-family: var(--font-industrial);
   font-size: 87px;
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: 1px;
+  line-height: 72px;
+  letter-spacing: -2px;
   text-transform: uppercase;
 }
 
@@ -108,10 +108,10 @@
 }
 
 .activities-hero__desc {
-  margin: 0;
+  margin: 28px 0 0;
   max-width: 534px;
   font-family: var(--font-clash);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 24.38px;
   color: #000000;
@@ -125,17 +125,17 @@
   justify-content: space-between;
   gap: 48px;
   align-self: stretch;
-  min-height: 390px;
+  min-height: 320px;
 }
 
 .activities-hero__shapes {
   flex: 0 0 auto;
-  width: 430px;
-  height: 188px;
+  width: 330px;
+  height: 140px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 8px;
+  gap: 5px;
 }
 
 .activities-hero__shape {
@@ -161,9 +161,10 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 6px;
   width: 100%;
-  margin-top: auto;
+  margin-top: 0px;
+  transform: translateY(-32px);
 }
 
 .activities-hero__wordmark img {

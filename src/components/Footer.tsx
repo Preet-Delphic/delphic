@@ -92,8 +92,7 @@ export function Footer() {
                 aria-hidden
               />
               <address>
-                Orchid Business Park, Sohna Road, Central Park II, Sector 48,
-                Gurugram, Haryana – 122018
+                Ahmedabad | Gurugram | Indore
               </address>
             </li>
           </ul>
@@ -122,7 +121,7 @@ export function Footer() {
           />
           <div className="footer__bottom-inner">
             <p className="footer__copy" data-node-id="1:4413">
-              All rights reserved. Copyrights © 2022 Ltd.
+              Copyrights <strong className="mx-3" style={{margin : "5px 5px"}}> Delphic</strong> All right Reserved.
             </p>
             <nav className="footer__legal" aria-label="Legal" data-node-id="1:4414">
               <a href="#">Privacy Policy</a>

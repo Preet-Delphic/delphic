@@ -1,16 +1,29 @@
+import { useState } from 'react';
 import { assets } from '../assets';
 import './OfficesSection.css';
 
 const mapPins = [
-  { left: '10.31%', top: '24.05%' },
-  { left: '20.70%', top: '14.76%' },
-  { left: '37.67%', top: '10.48%' },
-  { left: '52.19%', top: '36.25%' },
-  { left: '56.42%', top: '29.60%' },
-  { left: '61.94%', top: '38.91%' },
+  { left: '16.4%', top: '31.6%', city: 'United States' },
+  { left: '20.8%', top: '20.2%', city: 'Canada' },
+  { left: '39.5%', top: '31.2%', city: 'United Kingdom' },
+  { left: '53.6%', top: '49.4%', city: 'Saudi Arabia' },
+  { left: '56.6%', top: '50.5%', city: 'UAE' },
+  {
+    left: '63.8%',
+    top: '48.3%',
+    city: 'India',
+    locations: ['Gurugram, Haryana', 'Ahmedabad, Gujarat', 'Indore, Madhya Pradesh'],
+  },
+  {
+    left: '78.8%',
+    top: '63.8%',
+    city: 'Singapore',
+  },
 ] as const;
 
 export function OfficesSection() {
+  const [activePin, setActivePin] = useState<number | null>(null);
+
   return (
     <section className="offices" data-node-id="1:3920">
       <div className="offices__top-bar" aria-hidden data-node-id="1:3830">
@@ -18,6 +31,9 @@ export function OfficesSection() {
           Find US
         </p>
       </div>
+      <p className="offices__watermark offices__watermark--body" aria-hidden>
+        Find US
+      </p>
 
       <div className="offices__inner">
         <div className="offices__grid">
@@ -54,15 +70,42 @@ export function OfficesSection() {
               alt="Global office locations map"
               data-node-id="1:3842"
             />
-            {mapPins.map((pin, index) => (
-              <span
-                key={`${pin.left}-${pin.top}`}
-                className="offices__pin"
-                style={{ left: pin.left, top: pin.top }}
-                aria-hidden
-                data-node-id={`1:${3843 + index}`}
-              />
-            ))}
+            {mapPins.map((mapPin, index) => {
+              const locations =
+                'locations' in mapPin ? mapPin.locations : undefined;
+
+              return (
+                <button
+                  key={`${mapPin.left}-${mapPin.top}`}
+                  type="button"
+                  className={`offices__pin${
+                    activePin === index ? ' offices__pin--active' : ''
+                  }`}
+                  style={{ left: mapPin.left, top: mapPin.top }}
+                  aria-label={
+                    locations
+                      ? `${mapPin.city}: ${locations.join(', ')}`
+                      : mapPin.city
+                  }
+                  onMouseEnter={() => setActivePin(index)}
+                  onMouseLeave={() => setActivePin(null)}
+                  onFocus={() => setActivePin(index)}
+                  onBlur={() => setActivePin(null)}
+                  data-node-id={`1:${3843 + index}`}
+                >
+                  <span className="offices__pin-tooltip" role="status">
+                    <strong>{mapPin.city}</strong>
+                    {locations && (
+                      <ul className="offices__pin-list">
+                        {locations.map((location) => (
+                          <li key={location}>{location}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
