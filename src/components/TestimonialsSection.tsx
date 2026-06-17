@@ -71,14 +71,14 @@ function TestimonialThumb({
 
 export function TestimonialsSection() {
   return (
-    <section className="frame z-[2] min-h-[696px] max-w-none overflow-visible bg-white p-0 box-border" data-node-id="1:1129">
+    <section className="frame z-[2] min-h-[696px] max-w-none overflow-visible bg-white p-0 box-border max-[768px]:min-h-0 max-[640px]:pb-6" data-node-id="1:1129">
       <div
-        className="absolute top-0 left-0 right-0 z-0 h-[380px] bg-primary pointer-events-none"
+        className="absolute top-0 left-0 right-0 z-0 h-[380px] bg-primary pointer-events-none max-[768px]:h-[220px] max-[640px]:h-[180px]"
         aria-hidden
         data-node-id="1:1130"
       />
 
-      <div className="relative z-[1] box-border w-full max-w-none overflow-visible px-15 max-[768px]:px-6">
+      <div className="relative z-[1] box-border w-full max-w-none overflow-visible px-15 max-[768px]:px-6 max-[640px]:px-4">
         <div
           className="absolute top-4 right-15 z-[3] pointer-events-none max-[768px]:top-3 max-[768px]:right-6"
           aria-hidden
@@ -96,7 +96,7 @@ export function TestimonialsSection() {
           variants={staggerContainerCards}
         >
           <h2
-            className="m-0 max-w-[1376px] font-industrial text-[87px] leading-[78px] font-normal tracking-[3px] text-white uppercase max-[768px]:text-[clamp(40px,10vw,87px)] max-[768px]:leading-[1.05]"
+            className="m-0 max-w-[1376px] font-industrial text-[87px] leading-[78px] font-normal tracking-[3px] text-white uppercase max-[768px]:text-[clamp(32px,8vw,56px)] max-[768px]:leading-[1.05] max-[640px]:pr-20"
             data-node-id="1:1137"
           >
             <motion.span className="flex flex-row items-baseline gap-3 max-[768px]:flex-wrap" variants={headingLineDown}>
@@ -155,7 +155,7 @@ export function TestimonialsSection() {
               </motion.div>
 
               <motion.article
-                className="absolute top-0 left-1/2 z-[2] box-border h-[404px] w-64 -translate-x-1/2 overflow-visible rounded-3xl bg-white p-3 text-center shadow-[0_10px_40px_-10px_rgba(0,0,150,0.2)] transition-[width,height,padding,transform,box-shadow] duration-[260ms] ease-[ease] [will-change:width,height,transform] max-[1100px]:relative max-[1100px]:top-auto max-[1100px]:left-auto max-[1100px]:mx-auto max-[1100px]:mb-6 max-[1100px]:translate-x-0 group-has-[.tm-thumb:hover]/stage:top-[22px] group-has-[.tm-thumb:hover]/stage:h-28 group-has-[.tm-thumb:hover]/stage:w-[84px] group-has-[.tm-thumb:hover]/stage:overflow-hidden group-has-[.tm-thumb:hover]/stage:p-0 group-has-[.tm-thumb:hover]/stage:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] group-has-[.tm-thumb:focus-within]/stage:top-[22px] group-has-[.tm-thumb:focus-within]/stage:h-28 group-has-[.tm-thumb:focus-within]/stage:w-[84px] group-has-[.tm-thumb:focus-within]/stage:overflow-hidden group-has-[.tm-thumb:focus-within]/stage:p-0 group-has-[.tm-thumb:focus-within]/stage:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]"
+                className="absolute top-0 left-1/2 z-[2] box-border h-[404px] w-64 -translate-x-1/2 overflow-visible rounded-3xl bg-white p-3 text-center shadow-[0_10px_40px_-10px_rgba(0,0,150,0.2)] transition-[width,height,padding,transform,box-shadow] duration-[260ms] ease-[ease] [will-change:width,height,transform] max-[1100px]:relative max-[1100px]:top-auto max-[1100px]:left-auto max-[1100px]:mx-auto max-[1100px]:mb-6 max-[1100px]:h-auto max-[1100px]:w-full max-[1100px]:max-w-[280px] max-[1100px]:translate-x-0 group-has-[.tm-thumb:hover]/stage:top-[22px] group-has-[.tm-thumb:hover]/stage:h-28 group-has-[.tm-thumb:hover]/stage:w-[84px] group-has-[.tm-thumb:hover]/stage:overflow-hidden group-has-[.tm-thumb:hover]/stage:p-0 group-has-[.tm-thumb:hover]/stage:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] group-has-[.tm-thumb:focus-within]/stage:top-[22px] group-has-[.tm-thumb:focus-within]/stage:h-28 group-has-[.tm-thumb:focus-within]/stage:w-[84px] group-has-[.tm-thumb:focus-within]/stage:overflow-hidden group-has-[.tm-thumb:focus-within]/stage:p-0 group-has-[.tm-thumb:focus-within]/stage:shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]"
                 data-node-id="1:1167"
                 variants={fadeUp}
               >

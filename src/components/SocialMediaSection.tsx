@@ -1,4 +1,5 @@
 import { assets } from '../assets';
+import { HorizontalScroll } from './HorizontalScroll';
 
 const SOCIAL_LINKS = [
   { href: 'https://twitter.com/delphicglobal', icon: assets.activities.socialTwitter, label: 'X' },
@@ -35,7 +36,7 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
       : 'px-12 max-[640px]:px-6';
 
   return (
-    <section className="relative box-border overflow-visible bg-white py-32 max-[640px]:py-20" data-node-id="1:2613">
+    <section className="relative box-border overflow-visible bg-white py-32 max-[640px]:py-14" data-node-id="1:2613">
       <div
         className={`relative mx-auto box-border flex max-w-[1440px] items-start gap-[41px] overflow-visible ${insetX} max-[1100px]:flex-col max-[1100px]:gap-12`}
         data-node-id="1:2615"
@@ -48,7 +49,7 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
           Social Media
         </p>
         <div
-          className="relative z-[1] flex-[0_0_423px] py-11 max-[1100px]:max-w-[423px] max-[1100px]:flex-none max-[1100px]:w-full"
+          className="relative z-[1] flex-[0_0_423px] py-11 max-[1100px]:max-w-[423px] max-[1100px]:flex-none max-[1100px]:w-full max-[640px]:py-6"
           data-node-id="1:2616"
         >
           <p
@@ -103,15 +104,15 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
           </div>
         </div>
 
-        <div
-          className="relative z-[3] flex h-[501.328px] min-w-0 flex-1 gap-1 max-[1100px]:h-[420px] max-[1100px]:w-full max-[640px]:h-auto max-[640px]:flex-wrap"
+        <HorizontalScroll
+          className="relative z-[3] flex h-[501.328px] min-w-0 flex-1 gap-1 max-[1100px]:h-[420px] max-[1100px]:w-full max-[1024px]:h-auto max-[1024px]:gap-2"
           data-node-id="1:2636"
         >
           {assets.activities.reels.map((src, index) => (
             <button
               key={src}
               type="button"
-              className="relative h-full min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden border border-primary bg-[#101010] p-0 max-[640px]:h-auto max-[640px]:min-h-[240px] max-[640px]:flex-[1_1_calc(50%-4px)]"
+              className="relative h-full min-w-0 flex-[1_1_0] cursor-pointer overflow-hidden border border-primary bg-[#101010] p-0 max-[1024px]:h-[280px] max-[1024px]:w-[min(70vw,240px)] max-[1024px]:shrink-0 max-[1024px]:snap-start max-[1024px]:flex-none"
               aria-label={`Play Instagram reel ${index + 1}`}
             >
               <span className="absolute inset-0 z-0">
@@ -127,7 +128,7 @@ export function SocialMediaSection({ inset = 48 }: SocialMediaSectionProps) {
               </span>
             </button>
           ))}
-        </div>
+        </HorizontalScroll>
       </div>
 
       <div

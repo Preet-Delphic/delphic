@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { assets } from '../assets';
 import { ExpertsOutline } from './ExpertsOutline';
+import { HorizontalScroll } from './HorizontalScroll';
 import {
   fadeInLeft,
   fadeInRight,
@@ -33,13 +34,13 @@ const experts = [
 export function ExpertsSection() {
   return (
     <section
-      className="section-block frame relative mx-15 w-auto min-h-[707px] overflow-hidden box-border max-[768px]:mx-6 max-[400px]:mx-4"
+      className="section-block frame relative w-full min-h-[707px] overflow-hidden box-border max-[1024px]:min-h-0 max-[1024px]:overflow-visible max-[1024px]:mx-0 max-[1024px]:!py-8 max-[1024px]:px-4 max-[1024px]:!pt-6"
       id="services"
       data-node-id="1:633"
     >
-      <div className="frame-inner relative z-[1] m-0 grid max-w-none grid-cols-12 items-end gap-x-12 max-[1024px]:grid-cols-1">
+      <div className="frame-inner relative z-[1] m-0 grid max-w-none grid-cols-12 items-end gap-x-12 max-[1024px]:grid-cols-1 max-[1024px]:gap-6">
         <motion.div
-          className="col-span-4 pt-9 pb-[11px] max-[1024px]:col-span-full"
+          className="col-span-4 pt-9 pb-[11px] max-[1024px]:col-span-full max-[1024px]:pt-0 max-[1024px]:pb-0"
           data-node-id="1:636"
           initial="hidden"
           whileInView="visible"
@@ -95,21 +96,19 @@ export function ExpertsSection() {
           className="relative col-span-8 col-start-5 min-h-[501px] max-[1024px]:col-span-full max-[1024px]:col-start-auto max-[1024px]:min-h-0"
           data-node-id="1:643"
         >
-          <div className="absolute top-[-116px] right-0 left-[-2px] z-0 h-[200px] w-auto overflow-visible max-[1200px]:top-[-64px] max-[1200px]:h-[clamp(120px,16vw,200px)] max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:mb-2 max-[1024px]:h-[clamp(80px,22vw,140px)]">
+          <div className="absolute top-[-116px] right-0 left-[-2px] z-0 h-[200px] w-auto overflow-visible max-[1200px]:top-[-64px] max-[1200px]:h-[clamp(120px,16vw,200px)] max-[1024px]:hidden">
             <ExpertsOutline />
           </div>
 
-          <motion.div
-            className="relative z-[1] grid grid-cols-3 gap-x-6 pt-32 max-[1200px]:pt-24 max-[1024px]:grid-cols-1 max-[1024px]:pt-6"
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={staggerContainerCards}
-          >
+          <HorizontalScroll className="relative z-[1] grid grid-cols-3 gap-x-6 pt-32 max-[1200px]:pt-24 max-[1024px]:pt-0">
             {experts.map((item) => (
               <motion.article
                 key={item.title}
+                className="w-full max-[1024px]:w-[min(75vw,260px)] max-[1024px]:shrink-0 max-[1024px]:snap-start max-[1024px]:flex-none"
                 variants={cardStagger}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
                 whileHover="hover"
                 transition={{ duration: 0.3 }}
               >
@@ -119,7 +118,7 @@ export function ExpertsSection() {
                 >
                   <img className="h-full w-full object-cover" src={item.image} alt="" />
                 </motion.div>
-                <h3 className="mx-0 mt-6 mb-1 font-clash text-sm leading-normal font-semibold text-primary uppercase">
+                <h3 className="mx-0 mt-4 mb-1 font-clash text-sm leading-normal font-semibold text-primary uppercase max-[1024px]:mt-3">
                   {item.title}
                 </h3>
                 <p
@@ -131,7 +130,7 @@ export function ExpertsSection() {
                 </p>
               </motion.article>
             ))}
-          </motion.div>
+          </HorizontalScroll>
         </motion.div>
       </div>
     </section>

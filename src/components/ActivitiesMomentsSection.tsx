@@ -1,4 +1,5 @@
 import { assets } from '../assets';
+import { HorizontalScroll } from './HorizontalScroll';
 
 const ACTIVITY_ITEMS = [
   {
@@ -110,7 +111,7 @@ export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectio
         </div>
       </div>
 
-      <div className="relative overflow-hidden pb-20">
+      <div className="relative max-[1024px]:overflow-visible pb-20">
         <div className="absolute inset-0 z-0" aria-hidden>
           <video
             className="block h-full w-full object-cover object-[center_top]"
@@ -128,9 +129,9 @@ export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectio
         </div>
 
         <div className={`relative z-[1] mx-auto box-border max-w-[1440px] pt-12 ${insetX}`} data-node-id="1:2738">
-          <div className="grid grid-cols-4 auto-rows-[285px] gap-2 max-[1100px]:grid-cols-2 max-[640px]:grid-cols-1">
+          <HorizontalScroll className="grid grid-cols-4 auto-rows-[285px] gap-2 max-[1100px]:grid-cols-2 max-[1024px]:auto-rows-auto">
             {ACTIVITY_ITEMS.map((item, index) => (
-              <article key={item.title} className="isolate flex h-[285px] flex-col overflow-hidden bg-white">
+              <article key={item.title} className="isolate flex h-[285px] flex-col overflow-hidden bg-white max-[1024px]:w-[min(78vw,280px)] max-[1024px]:shrink-0 max-[1024px]:snap-start">
                 <a
                   href={item.instagramUrl}
                   target="_blank"
@@ -164,7 +165,7 @@ export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectio
                 </div>
               </article>
             ))}
-          </div>
+          </HorizontalScroll>
         </div>
       </div>
     </section>

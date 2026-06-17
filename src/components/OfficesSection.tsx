@@ -50,7 +50,7 @@ export function OfficesSection() {
         Find US
       </p>
 
-      <div className="relative z-[2] box-border w-full max-w-none px-15 pt-[127px] pb-[133px] max-[768px]:px-6 max-[768px]:py-[120px]">
+      <div className="relative z-[2] box-border w-full max-w-none px-15 pt-[127px] pb-[133px] max-[768px]:px-6 max-[768px]:py-[120px] max-[640px]:px-4 max-[640px]:pt-24 max-[640px]:pb-20">
         <div className="grid grid-cols-[minmax(0,467px)_minmax(0,1fr)] items-start gap-8 min-h-[456px] mt-[70px] transition-[grid-template-columns,gap] duration-[420ms] ease-[ease] max-[1100px]:grid-cols-[1fr] max-[1100px]:gap-10 max-[1100px]:min-h-0">
           <div
             className="box-border max-w-[467px] pt-2 pb-6 animate-offices-fade-up min-[1101px]:max-[1366px]:ml-[-40px] min-[1101px]:max-[1366px]:max-w-[392px] max-[1100px]:max-w-none max-[1100px]:pt-0 max-[1100px]:pb-2"

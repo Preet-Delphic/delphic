@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { HorizontalScroll } from './HorizontalScroll';
 
 const CULTURE_PHOTOS = [
   '/assets/activities/culture-1.png',
@@ -65,11 +66,7 @@ export function CultureBandSection({ inset = 48 }: CultureBandSectionProps) {
       </div>
 
       <div className={`box-border pt-6 pb-[72px] ${insetX}`}>
-        <div
-          className="flex h-[501.328px] w-full gap-1 max-[900px]:h-auto max-[900px]:flex-wrap"
-          data-node-id="1:2602"
-          onMouseLeave={() => setActiveIndex(null)}
-        >
+        <HorizontalScroll className="flex h-[501.328px] w-full gap-1 max-[900px]:h-auto max-[1024px]:gap-2" data-node-id="1:2602" onMouseLeave={() => setActiveIndex(null)}>
           {CULTURE_PHOTOS.map((src, index) => {
             const flex =
               activeIndex === null
@@ -80,7 +77,7 @@ export function CultureBandSection({ inset = 48 }: CultureBandSectionProps) {
             return (
               <div
                 key={src}
-                className={`relative h-full min-w-[28px] shrink overflow-hidden [mix-blend-mode:luminosity] cursor-pointer transition-[flex-grow] duration-[0.55s] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none after:absolute after:inset-0 after:pointer-events-none after:transition-[background] after:duration-[0.55s] after:ease-in-out motion-reduce:after:transition-none after:content-[''] max-[900px]:min-h-[200px] max-[900px]:!flex-[1_1_calc(33%-4px)] ${
+                className={`relative h-full min-w-[28px] shrink overflow-hidden [mix-blend-mode:luminosity] cursor-pointer transition-[flex-grow] duration-[0.55s] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none after:absolute after:inset-0 after:pointer-events-none after:transition-[background] after:duration-[0.55s] after:ease-in-out motion-reduce:after:transition-none after:content-[''] max-[900px]:min-h-[200px] max-[1024px]:!grow-0 max-[1024px]:!basis-auto max-[1024px]:h-[240px] max-[1024px]:w-[min(65vw,220px)] max-[1024px]:shrink-0 max-[1024px]:snap-start ${
                   isActive ? 'z-[1] after:bg-black/8' : 'after:bg-black/20'
                 }`}
                 style={{ flexGrow: flex, flexBasis: 0 }}
@@ -95,7 +92,7 @@ export function CultureBandSection({ inset = 48 }: CultureBandSectionProps) {
               </div>
             );
           })}
-        </div>
+        </HorizontalScroll>
       </div>
     </section>
   );

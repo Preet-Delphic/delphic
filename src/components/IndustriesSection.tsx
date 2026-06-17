@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { assets } from '../assets';
 import { MissionDelphicMark } from './MissionDelphicMark';
+import { HorizontalScroll } from './HorizontalScroll';
 import {
   fadeInLeft,
   fadeInRight,
@@ -64,18 +65,18 @@ const industries = [
 
 export function IndustriesSection() {
   return (
-    <section className="frame relative min-h-[808px] overflow-hidden pt-12 pb-14">
+    <section className="frame relative min-h-[808px] overflow-hidden pt-12 pb-14 max-[1024px]:min-h-0 max-[1024px]:overflow-visible max-[1024px]:pt-8 max-[1024px]:pb-10">
       <p
-        className="outline-text absolute bottom-[75px] left-[2.36%] z-0 text-[180px] leading-[144px] opacity-[0.12]"
+        className="outline-text absolute bottom-[75px] left-[2.36%] z-0 text-[180px] leading-[144px] opacity-[0.12] max-[640px]:hidden"
         aria-hidden
       >
         Industries
       </p>
-      <div className="absolute bottom-0 left-0 z-[1] h-14 w-[64.44%] bg-primary" aria-hidden />
+      <div className="absolute bottom-0 left-0 z-[1] h-14 w-[64.44%] bg-primary max-[640px]:h-10 max-[640px]:w-1/2" aria-hidden />
 
-      <div className="relative z-[2] my-5 box-border flex w-full max-w-none items-start gap-16 px-15 max-[1200px]:flex-col max-[640px]:px-6">
+      <div className="relative z-[2] my-5 box-border flex w-full max-w-none items-start gap-16 px-15 max-[1200px]:flex-col max-[1024px]:gap-6 max-[1024px]:px-4 max-[1024px]:my-3">
         <motion.div
-          className="relative min-h-[712px] flex-[0_0_320px] max-[1200px]:min-h-0 max-[1200px]:flex-none min-[1201px]:max-[1366px]:flex-[0_0_292px]"
+          className="relative min-h-[712px] flex-[0_0_320px] max-[1200px]:min-h-0 max-[1200px]:flex-none min-[1201px]:max-[1366px]:flex-[0_0_292px] max-[640px]:pb-4"
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
@@ -94,7 +95,7 @@ export function IndustriesSection() {
           </motion.div>
 
           <motion.p
-            className="body-text align-middle font-normal leading-[100%] tracking-[1px] text-ink min-[1201px]:max-[1366px]:max-w-[292px]"
+            className="body-text align-middle font-normal leading-[100%] text-ink max-[1024px]:tracking-normal min-[1201px]:max-[1366px]:max-w-[292px]"
             variants={fadeInLeft}
           >
             We combine domain expertise with technology innovation to deliver
@@ -117,25 +118,24 @@ export function IndustriesSection() {
           />
 
           <div
-            className="absolute top-[371px] left-6 min-[1201px]:max-[1366px]:top-[354px] min-[1201px]:max-[1366px]:left-7"
+            className="absolute top-[371px] left-6 min-[1201px]:max-[1366px]:top-[354px] min-[1201px]:max-[1366px]:left-7 max-[1200px]:relative max-[1200px]:top-auto max-[1200px]:left-auto max-[1200px]:mt-6 max-[1024px]:hidden"
             aria-hidden
           >
-            <MissionDelphicMark />
+            <MissionDelphicMark sizeClassName="h-[158px] w-[158px] max-[640px]:h-[110px] max-[640px]:w-[110px]" />
           </div>
         </motion.div>
 
-        <motion.div
-          className="min-w-0 flex-1 grid grid-cols-4 grid-rows-[342.5px_370.5px] gap-px border border-[rgba(0,72,160,0.63)] bg-[rgba(0,72,160,0.1)] p-px max-[1200px]:grid-cols-2 max-[1200px]:grid-rows-none max-[600px]:grid-cols-1"
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainerCards}
+        <HorizontalScroll
+          className="min-w-0 flex-1 grid grid-cols-4 grid-rows-[342.5px_370.5px] gap-px border border-[rgba(0,72,160,0.63)] bg-[rgba(0,72,160,0.1)] p-px max-[1200px]:grid-cols-2 max-[1200px]:grid-rows-none max-[1024px]:border-0 max-[1024px]:bg-transparent max-[1024px]:p-0 max-[1024px]:gap-3"
         >
           {industries.map((item) => (
             <motion.article
               key={item.key}
-              className="flex flex-col overflow-hidden bg-white [&:nth-child(n+5)]:min-h-[370.5px]"
+              className="flex flex-col overflow-hidden bg-white [&:nth-child(n+5)]:min-h-[370.5px] max-[1024px]:min-h-0 max-[1024px]:w-[min(78vw,280px)] max-[1024px]:shrink-0 max-[1024px]:snap-start max-[1024px]:flex-none max-[1024px]:border max-[1024px]:border-[rgba(0,72,160,0.35)]"
               variants={cardStagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
               whileHover="hover"
               transition={{ duration: 0.3 }}
             >
@@ -145,15 +145,15 @@ export function IndustriesSection() {
               >
                 <img className="mt-[-5.36%] h-[110.71%] w-full object-cover" src={item.image} alt="" />
               </motion.div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="mx-0 mt-4 mb-2 font-clash text-lg leading-7 font-bold tracking-[0.45px] uppercase">
+              <div className="flex flex-1 flex-col p-6 max-[640px]:p-4">
+                <h3 className="mx-0 mt-4 mb-2 font-clash text-lg leading-7 font-bold tracking-[0.45px] uppercase max-[640px]:text-base max-[640px]:mt-2">
                   {item.title}
                 </h3>
                 <p className="text-xs leading-[19.5px] font-medium text-ink/50">{item.desc}</p>
               </div>
             </motion.article>
           ))}
-        </motion.div>
+        </HorizontalScroll>
       </div>
     </section>
   );

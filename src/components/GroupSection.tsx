@@ -11,13 +11,13 @@ import {
 export function GroupSection() {
   return (
     <section
-      className="frame mx-0 box-border h-[710px] max-w-none overflow-hidden bg-white max-[1024px]:h-auto max-[1024px]:min-h-[710px] max-[1024px]:pb-12"
+      className="frame mx-0 box-border h-[710px] max-w-none overflow-hidden bg-white max-[1024px]:h-auto max-[1024px]:min-h-0 max-[1024px]:pb-12 max-[768px]:overflow-visible"
       data-node-id="1:1482"
     >
       <div className="relative z-[1] h-full w-full" data-node-id="1:1484">
         {/* Background video */}
         <video
-          className="absolute top-1/2 left-[100px] z-0 h-auto w-[710px] origin-center -translate-y-1/2 rotate-90 pointer-events-none opacity-10"
+          className="absolute top-1/2 left-[100px] z-0 h-auto w-[710px] origin-center -translate-y-1/2 rotate-90 pointer-events-none opacity-10 max-[768px]:hidden"
           src="/assets/hero/hero2-bg.mp4"
           autoPlay
           loop
@@ -29,7 +29,7 @@ export function GroupSection() {
         <div className="hidden" aria-hidden />
 
         <motion.div
-          className="absolute top-[80.27px] left-15 z-[2] h-[508px] w-[min(1182px,calc(100%-288px))] max-[1280px]:w-[calc(100%-288px)] max-[1024px]:relative max-[1024px]:top-auto max-[1024px]:left-auto max-[1024px]:mx-15 max-[1024px]:mt-20 max-[1024px]:mb-14 max-[1024px]:h-auto max-[1024px]:w-auto max-[1024px]:box-border max-[1024px]:pt-0 max-[480px]:mx-6 max-[360px]:mx-4"
+          className="absolute top-[80.27px] left-15 z-[2] h-[508px] w-[min(1182px,calc(100%-288px))] max-[1280px]:w-[calc(100%-288px)] max-[1024px]:relative max-[1024px]:top-auto max-[1024px]:left-auto max-[1024px]:mx-15 max-[1024px]:mt-20 max-[1024px]:mb-14 max-[1024px]:h-auto max-[1024px]:w-auto max-[1024px]:box-border max-[1024px]:pt-0 max-[640px]:mx-6 max-[480px]:mx-4 max-[360px]:mx-4"
           data-node-id="1:1486"
           initial="hidden"
           whileInView="visible"
@@ -73,7 +73,7 @@ export function GroupSection() {
             <img
               src="/assets/hero/Container.png"
               alt="Group Network"
-              className="block h-auto w-full object-contain ml-[250px] max-[1024px]:ml-0"
+              className="block h-auto w-full max-w-[min(100%,520px)] object-contain ml-[250px] max-[1024px]:ml-0 max-[1024px]:mx-auto max-[640px]:max-w-full"
             />
           </motion.div>
         </motion.div>

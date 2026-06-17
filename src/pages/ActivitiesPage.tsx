@@ -12,7 +12,7 @@ const HERO_IMAGES = [
 export function ActivitiesPage() {
   return (
     <PageLayout>
-      <div className="frame overflow-hidden" data-node-id="1:2571">
+      <div className="frame overflow-hidden max-[768px]:overflow-visible" data-node-id="1:2571">
         {/* Hero — Figma 1:2572 */}
         <section className="relative box-border w-screen max-w-[100vw] mx-[calc(50%-50vw)] pb-[60px]" data-node-id="1:2572">
           <div className="relative box-border w-full overflow-hidden isolate p-12 max-[1024px]:p-8 max-[640px]:p-5" data-node-id="1:2573">
@@ -42,8 +42,8 @@ export function ActivitiesPage() {
                     together as a team.
                   </p>
                 </div>
-                <div className="flex-[0_0_430px] flex flex-col items-end justify-between gap-12 self-stretch min-h-[320px] max-[1024px]:flex-none max-[1024px]:w-full max-[1024px]:max-w-[430px] max-[1024px]:self-end max-[640px]:max-w-none max-[640px]:self-stretch max-[640px]:min-h-0" data-node-id="1:2581">
-                  <div className="flex-none w-[330px] h-[140px] grid grid-cols-2 grid-rows-2 gap-[5px] max-[1024px]:w-full max-[640px]:h-[170px]" data-node-id="1:2587">
+                <div className="flex-[0_0_430px] flex flex-col items-end justify-between gap-8 self-stretch min-h-[320px] max-[1024px]:flex-none max-[1024px]:w-full max-[1024px]:max-w-[430px] max-[1024px]:self-end max-[640px]:max-w-none max-[640px]:self-stretch max-[640px]:min-h-0 max-[640px]:gap-4" data-node-id="1:2581">
+                  <div className="flex-none w-[330px] h-[140px] grid grid-cols-2 grid-rows-2 gap-[5px] max-[1024px]:w-full max-[640px]:h-[200px]" data-node-id="1:2587">
                     {HERO_IMAGES.map((src, index) => (
                       <div
                         key={src}

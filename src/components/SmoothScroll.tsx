@@ -6,8 +6,11 @@ export function SmoothScroll() {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const isNarrowViewport = window.matchMedia('(max-width: 1024px)').matches;
 
-    if (prefersReducedMotion) {
+    // Native touch scrolling on phones/tablets — Lenis blocks horizontal swipe strips.
+    if (prefersReducedMotion || isCoarsePointer || isNarrowViewport) {
       return;
     }
 
@@ -15,8 +18,9 @@ export function SmoothScroll() {
       duration: 1.15,
       easing: (time) => Math.min(1, 1.001 - 2 ** (-10 * time)),
       smoothWheel: true,
+      syncTouch: false,
       wheelMultiplier: 1,
-      touchMultiplier: 1.5,
+      touchMultiplier: 0,
     });
 
     let frameId = 0;

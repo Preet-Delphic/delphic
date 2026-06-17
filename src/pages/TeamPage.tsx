@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { assets } from "../assets";
 import { PageLayout } from "../layouts/PageLayout";
 import { PeopleWhiteMark } from "../components/PeopleWhiteMark";
+import { HorizontalScroll } from "../components/HorizontalScroll";
 
 const SOCIAL_LINKS = [
   {
@@ -178,16 +179,16 @@ const STRENGTH_STATS = [
 ] as const;
 
 const MEMBER_COL_CLASSES: Record<number, string> = {
-  0: "flex-[0_0_309px] w-[309px] min-w-0 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[640px]:flex-[1_1_100%] max-[640px]:w-full",
-  1: "flex-1 min-w-0 pt-20 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[640px]:flex-[1_1_100%] max-[640px]:w-full",
-  2: "flex-1 min-w-0 pt-40 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[640px]:flex-[1_1_100%] max-[640px]:w-full",
-  3: "flex-1 min-w-0 pt-60 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[640px]:flex-[1_1_100%] max-[640px]:w-full",
+  0: "flex-[0_0_309px] w-[309px] min-w-0 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1024px]:flex-[0_0_auto] max-[1024px]:w-[min(78vw,280px)] max-[1024px]:shrink-0 max-[1024px]:snap-start",
+  1: "flex-1 min-w-0 pt-20 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[1024px]:flex-[0_0_auto] max-[1024px]:w-[min(78vw,280px)] max-[1024px]:shrink-0 max-[1024px]:snap-start max-[1024px]:pt-0",
+  2: "flex-1 min-w-0 pt-40 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[1024px]:flex-[0_0_auto] max-[1024px]:w-[min(78vw,280px)] max-[1024px]:shrink-0 max-[1024px]:snap-start max-[1024px]:pt-0",
+  3: "flex-1 min-w-0 pt-60 max-[1200px]:flex-[1_1_calc(50%-18px)] max-[1200px]:w-auto max-[1200px]:pt-0 max-[1024px]:flex-[0_0_auto] max-[1024px]:w-[min(78vw,280px)] max-[1024px]:shrink-0 max-[1024px]:snap-start max-[1024px]:pt-0",
 };
 
 export function TeamPage() {
   return (
     <PageLayout>
-      <div className="frame overflow-hidden" data-node-id="1:4256">
+      <div className="frame overflow-hidden max-[768px]:overflow-visible" data-node-id="1:4256">
         {/* Hero — Figma 1:4257 */}
         <section className="relative box-border w-screen max-w-[100vw] mx-[calc(50%-50vw)] pb-10" data-node-id="1:4257">
           <div className="relative box-border w-full overflow-hidden isolate p-12 max-[900px]:p-6">
@@ -224,7 +225,7 @@ export function TeamPage() {
         </section>
 
         {/* Leadership — Figma 1:4281 */}
-        <section className="flex flex-col gap-12 w-full max-w-none m-0 p-12 bg-primary box-border max-[640px]:p-6" data-node-id="1:4281">
+        <section className="flex flex-col gap-12 w-full max-w-none m-0 p-12 bg-primary box-border max-[640px]:p-4 max-[640px]:gap-6" data-node-id="1:4281">
           {LEADERS.map((leader) => (
             <article
               key={leader.name}
@@ -237,8 +238,8 @@ export function TeamPage() {
               <div
                 className={
                   leader.featured
-                    ? "flex flex-col flex-[0_0_315px] w-[315px] min-h-[420px] h-[420px] self-stretch overflow-hidden bg-[#222] max-[900px]:flex-[0_0_280px] max-[900px]:w-[280px] max-[900px]:min-h-[360px] max-[900px]:h-[360px]"
-                    : "flex flex-col flex-[0_0_315px] w-[315px] min-h-[420px] self-stretch overflow-hidden bg-[#222] max-[900px]:flex-[0_0_280px] max-[900px]:w-[280px] max-[900px]:min-h-[360px]"
+                    ? "flex flex-col flex-[0_0_315px] w-[315px] min-h-[420px] h-[420px] self-stretch overflow-hidden bg-[#222] max-[900px]:flex-[0_0_280px] max-[900px]:w-[280px] max-[900px]:min-h-[360px] max-[900px]:h-[360px] max-[640px]:flex-[0_0_180px] max-[640px]:w-[180px] max-[640px]:min-h-[240px] max-[640px]:h-[240px]"
+                    : "flex flex-col flex-[0_0_315px] w-[315px] min-h-[420px] self-stretch overflow-hidden bg-[#222] max-[900px]:flex-[0_0_280px] max-[900px]:w-[280px] max-[900px]:min-h-[360px] max-[640px]:flex-[0_0_180px] max-[640px]:w-[180px] max-[640px]:min-h-[240px]"
                 }
               >
                 <TeamPhoto
@@ -249,7 +250,7 @@ export function TeamPage() {
                   variant="leader"
                 />
               </div>
-              <div className={leader.featured ? "flex flex-1 flex-col min-w-0 p-6 bg-white box-border h-full" : "flex flex-1 flex-col min-w-0 p-6 bg-white box-border"}>
+              <div className={leader.featured ? "flex flex-1 flex-col min-w-0 p-6 bg-white box-border h-full max-[640px]:p-4" : "flex flex-1 flex-col min-w-0 p-6 bg-white box-border max-[640px]:p-4"}>
                 <h2 className="m-0 font-clash text-2xl font-semibold leading-normal tracking-[-0.5px] uppercase text-primary">{leader.name}</h2>
                 <p className="mt-0 mr-0 mb-1.5 ml-0 font-clash text-xs font-bold leading-4 tracking-[0.6px] uppercase text-primary/70">{leader.role}</p>
                 <span className="block w-6 h-0.5 bg-primary/40 mb-[11px]" aria-hidden />
@@ -296,7 +297,7 @@ export function TeamPage() {
         </div>
 
         <section className="bg-white" data-node-id="1:4313">
-          <div className="flex gap-9 items-start min-h-[660px] box-border pt-20 px-12 pb-6 max-[1200px]:flex-wrap max-[1200px]:min-h-0 max-[640px]:pt-12 max-[640px]:px-6 max-[640px]:pb-6">
+          <HorizontalScroll className="flex gap-9 items-start min-h-[660px] box-border pt-20 px-12 pb-6 max-[1200px]:flex-wrap max-[1200px]:min-h-0 max-[1024px]:flex-nowrap max-[1024px]:min-h-0 max-[1024px]:pt-10 max-[1024px]:pb-4 max-[1024px]:gap-4 max-[1024px]:px-4">
             {MEMBERS.map((member) => (
               <div key={member.name} className={MEMBER_COL_CLASSES[member.offset]}>
                 <article className="flex flex-col w-full">
@@ -323,12 +324,12 @@ export function TeamPage() {
                 </article>
               </div>
             ))}
-          </div>
+          </HorizontalScroll>
         </section>
 
         {/* Join CTA — Figma 1:4363 */}
-        <section className="flex gap-[72px] items-center justify-center pt-6 px-24 pb-12 max-[900px]:flex-col max-[900px]:px-12 max-[640px]:px-6 frame-inner" data-node-id="1:4363">
-          <div className="flex-[0_0_504px] w-[504px] h-[241.5px] overflow-hidden leading-[0] max-[900px]:flex-none max-[900px]:w-full" data-node-id="1:4364">
+        <section className="flex gap-[72px] items-center justify-center pt-6 px-24 pb-12 max-[900px]:flex-col max-[900px]:px-12 max-[640px]:px-4 max-[640px]:pb-8 frame-inner" data-node-id="1:4363">
+          <div className="flex-[0_0_504px] w-[504px] h-[241.5px] overflow-hidden leading-[0] max-[900px]:flex-none max-[900px]:w-full max-[640px]:h-auto max-[640px]:aspect-[504/241]" data-node-id="1:4364">
             <img className="block w-full h-full object-cover" src={assets.teamPage.joinPhoto} alt="Delphic team" />
           </div>
           <div className="flex-1 max-w-[672px] flex flex-col gap-6">
@@ -354,10 +355,10 @@ export function TeamPage() {
 
         {/* Strength stats — Figma 1:4373 */}
         <section
-          className="box-border px-24 pb-[86px] max-[900px]:px-12 max-[900px]:pb-16 max-[640px]:px-6 max-[640px]:pb-12 frame-inner"
+          className="box-border px-24 pb-[86px] max-[900px]:px-12 max-[900px]:pb-16 max-[640px]:px-4 max-[640px]:pb-10 frame-inner"
           data-node-id="1:4373"
         >
-          <div className="flex items-center justify-between gap-12 w-full p-12 bg-[#f2f2f0] box-border max-[900px]:flex-col max-[900px]:items-start max-[640px]:p-6" data-node-id="1:4374">
+          <div className="flex items-center justify-between gap-12 w-full p-12 bg-[#f2f2f0] box-border max-[900px]:flex-col max-[900px]:items-start max-[640px]:p-4 max-[640px]:gap-6" data-node-id="1:4374">
             <div>
               <p className="mb-2 font-['Industrial_Gothic_Single_Std',var(--font-industrial)] text-base font-normal not-italic leading-4 tracking-[1.4px] text-primary uppercase">OUR STRENGTH</p>
               <h2 className="mt-0 mr-0 mb-2 ml-0 font-industrial text-[79px] tracking-[2px] uppercase text-black leading-none max-[900px]:text-[clamp(40px,8vw,79px)]">
@@ -367,7 +368,7 @@ export function TeamPage() {
                 Different Backgrounds, One Shared Mission. Maximum Impact.
               </p>
             </div>
-            <div className="flex gap-16 pr-12 shrink-0 max-[900px]:flex-wrap max-[900px]:pr-0">
+            <div className="flex gap-16 pr-12 shrink-0 max-[900px]:flex-wrap max-[900px]:pr-0 max-[640px]:gap-8">
               {STRENGTH_STATS.map((stat) => (
                 <div key={stat.value}>
                   <p className="mt-0 mr-0 mb-2 ml-0 font-clash text-[56px] font-bold tracking-[-1.4px] leading-[56px] text-black">{stat.value}</p>

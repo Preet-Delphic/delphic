@@ -5,7 +5,7 @@ import { HeroSideScroll } from './HeroSideScroll';
 export function Hero() {
   return (
     <section
-      className="frame relative h-[777px] overflow-hidden border-b border-ink/60 bg-white max-[1100px]:h-auto max-[1100px]:min-h-[720px] max-[1100px]:pb-12"
+      className="frame relative h-[777px] overflow-hidden border-b border-ink/60 bg-white max-[1100px]:h-auto max-[1100px]:min-h-[720px] max-[1100px]:pb-12 max-[640px]:min-h-0 max-[640px]:pb-10"
       id="home"
       data-node-id="1:529"
     >
@@ -36,7 +36,7 @@ export function Hero() {
       </div>
 
       <div
-        className="absolute top-[calc(50%+11.5px)] left-[calc(50%-145px)] z-[5] flex w-[756px] -translate-x-1/2 -translate-y-1/2 flex-col items-center max-[1100px]:relative max-[1100px]:top-auto max-[1100px]:left-auto max-[1100px]:mx-auto max-[1100px]:mt-24 max-[1100px]:w-[calc(100%-48px)] max-[1100px]:max-w-[756px] max-[1100px]:translate-none"
+        className="absolute top-[calc(50%+11.5px)] left-[calc(50%-145px)] z-[5] flex w-[756px] -translate-x-1/2 -translate-y-1/2 flex-col items-center max-[1100px]:relative max-[1100px]:top-auto max-[1100px]:left-auto max-[1100px]:mx-auto max-[1100px]:mt-24 max-[1100px]:w-[calc(100%-48px)] max-[1100px]:max-w-[756px] max-[1100px]:translate-none max-[640px]:mt-18 max-[640px]:w-[calc(100%-24px)]"
         data-node-id="1:531"
       >
         <div
@@ -59,17 +59,17 @@ export function Hero() {
           {/* Pill border behind Global text */}
 
           <div
-            className="relative z-[13] flex h-20 w-auto items-center justify-start px-8 -translate-y-1/2 pointer-events-none before:content-[''] before:absolute before:top-0 before:left-0 before:-z-[1] before:h-full before:w-[800px] before:rounded-[88px] before:border-[1.5px] before:border-[rgba(0,72,160,0.4)] before:bg-[rgba(235,243,255,0.5)] before:pointer-events-none max-[1100px]:relative max-[1100px]:top-auto max-[1100px]:left-auto max-[1100px]:mt-2 max-[1100px]:h-auto max-[1100px]:w-auto max-[1100px]:translate-none max-[1100px]:items-center max-[1100px]:pl-0"
+            className="relative z-[13] flex h-20 w-auto items-center justify-start px-8 -translate-y-1/2 pointer-events-none before:content-[''] before:absolute before:top-0 before:left-0 before:-z-[1] before:h-full before:w-[800px] before:rounded-[88px] before:border-[1.5px] before:border-[rgba(0,72,160,0.4)] before:bg-[rgba(235,243,255,0.5)] before:pointer-events-none max-[1100px]:relative max-[1100px]:top-auto max-[1100px]:left-auto max-[1100px]:mt-2 max-[1100px]:h-auto max-[1100px]:w-auto max-[1100px]:translate-none max-[1100px]:items-center max-[1100px]:pl-0 max-[640px]:px-4 max-[640px]:before:w-full"
             data-node-id="1:534"
           >
-            <p className="m-0 p-0 font-global text-[60px] leading-none font-semibold whitespace-nowrap text-[rgba(16,16,16,0.7)] [font-feature-settings:'ss01'_1] [font-synthesis:none] max-[1100px]:text-center">
+            <p className="m-0 p-0 font-global text-[60px] leading-none font-semibold whitespace-nowrap text-[rgba(16,16,16,0.7)] [font-feature-settings:'ss01'_1] [font-synthesis:none] max-[1100px]:text-center max-[640px]:text-[40px]">
               Global
             </p>
           </div>
         </div>
 
         <div
-          className="flex w-[542px] shrink-0 flex-col items-center gap-14 max-[1100px]:w-full"
+          className="flex w-[542px] shrink-0 flex-col items-center gap-14 max-[1100px]:w-full max-[640px]:gap-10"
           data-node-id="1:535"
         >
           <div
@@ -77,11 +77,11 @@ export function Hero() {
             data-node-id="1:536"
           >
             <div
-              className="flex h-[104px] w-full flex-col items-center justify-center py-1"
+              className="flex h-[104px] w-full flex-col items-center justify-center py-1 max-[640px]:h-auto"
               data-node-id="1:537"
             >
               <p
-                className="m-0 w-full font-clash text-2xl leading-8 font-normal text-[rgba(0,72,160,0.7)] text-center"
+                className="m-0 w-full font-clash text-2xl leading-8 font-normal text-[rgba(0,72,160,0.7)] text-center max-[640px]:text-[20px] max-[640px]:leading-7"
                 data-node-id="1:538"
               >
                 Technology partners for forward-thinking businesses. We build
@@ -91,13 +91,13 @@ export function Hero() {
 
             <motion.a
               href="#contact"
-              className="group inline-flex shrink-0 items-center gap-4 rounded-full bg-[#0048a0] py-3 pr-[39px] pl-[55px] no-underline cursor-pointer hover:bg-[#003a85] hover:shadow-[0_4px_16px_rgba(0,72,160,0.35)] active:scale-[0.98] active:bg-[#002f6e] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#0048a0]"
+              className="group inline-flex shrink-0 items-center gap-4 rounded-full bg-[#0048a0] py-3 pr-[39px] pl-[55px] no-underline cursor-pointer hover:bg-[#003a85] hover:shadow-[0_4px_16px_rgba(0,72,160,0.35)] active:scale-[0.98] active:bg-[#002f6e] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#0048a0] max-[640px]:px-6"
               data-node-id="1:539"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
             >
               <span
-                className="font-clash text-base leading-6 font-medium text-white text-center whitespace-nowrap"
+                className="font-clash text-base leading-6 font-medium text-white text-center whitespace-nowrap max-[640px]:text-[15px]"
                 data-node-id="1:541"
               >
                 Get In Touch
@@ -120,7 +120,7 @@ export function Hero() {
           </div>
 
           <motion.div
-            className="h-[55px] w-[36.667px] shrink-0"
+            className="h-[55px] w-[36.667px] shrink-0 max-[640px]:h-11 max-[640px]:w-7"
             data-node-id="1:545"
             animate={{ y: [0, 10, 0], opacity: [1, 0.6, 1] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}

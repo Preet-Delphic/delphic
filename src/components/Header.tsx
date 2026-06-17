@@ -27,12 +27,12 @@ export function Header({ variant = 'hero' }: HeaderProps) {
 
   return (
     <header
-      className={`relative z-20 box-border flex h-[88px] w-full items-center justify-between bg-white px-10 max-[768px]:px-6 max-[480px]:px-4 ${headerVariantClasses[variant]}`}
+      className={`relative z-20 box-border flex h-[88px] w-full items-center justify-between bg-white px-10 max-[768px]:h-20 max-[768px]:px-4 max-[480px]:px-3 ${headerVariantClasses[variant]}`}
       data-node-id="1:555"
     >
       <Link
         to="/"
-        className="relative z-[1] block h-[51px] w-[100px] shrink-0"
+        className="relative z-[1] block h-[51px] w-[100px] shrink-0 max-[768px]:h-11 max-[768px]:w-[86px]"
         aria-label="Delphic Global home"
         data-node-id="1:556"
       >
@@ -69,10 +69,10 @@ export function Header({ variant = 'hero' }: HeaderProps) {
       <div className="flex items-center gap-3">
         <a
           href="/#contact"
-          className="group relative z-[1] box-border inline-flex h-14 shrink-0 items-center gap-4 rounded-full bg-primary py-4 pr-[39px] pl-[55px] no-underline hover:bg-[#003a85] hover:shadow-[0_4px_16px_rgba(0,72,160,0.35)] active:bg-[#002f6e] active:scale-[0.98] max-[1100px]:h-12 max-[1100px]:gap-2 max-[1100px]:py-3 max-[1100px]:pl-6 max-[1100px]:pr-4 max-[400px]:pl-3.5 max-[400px]:pr-3.5"
+          className="group relative z-[1] box-border inline-flex h-14 shrink-0 items-center gap-4 rounded-full bg-primary py-4 pr-[39px] pl-[55px] no-underline hover:bg-[#003a85] hover:shadow-[0_4px_16px_rgba(0,72,160,0.35)] active:bg-[#002f6e] active:scale-[0.98] max-[1100px]:h-12 max-[1100px]:gap-2 max-[1100px]:py-3 max-[1100px]:pl-6 max-[1100px]:pr-4 max-[768px]:h-10 max-[768px]:px-3 max-[400px]:pl-3.5 max-[400px]:pr-3.5"
           data-node-id="1:564"
         >
-          <span className="font-clash text-base leading-6 font-medium text-white text-center whitespace-nowrap max-[400px]:hidden" data-node-id="1:566">
+          <span className="font-clash text-base leading-6 font-medium text-white text-center whitespace-nowrap max-[768px]:hidden" data-node-id="1:566">
             Get In Touch
           </span>
           <span className="flex shrink-0 items-center self-stretch" data-node-id="1:567">
@@ -81,7 +81,7 @@ export function Header({ variant = 'hero' }: HeaderProps) {
               alt=""
               width={24}
               height={24}
-              className="block h-6 w-[23.781px] shrink-0 transition-opacity duration-[450ms] ease-in-out group-hover:opacity-[0.85]"
+              className="block h-6 w-[23.781px] shrink-0 transition-opacity duration-[450ms] ease-in-out group-hover:opacity-[0.85] max-[768px]:h-5 max-[768px]:w-5"
             />
           </span>
         </a>
@@ -89,7 +89,7 @@ export function Header({ variant = 'hero' }: HeaderProps) {
         <button
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
-          className="hidden max-[1100px]:flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[5px] rounded-full border border-black/15 bg-white"
+          className="hidden max-[1100px]:flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[5px] rounded-full border border-black/15 bg-white max-[768px]:h-10 max-[768px]:w-10"
           aria-label="Toggle navigation menu"
           aria-expanded={isMenuOpen}
           aria-controls="mobile-nav"

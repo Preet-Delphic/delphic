@@ -28,7 +28,7 @@ const CAREER_VALUES = [
 export function CareerPage() {
   return (
     <PageLayout>
-      <div className="frame overflow-hidden" data-node-id="1:4015">
+      <div className="frame overflow-hidden max-[768px]:overflow-visible" data-node-id="1:4015">
         {/* Hero — Figma 1:4017 */}
         <section className="relative box-border w-screen max-w-[100vw] mx-[calc(50%-50vw)] pb-10" data-node-id="1:4017">
           <div className="relative box-border w-full overflow-hidden isolate p-12 max-[768px]:p-6">
@@ -89,7 +89,7 @@ export function CareerPage() {
 
         {/* Marquee + team photo — Figma 1:4040 (full section export) */}
         <section
-          className="relative box-border w-screen max-w-[100vw] mx-[calc(50%-50vw)] mb-10 aspect-[1440/400] flex items-center justify-center overflow-hidden isolate bg-[#004fa8] rounded-2xl"
+          className="relative box-border w-screen max-w-[100vw] mx-[calc(50%-50vw)] mb-10 aspect-[1440/400] flex items-center justify-center overflow-hidden isolate bg-[#004fa8] rounded-2xl max-[640px]:aspect-[4/3]"
           data-node-id="1:4040"
         >
           <div
@@ -181,8 +181,8 @@ export function CareerPage() {
         </section>
 
         {/* Application form — Figma 1:4087 */}
-        <section className="relative w-full max-w-none min-h-[1016px] mb-[120px] overflow-hidden bg-white box-border" id="career-form" data-node-id="1:4087">
-          <div className="relative min-h-[1016px]">
+        <section className="relative w-full max-w-none min-h-[1016px] mb-[120px] overflow-hidden bg-white box-border max-[640px]:min-h-0 max-[640px]:mb-12" id="career-form" data-node-id="1:4087">
+          <div className="relative min-h-[1016px] max-[640px]:min-h-0">
             <video
               className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
               src="/assets/hero/hero-bg.mp4"
@@ -195,12 +195,12 @@ export function CareerPage() {
             />
             <div className="absolute inset-0 bg-black/34 pointer-events-none" aria-hidden data-node-id="1:4089" />
             <div
-              className="absolute top-0 left-0 right-0 h-[400px] bg-white z-[1] pointer-events-none max-[1024px]:h-[460px] max-[768px]:h-[520px]"
+              className="absolute top-0 left-0 right-0 h-[400px] bg-white z-[1] pointer-events-none max-[1024px]:h-[460px] max-[768px]:h-[520px] max-[640px]:h-[260px]"
               aria-hidden
               data-node-id="1:4090"
             />
 
-            <div className="relative z-[2] w-full max-w-none box-border px-8 pb-[70px] max-[768px]:px-4 max-[768px]:pb-16">
+            <div className="relative z-[2] w-full max-w-none box-border px-8 pb-[70px] max-[768px]:px-4 max-[768px]:pb-16 max-[640px]:px-3 max-[640px]:pb-10">
               <header
                 className="flex items-start justify-between gap-12 min-h-[276px] mb-8 box-border pt-[50px] px-7 pb-[72px] max-[1024px]:flex-col max-[1024px]:min-h-0 max-[1024px]:mb-6 max-[1024px]:pb-14 max-[768px]:pb-12"
                 data-node-id="1:4177"
@@ -229,7 +229,7 @@ export function CareerPage() {
                     data-node-id="1:4186"
                   />
                   <p
-                    className="m-0 font-industrial text-[160px] font-normal leading-[157px] tracking-[2px] uppercase text-right whitespace-nowrap text-transparent [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgba(0,72,160,0.35)] [paint-order:stroke_fill] pointer-events-none max-[1024px]:text-[clamp(64px,12vw,120px)] max-[1024px]:leading-none max-[1024px]:text-left max-[1024px]:whitespace-normal"
+                    className="m-0 font-industrial text-[160px] font-normal leading-[157px] tracking-[2px] uppercase text-right whitespace-nowrap text-transparent [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgba(0,72,160,0.35)] [paint-order:stroke_fill] pointer-events-none max-[1024px]:text-[clamp(64px,12vw,120px)] max-[1024px]:leading-none max-[1024px]:text-left max-[1024px]:whitespace-normal max-[640px]:hidden"
                     aria-hidden
                     data-node-id="1:4187"
                   >
@@ -239,7 +239,7 @@ export function CareerPage() {
               </header>
 
               <div
-                className="flex items-stretch gap-16 w-full max-w-[1500px] mt-[43px] mx-auto box-border py-px pl-[49px] border border-[#333] rounded-[48px] bg-white/60 backdrop-blur-[4px] overflow-hidden max-[1024px]:flex-col max-[1024px]:gap-0 max-[1024px]:px-8 max-[1024px]:py-px"
+                className="flex items-stretch gap-16 w-full max-w-[1500px] mt-[43px] mx-auto box-border py-px pl-[49px] border border-[#333] rounded-[48px] bg-white/60 backdrop-blur-[4px] overflow-hidden max-[1024px]:flex-col max-[1024px]:gap-0 max-[1024px]:px-8 max-[1024px]:py-px max-[768px]:overflow-visible max-[640px]:rounded-3xl max-[640px]:px-4 max-[640px]:pl-4"
                 data-node-id="1:4091"
               >
                 <form className="flex-1 min-w-0 box-border py-12" onSubmit={(e) => e.preventDefault()}>
@@ -321,7 +321,7 @@ export function CareerPage() {
                 </form>
 
                 <aside
-                  className="flex-[0_0_500px] w-[500px] max-w-full -mt-px -mr-px -mb-px ml-0 box-border py-12 px-6 bg-primary rounded-[0_47px_47px_0] self-stretch max-[1024px]:flex-none max-[1024px]:w-full max-[1024px]:rounded-[0_0_48px_48px]"
+                  className="flex-[0_0_500px] w-[500px] max-w-full -mt-px -mr-px -mb-px ml-0 box-border py-12 px-6 bg-primary rounded-[0_47px_47px_0] self-stretch max-[1024px]:flex-none max-[1024px]:w-full max-[1024px]:rounded-[0_0_48px_48px] max-[640px]:rounded-3xl max-[640px]:px-4 max-[640px]:py-8"
                   data-node-id="1:4127"
                 >
                   <h3 className="mt-0 mr-0 mb-4 ml-0 font-clash text-3xl font-semibold leading-9 text-white" data-node-id="1:4130">Working With Us.</h3>
@@ -330,7 +330,7 @@ export function CareerPage() {
                     learning. A place where diverse perspectives come together to
                     build meaningful solutions.
                   </p>
-                  <div className="grid grid-cols-2 gap-4 max-[768px]:grid-cols-1" data-node-id="1:4134">
+                  <div className="grid grid-cols-2 gap-3 max-[1024px]:gap-3" data-node-id="1:4134">
                     {CAREER_VALUES.map((value) => (
                       <article key={value.title} className="p-4 bg-white rounded-3xl text-[#111110] box-border">
                         <div className="flex items-center justify-center h-10 w-10 mb-3 rounded-[14px] bg-[#e8e7e1]">

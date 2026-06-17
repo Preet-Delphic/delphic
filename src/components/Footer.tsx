@@ -11,7 +11,7 @@ const FOOTER_NAV = [
 export function Footer() {
   return (
     <footer className="frame box-border max-w-none min-h-[579px] overflow-visible bg-white max-[1024px]:min-h-0 max-[1024px]:pb-12" data-node-id="1:4408">
-      <div className="absolute top-0 right-[83px] z-10 h-[132px] w-[393px] max-[1320px]:right-12 max-[1024px]:left-12 max-[1024px]:right-12 max-[1024px]:top-4 max-[1024px]:w-auto" data-node-id="1:4469">
+      <div className="absolute top-0 right-[83px] z-10 h-[132px] w-[393px] max-[1320px]:right-12 max-[1024px]:left-12 max-[1024px]:right-12 max-[1024px]:top-4 max-[1024px]:w-auto max-[640px]:left-4 max-[640px]:right-4" data-node-id="1:4469">
         <img
           className="absolute top-1/2 z-[2] h-[61.5px] w-[66.5px] -translate-y-1/2 left-[-51px] pointer-events-none max-[1024px]:hidden"
           src={assets.footer.tabLeft}
@@ -19,10 +19,10 @@ export function Footer() {
           aria-hidden
           data-node-id="1:4411"
         />
-        <div className="relative box-border h-full w-full rounded-2xl border-[8px] border-[#212121] bg-white px-8 py-10 shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
+        <div className="relative box-border h-full w-full rounded-2xl border-[8px] border-[#212121] bg-white px-8 py-10 shadow-[0_4px_24px_rgba(0,0,0,0.08)] max-[640px]:px-4 max-[640px]:py-5">
           <Link
             to="/#contact"
-            className="inline-flex box-border w-full min-h-[52px] items-center justify-center gap-1 rounded-lg bg-primary px-8 py-4 font-clash text-lg leading-none font-bold tracking-[-0.18px] text-white uppercase no-underline hover:opacity-[0.92]"
+            className="inline-flex box-border w-full min-h-[52px] items-center justify-center gap-1 rounded-lg bg-primary px-8 py-4 font-clash text-lg leading-none font-bold tracking-[-0.18px] text-white uppercase no-underline hover:opacity-[0.92] max-[640px]:text-base"
             data-node-id="1:4470"
           >
             <span data-node-id="1:4471">Contact US</span>
@@ -46,18 +46,18 @@ export function Footer() {
         />
       </div>
 
-      <div className="absolute left-0 top-[64.75px] h-[514px] w-full overflow-visible bg-primary max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:mt-[148px] max-[1024px]:box-border max-[1024px]:h-auto max-[1024px]:min-h-[514px] max-[1024px]:px-12 max-[1024px]:pt-[100px] max-[640px]:px-6" data-node-id="1:4409">
+      <div className="absolute left-0 top-[64.75px] h-[514px] w-full overflow-visible bg-primary max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:mt-[120px] max-[1024px]:box-border max-[1024px]:h-auto max-[1024px]:min-h-0 max-[1024px]:px-12 max-[1024px]:pt-[88px] max-[640px]:px-4 max-[640px]:pt-20 max-[640px]:mt-[100px]" data-node-id="1:4409">
         <div
-          className="absolute top-[2.59px] left-[75px] z-0 h-[507.41px] w-[1282px] max-w-[calc(100%-150px)] pointer-events-none bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.07)_0,rgba(255,255,255,0.07)_1px,transparent_1px,transparent_71.22px)] max-[1024px]:top-0 max-[1024px]:left-12 max-[1024px]:h-full max-[1024px]:w-[calc(100%-96px)]"
+          className="absolute top-[2.59px] left-[75px] z-0 h-[507.41px] w-[1282px] max-w-[calc(100%-150px)] pointer-events-none bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.07)_0,rgba(255,255,255,0.07)_1px,transparent_1px,transparent_71.22px)] max-[1024px]:top-0 max-[1024px]:left-12 max-[1024px]:h-full max-[1024px]:w-[calc(100%-96px)] max-[640px]:left-4 max-[640px]:w-[calc(100%-32px)]"
           aria-hidden
           data-node-id="1:4432"
         />
 
         <div
-          className="absolute top-[-55px] left-[75px] z-[1] w-[850px] max-w-[calc(100%-460px)] font-industrial text-[60px] leading-[1.2] font-normal tracking-[1.2px] uppercase max-[1320px]:max-w-[calc(100%-420px)] max-[1320px]:text-[clamp(36px,4.5vw,60px)] max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:left-0 max-[1024px]:max-w-full max-[1024px]:mb-12"
+          className="absolute top-[-55px] left-[75px] z-[1] w-[850px] max-w-[calc(100%-460px)] font-industrial text-[60px] leading-[1.2] font-normal tracking-[1.2px] uppercase max-[1320px]:max-w-[calc(100%-420px)] max-[1320px]:text-[clamp(36px,4.5vw,60px)] max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:left-0 max-[1024px]:max-w-full max-[1024px]:mb-8 max-[640px]:text-[clamp(28px,7vw,40px)] max-[640px]:mb-6"
           data-node-id="1:4410"
         >
-          <p className="m-0 text-[#212121] tracking-[-1px] leading-[73px]">
+          <p className="m-0 text-[#212121] tracking-[-1px] leading-[73px] max-[640px]:leading-[1.05]">
             Reach out to discuss
           </p>
           <p className="m-0 text-white">
@@ -65,7 +65,7 @@ export function Footer() {
           </p>
           <p className="m-0">
             <span className="text-white">and career </span>
-            <span className="text-[#212121] tracking-[-1px] leading-[73px]">opportunities.</span>
+            <span className="text-[#212121] tracking-[-1px] leading-[73px] max-[640px]:leading-[1.05]">opportunities.</span>
           </p>
         </div>
 
@@ -149,7 +149,7 @@ export function Footer() {
             <p className="m-0 justify-self-start font-clash text-sm leading-[1.8] font-normal tracking-[-0.14px] text-white/80 uppercase whitespace-nowrap max-[1024px]:justify-self-start max-[480px]:whitespace-normal" data-node-id="1:4413">
               Copyrights <strong className="mx-3" style={{margin : "5px 5px"}}> Delphic</strong> All right Reserved.
             </p>
-            <nav className="flex items-center gap-8 justify-self-center max-[1024px]:justify-self-start" aria-label="Legal" data-node-id="1:4414">
+            <nav className="flex items-center gap-8 justify-self-center max-[1024px]:justify-self-start max-[640px]:flex-wrap max-[640px]:gap-3" aria-label="Legal" data-node-id="1:4414">
               <a className="font-clash text-sm leading-[1.8] font-normal tracking-[-0.14px] text-white/80 uppercase no-underline whitespace-nowrap hover:underline" href="#">Privacy Policy</a>
               <a className="font-clash text-sm leading-[1.8] font-normal tracking-[-0.14px] text-white/80 uppercase no-underline whitespace-nowrap hover:underline" href="#">Terms &amp; Conditions</a>
             </nav>
