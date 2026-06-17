@@ -34,13 +34,13 @@ const experts = [
 export function ExpertsSection() {
   return (
     <section
-      className="section-block frame relative w-full min-h-[707px] overflow-hidden box-border max-[1024px]:min-h-0 max-[1024px]:overflow-visible max-[1024px]:mx-0 max-[1024px]:!py-8 max-[1024px]:px-4 max-[1024px]:!pt-6"
+      className="section-block frame relative w-full min-h-[707px] overflow-hidden box-border max-[1024px]:min-h-0 max-[1024px]:overflow-visible max-[1024px]:mx-0 max-[1024px]:!py-4 max-[1024px]:px-4 max-[1024px]:!pt-2 max-[1024px]:-mt-1 max-[1024px]:border-t-0"
       id="services"
       data-node-id="1:633"
     >
       <div className="frame-inner relative z-[1] m-0 grid max-w-none grid-cols-12 items-end gap-x-12 max-[1024px]:grid-cols-1 max-[1024px]:gap-6">
         <motion.div
-          className="col-span-4 pt-9 pb-[11px] max-[1024px]:col-span-full max-[1024px]:pt-0 max-[1024px]:pb-0"
+          className="col-span-4 pt-9 pb-[11px] max-[1024px]:col-span-full max-[1024px]:pt-0 max-[1024px]:pb-0 max-[1024px]:pr-20"
           data-node-id="1:636"
           initial="hidden"
           whileInView="visible"
@@ -57,7 +57,7 @@ export function ExpertsSection() {
 
           <motion.div variants={fadeInRight}>
             <h2
-              className="display-heading m-0 text-[87px] leading-[73px] tracking-[-2px] max-[1024px]:text-[clamp(40px,9vw,87px)] max-[1024px]:leading-[0.95]"
+              className="display-heading m-0 text-[87px] leading-[73px] tracking-[-2px] max-[1024px]:text-[clamp(36px,8vw,72px)] max-[1024px]:leading-[0.92]"
               data-node-id="1:640"
             >
               <span className="block leading-[inherit]">EXPERTS</span>
@@ -68,7 +68,7 @@ export function ExpertsSection() {
           </motion.div>
 
           <motion.p
-            className="body-text mt-6 max-w-[423px] text-ink/80"
+            className="body-text mt-4 max-w-[423px] text-ink/80 max-[1024px]:mt-3"
             data-node-id="1:642"
             variants={fadeInLeft}
           >

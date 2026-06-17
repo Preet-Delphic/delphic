@@ -28,30 +28,30 @@ export function OfficesSection() {
 
   return (
     <section
-      className="relative box-border w-full max-w-none min-h-[716px] overflow-hidden bg-white max-[768px]:min-h-0"
+      className="relative box-border flex w-full max-w-none min-h-[716px] flex-col overflow-visible bg-white max-[768px]:min-h-0"
       data-node-id="1:3920"
     >
       <div
-        className="absolute top-0 left-0 right-0 z-[3] h-[110px] w-full overflow-hidden bg-primary pointer-events-none max-[768px]:h-24"
+        className="absolute top-0 left-0 right-0 z-[3] h-[110px] w-full bg-primary pointer-events-none max-[768px]:h-24"
         aria-hidden
         data-node-id="1:3830"
       >
         <p
-          className="m-0 absolute top-6 right-15 font-industrial text-[160px] leading-[157px] font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgba(255,255,255,0.85)] [paint-order:stroke_fill] max-[1100px]:text-[clamp(72px,14vw,160px)] max-[1100px]:leading-none max-[768px]:top-4 max-[768px]:right-6 max-[768px]:text-[clamp(48px,12vw,96px)]"
+          className="m-0 absolute bottom-0 right-15 font-industrial text-[160px] leading-[157px] font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgba(255,255,255,0.85)] [paint-order:stroke_fill] max-[1100px]:text-[clamp(72px,14vw,160px)] max-[1100px]:leading-none max-[768px]:right-6 max-[768px]:text-[clamp(48px,12vw,96px)]"
           data-node-id="1:3832"
         >
           Find US
         </p>
       </div>
       <p
-        className="m-0 absolute z-[1] top-6 right-15 font-industrial text-[160px] leading-[157px] font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_#0048a0] [paint-order:stroke_fill] max-[1100px]:text-[clamp(72px,14vw,160px)] max-[1100px]:leading-none max-[768px]:top-4 max-[768px]:right-6 max-[768px]:text-[clamp(48px,12vw,96px)]"
+        className="m-0 pointer-events-none absolute top-[110px] right-15 z-[1] -translate-y-full font-industrial text-[160px] leading-[157px] font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_#0048a0] [paint-order:stroke_fill] max-[1100px]:text-[clamp(72px,14vw,160px)] max-[1100px]:leading-none max-[768px]:top-24 max-[768px]:right-6 max-[768px]:text-[clamp(48px,12vw,96px)]"
         aria-hidden
       >
         Find US
       </p>
 
-      <div className="relative z-[2] box-border w-full max-w-none px-15 pt-[127px] pb-[133px] max-[768px]:px-6 max-[768px]:py-[120px] max-[640px]:px-4 max-[640px]:pt-24 max-[640px]:pb-20">
-        <div className="grid grid-cols-[minmax(0,467px)_minmax(0,1fr)] items-start gap-8 min-h-[456px] mt-[70px] transition-[grid-template-columns,gap] duration-[420ms] ease-[ease] max-[1100px]:grid-cols-[1fr] max-[1100px]:gap-10 max-[1100px]:min-h-0">
+      <div className="relative z-[2] mt-auto box-border w-full max-w-none px-15 pb-[130px] pt-0 max-[1024px]:px-4 max-[1024px]:pb-6 max-[640px]:px-4">
+        <div className="grid grid-cols-[minmax(0,467px)_minmax(0,1fr)] items-end gap-8 min-h-0 transition-[grid-template-columns,gap] duration-[420ms] ease-[ease] max-[1100px]:grid-cols-[1fr] max-[1100px]:gap-4">
           <div
             className="box-border max-w-[467px] pt-2 pb-6 animate-offices-fade-up min-[1101px]:max-[1366px]:ml-[-40px] min-[1101px]:max-[1366px]:max-w-[392px] max-[1100px]:max-w-none max-[1100px]:pt-0 max-[1100px]:pb-2"
             data-node-id="1:3834"
@@ -61,7 +61,7 @@ export function OfficesSection() {
             </p>
 
             <h2
-              className="m-0 max-w-[467px] font-industrial text-[83px] leading-[73px] font-normal tracking-[-2px] text-[#101010] uppercase min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[64px] min-[1101px]:max-[1366px]:tracking-[2px] max-[1100px]:max-w-full max-[768px]:text-[clamp(40px,10vw,79px)] max-[768px]:tracking-[2px]"
+              className="m-0 max-w-[467px] font-industrial text-[83px] leading-[73px] font-normal tracking-[-2px] text-[#101010] uppercase min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[64px] min-[1101px]:max-[1366px]:tracking-[2px] max-[1100px]:max-w-full max-[1024px]:text-[clamp(32px,8vw,56px)] max-[1024px]:leading-[1.02] max-[768px]:tracking-[-1px]"
               data-node-id="1:3838"
             >
               <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
@@ -77,7 +77,7 @@ export function OfficesSection() {
             </h2>
 
             <p
-              className="mt-6 mr-0 mb-0 ml-0 max-w-[423px] font-clash text-base leading-[22.75px] font-medium text-ink/80 min-[1101px]:max-[1366px]:mt-[18px] min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[15px] min-[1101px]:max-[1366px]:leading-[18px] min-[1101px]:max-[1366px]:tracking-normal max-[1100px]:max-w-none"
+              className="mt-3 mr-0 mb-0 ml-0 max-w-[423px] font-clash text-base leading-snug font-medium text-ink/80 max-[1024px]:mt-2 max-[1024px]:max-w-none min-[1101px]:max-[1366px]:mt-[18px] min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[15px] min-[1101px]:max-[1366px]:leading-[18px] min-[1101px]:max-[1366px]:tracking-normal"
               data-node-id="1:3840"
             >
               Every corner of our office is designed to spark creativity,
@@ -88,7 +88,7 @@ export function OfficesSection() {
           </div>
 
           <div
-            className="relative mt-2 w-full max-w-[917px] aspect-[917/300.667] justify-self-end max-[1100px]:mt-0 max-[1100px]:max-w-full max-[1100px]:justify-self-stretch"
+            className="relative mt-2 w-full max-w-[917px] aspect-[917/300.667] justify-self-end max-[1100px]:mt-0 max-[1100px]:max-w-full max-[1100px]:justify-self-stretch max-[1024px]:hidden"
             data-node-id="1:3841"
           >
             <img
@@ -147,7 +147,7 @@ export function OfficesSection() {
       </div>
 
       <div
-        className="absolute bottom-0 left-0 right-0 h-[110px] w-full bg-primary pointer-events-none max-[768px]:h-24"
+        className="absolute bottom-0 left-0 right-0 h-[110px] w-full bg-primary pointer-events-none max-[1024px]:hidden"
         aria-hidden
         data-node-id="1:3831"
       />

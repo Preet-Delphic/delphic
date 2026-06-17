@@ -223,11 +223,11 @@
   }
 
   .section-block {
-    @apply border-b border-ink/60 py-32 max-[1024px]:py-12 max-[640px]:py-10;
+    @apply border-b border-ink/60 py-32 max-[1024px]:py-8 max-[640px]:py-6;
   }
 
   .section-label {
-    @apply mb-6 font-['Inter',sans-serif] text-sm leading-5 font-bold tracking-[1.4px] text-primary uppercase;
+    @apply mb-6 font-['Inter',sans-serif] text-sm leading-5 font-bold tracking-[1.4px] text-primary uppercase max-[1024px]:mb-2 max-[1024px]:tracking-normal;
   }
 
   .display-heading {

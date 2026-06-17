@@ -53,8 +53,8 @@ export function ContactSection() {
   }
 
   return (
-    <section className="frame box-border max-w-none min-h-[1016px] mb-[120px] overflow-hidden bg-white max-[768px]:mb-16 max-[640px]:min-h-0" id="contact" data-node-id="1:1178">
-      <div className="relative min-h-[1016px] max-[640px]:min-h-0">
+    <section className="frame box-border max-w-none overflow-hidden bg-white max-[1024px]:mb-0 min-[1025px]:min-h-[1016px] min-[1025px]:mb-[120px]" id="contact" data-node-id="1:1178">
+      <div className="relative min-[1025px]:min-h-[1016px]">
         <video
           className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
           src="/assets/hero/hero-bg.mp4"
@@ -67,16 +67,16 @@ export function ContactSection() {
         />
         <div className="absolute inset-0 bg-black/34 pointer-events-none" aria-hidden data-node-id="1:1180" />
 
-        <div className="absolute top-0 left-0 right-0 z-[1] h-[380px] bg-white pointer-events-none max-[640px]:h-[240px]" aria-hidden data-node-id="1:1181" />
+        <div className="absolute top-0 left-0 right-0 z-[1] h-[380px] bg-white pointer-events-none max-[1024px]:h-[200px] max-[640px]:h-[180px]" aria-hidden data-node-id="1:1181" />
 
-        <div className="relative z-[2] box-border w-full max-w-none px-15 pb-[100px] max-[768px]:px-6 max-[640px]:px-4 max-[640px]:pb-12">
-          <div className="box-border flex min-h-[276px] items-start justify-between gap-12 pt-[50px] pb-12 max-[1200px]:min-h-0 max-[1200px]:flex-col max-[1200px]:pb-6" data-node-id="1:1252">
+        <div className="relative z-[2] box-border w-full max-w-none px-15 pb-16 max-[1024px]:px-4 max-[1024px]:pb-6 min-[1025px]:pb-[100px]">
+          <div className="box-border flex min-h-0 items-start justify-between gap-8 pt-8 pb-4 max-[1200px]:flex-col max-[1024px]:gap-4 max-[1024px]:pt-4 max-[1024px]:pb-2 min-[1025px]:min-h-[276px] min-[1025px]:gap-12 min-[1025px]:pt-[50px] min-[1025px]:pb-12" data-node-id="1:1252">
             <div className="w-[467px] max-w-full" data-node-id="1:1253">
               <p className="section-label" data-node-id="1:1256">
                 Contact US
               </p>
               <h2
-                className="m-0 font-industrial text-[79px] leading-[73px] font-normal tracking-[-2px] text-[#101010] uppercase max-[768px]:text-[clamp(40px,10vw,79px)] max-[768px]:leading-[1.05]"
+                className="m-0 font-industrial text-[79px] leading-[73px] font-normal tracking-[-2px] text-[#101010] uppercase max-[1024px]:text-[clamp(28px,7.5vw,48px)] max-[1024px]:leading-[1.02]"
                 data-node-id="1:1257"
               >
                 <span className="block">Let&apos;s Start </span>
@@ -85,7 +85,7 @@ export function ContactSection() {
                   <span className="text-primary">Conversation.</span>
                 </span>
               </h2>
-              <p className="mt-6 mr-0 mb-0 ml-0 pb-2 max-w-[423px] font-clash text-base leading-[22.75px] font-medium text-ink/80" data-node-id="1:1259">
+              <p className="mt-3 mr-0 mb-0 ml-0 max-w-[423px] font-clash text-[15px] leading-snug font-medium text-ink/80 max-[1024px]:max-w-none min-[1025px]:mt-6 min-[1025px]:text-base min-[1025px]:leading-[22.75px] min-[1025px]:pb-2" data-node-id="1:1259">
                 We&apos;re here to answer your questions, discuss your ideas, and
                 help you build what&apos;s next.
               </p>

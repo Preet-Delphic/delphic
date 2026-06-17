@@ -10,8 +10,8 @@ const FOOTER_NAV = [
 
 export function Footer() {
   return (
-    <footer className="frame box-border max-w-none min-h-[579px] overflow-visible bg-white max-[1024px]:min-h-0 max-[1024px]:pb-12" data-node-id="1:4408">
-      <div className="absolute top-0 right-[83px] z-10 h-[132px] w-[393px] max-[1320px]:right-12 max-[1024px]:left-12 max-[1024px]:right-12 max-[1024px]:top-4 max-[1024px]:w-auto max-[640px]:left-4 max-[640px]:right-4" data-node-id="1:4469">
+    <footer className="frame relative box-border max-w-none overflow-visible bg-white max-[1024px]:min-h-0 max-[1024px]:pb-8" data-node-id="1:4408">
+      <div className="absolute top-0 right-[83px] z-10 w-[393px] max-[1320px]:right-12 max-[1024px]:relative max-[1024px]:right-auto max-[1024px]:left-auto max-[1024px]:top-0 max-[1024px]:z-20 max-[1024px]:mx-auto max-[1024px]:mb-0 max-[1024px]:w-[min(100%,360px)] max-[640px]:w-full max-[640px]:px-4" data-node-id="1:4469">
         <img
           className="absolute top-1/2 z-[2] h-[61.5px] w-[66.5px] -translate-y-1/2 left-[-51px] pointer-events-none max-[1024px]:hidden"
           src={assets.footer.tabLeft}
@@ -19,7 +19,7 @@ export function Footer() {
           aria-hidden
           data-node-id="1:4411"
         />
-        <div className="relative box-border h-full w-full rounded-2xl border-[8px] border-[#212121] bg-white px-8 py-10 shadow-[0_4px_24px_rgba(0,0,0,0.08)] max-[640px]:px-4 max-[640px]:py-5">
+        <div className="relative box-border w-full rounded-2xl border-[6px] border-[#212121] bg-white px-6 py-5 shadow-[0_4px_24px_rgba(0,0,0,0.08)] max-[640px]:px-4 max-[640px]:py-4">
           <Link
             to="/#contact"
             className="inline-flex box-border w-full min-h-[52px] items-center justify-center gap-1 rounded-lg bg-primary px-8 py-4 font-clash text-lg leading-none font-bold tracking-[-0.18px] text-white uppercase no-underline hover:opacity-[0.92] max-[640px]:text-base"
@@ -46,7 +46,7 @@ export function Footer() {
         />
       </div>
 
-      <div className="absolute left-0 top-[64.75px] h-[514px] w-full overflow-visible bg-primary max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:mt-[120px] max-[1024px]:box-border max-[1024px]:h-auto max-[1024px]:min-h-0 max-[1024px]:px-12 max-[1024px]:pt-[88px] max-[640px]:px-4 max-[640px]:pt-20 max-[640px]:mt-[100px]" data-node-id="1:4409">
+      <div className="absolute left-0 top-[64.75px] h-[514px] w-full overflow-visible bg-primary max-[1024px]:relative max-[1024px]:top-0 max-[1024px]:mt-0 max-[1024px]:box-border max-[1024px]:h-auto max-[1024px]:min-h-0 max-[1024px]:px-4 max-[1024px]:pt-6 max-[640px]:px-4 max-[640px]:pt-5" data-node-id="1:4409">
         <div
           className="absolute top-[2.59px] left-[75px] z-0 h-[507.41px] w-[1282px] max-w-[calc(100%-150px)] pointer-events-none bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.07)_0,rgba(255,255,255,0.07)_1px,transparent_1px,transparent_71.22px)] max-[1024px]:top-0 max-[1024px]:left-12 max-[1024px]:h-full max-[1024px]:w-[calc(100%-96px)] max-[640px]:left-4 max-[640px]:w-[calc(100%-32px)]"
           aria-hidden

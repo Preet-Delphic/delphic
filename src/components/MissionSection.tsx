@@ -5,12 +5,12 @@ import { MissionDelphicMark } from './MissionDelphicMark';
 export function MissionSection() {
   return (
     <section
-      className="frame mx-15 w-auto min-h-[777px] border-b border-ink/60 pt-32 pb-[129px] max-[1024px]:min-h-0 max-[1024px]:py-12 max-[1024px]:pb-8 max-[768px]:mx-6 max-[640px]:py-10 max-[400px]:mx-4"
+      className="frame mx-15 w-auto min-h-[777px] border-b border-ink/60 pt-32 pb-[129px] max-[1024px]:min-h-0 max-[1024px]:py-8 max-[1024px]:pb-4 max-[768px]:mx-6 max-[640px]:py-6 max-[400px]:mx-4"
       id="about"
       data-node-id="1:572"
     >
         <div
-          className="grid min-h-[520px] max-w-none grid-cols-12 gap-x-12 m-0 max-[1024px]:grid-cols-1 max-[1024px]:gap-y-12 max-[1024px]:px-6 max-[640px]:px-0 max-[640px]:gap-y-10"
+          className="grid min-h-[520px] max-w-none grid-cols-12 gap-x-12 m-0 max-[1024px]:grid-cols-1 max-[1024px]:gap-y-6 max-[1024px]:min-h-0 max-[1024px]:px-6 max-[640px]:px-0 max-[640px]:gap-y-5"
         data-node-id="1:573"
       >
         <div
@@ -88,7 +88,7 @@ export function MissionSection() {
         </div>
 
         <div
-          className="relative col-span-4 col-start-9 flex min-h-[520px] flex-col items-end pt-12 pb-[376px] max-[1024px]:col-span-full max-[1024px]:col-start-auto max-[1024px]:min-h-[280px] max-[1024px]:max-w-none max-[1024px]:items-center max-[1024px]:p-0 max-[640px]:min-h-[220px]"
+          className="relative col-span-4 col-start-9 flex min-h-[520px] flex-col items-end pt-12 pb-[376px] max-[1024px]:hidden"
           data-node-id="1:586"
         >
           <MissionDelphicMark className="absolute top-[0.5px] right-[296px] max-[1200px]:right-[120px] max-[1024px]:relative max-[1024px]:top-auto max-[1024px]:right-auto max-[1024px]:mb-6 max-[768px]:hidden" />

@@ -51,7 +51,7 @@ const TEAM_PHOTOS = [
 export function PeopleSection() {
   return (
     <section
-      className="frame mx-0 box-border h-[818px] max-w-none overflow-hidden border-b border-white/20 bg-white max-[1024px]:h-auto max-[1024px]:min-h-0 max-[1024px]:overflow-visible"
+      className="frame mx-0 box-border h-[818px] max-w-none overflow-hidden border-b border-white/20 bg-white max-[1024px]:h-auto max-[1024px]:min-h-0 max-[1024px]:overflow-visible max-[1024px]:-mt-px"
       data-node-id="1:595"
     >
       <div
@@ -75,7 +75,7 @@ export function PeopleSection() {
       </div>
 
       <div
-        className="absolute top-[81px] left-15 z-[2] box-border flex h-[624px] w-[min(1344px,calc(100%-50px))] flex-col max-[1200px]:relative max-[1200px]:top-auto max-[1200px]:left-auto max-[1200px]:right-auto max-[1200px]:m-0 max-[1200px]:h-auto max-[1200px]:min-h-0 max-[1200px]:w-full max-[1200px]:max-w-none max-[1200px]:px-[25px] max-[1200px]:pt-[81px] max-[1200px]:pb-[113px] max-[1024px]:gap-4 max-[1024px]:px-4 max-[1024px]:pt-10 max-[1024px]:pb-6"
+        className="absolute top-[81px] left-15 z-[2] box-border flex h-[624px] w-[min(1344px,calc(100%-50px))] flex-col max-[1200px]:relative max-[1200px]:top-auto max-[1200px]:left-auto max-[1200px]:right-auto max-[1200px]:m-0 max-[1200px]:h-auto max-[1200px]:min-h-0 max-[1200px]:w-full max-[1200px]:max-w-none max-[1200px]:px-[25px] min-[1201px]:max-[1200px]:pt-[81px] min-[1201px]:max-[1200px]:pb-[113px] max-[1024px]:gap-3 max-[1024px]:px-4 max-[1024px]:pt-6 max-[1024px]:pb-2"
         data-node-id="1:599"
       >
         <motion.div
@@ -115,7 +115,7 @@ export function PeopleSection() {
           className="flex h-[390px] flex-[0_0_390px] flex-row items-start gap-16 max-[1344px]:gap-12 max-[1200px]:h-auto max-[1200px]:flex-none max-[1024px]:flex-col max-[1024px]:gap-5"
           data-node-id="1:604"
         >
-          <HorizontalScroll className="relative flex h-[390px] w-[792px] flex-[0_0_792px] items-stretch gap-2 max-[1344px]:w-auto max-[1344px]:min-w-0 max-[1344px]:max-w-[792px] max-[1344px]:flex-[1_1_auto] max-[1200px]:w-full max-[1200px]:max-w-[792px] max-[1024px]:h-[260px] max-[1024px]:w-full max-[1024px]:flex-[0_0_auto]">
+          <HorizontalScroll className="relative flex h-[390px] w-[792px] flex-[0_0_792px] items-stretch gap-2 max-[1344px]:w-auto max-[1344px]:min-w-0 max-[1344px]:max-w-[792px] max-[1344px]:flex-[1_1_auto] max-[1200px]:w-full max-[1200px]:max-w-[792px] max-[1024px]:hidden">
             {TEAM_PHOTOS.map((photo, index) => (
               <motion.div
                 key={photo.src}

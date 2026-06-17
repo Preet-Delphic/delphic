@@ -44,7 +44,7 @@ export function CaseStudiesSection() {
     <section className="frame relative box-border w-full overflow-hidden bg-white p-0 before:absolute before:top-0 before:left-0 before:bottom-[35px] before:z-0 before:w-[28px] before:bg-primary before:content-[''] max-[1024px]:overflow-visible max-[640px]:before:w-4 max-[640px]:before:bottom-6">
       <div className="relative z-[1] m-0 box-border w-full max-w-none px-15 max-[1024px]:px-4">
         <motion.div
-          className="relative box-border pt-12 pb-2 min-[1025px]:min-h-[333px] min-[1025px]:pt-[65px]"
+          className="relative box-border pt-6 pb-0 min-[1025px]:min-h-[333px] min-[1025px]:pt-[65px] min-[1025px]:pb-2"
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
@@ -54,13 +54,13 @@ export function CaseStudiesSection() {
             <p className="section-label align-middle font-industrial text-base leading-4 font-normal tracking-normal">
               CASE STUDIES
             </p>
-            <h2 className="display-heading my-4 align-middle text-[79px] leading-[73px] tracking-[-2px] max-[1024px]:my-3 max-[1024px]:text-[clamp(32px,8vw,52px)] max-[1024px]:leading-[1.05]">
+            <h2 className="display-heading my-2 align-middle text-[79px] leading-[73px] tracking-[-2px] max-[1024px]:my-2 max-[1024px]:text-[clamp(28px,7.5vw,48px)] max-[1024px]:leading-[1.02]">
               <span className="block">REAL CHALLENGES.</span>
               <span className="block">
                 REAL <span className="!inline text-primary">IMPACT.</span>
               </span>
             </h2>
-            <p className="body-text mt-3 max-w-[448px] align-middle leading-normal tracking-normal max-[1024px]:max-w-none">
+            <p className="body-text mt-2 max-w-[448px] align-middle leading-snug tracking-normal max-[1024px]:max-w-none max-[1024px]:text-[15px]">
               We partner with forward-thinking organizations to build solutions
               that drive measurable results and long-term value.
             </p>
@@ -74,7 +74,7 @@ export function CaseStudiesSection() {
           />
         </motion.div>
 
-        <HorizontalScroll className="m-0 box-border mt-8 flex w-full gap-2 p-0 min-[1025px]:mt-[70px] min-[1025px]:flex-row">
+        <HorizontalScroll className="m-0 box-border mt-4 flex w-full gap-2 p-0 min-[1025px]:mt-[70px] min-[1025px]:flex-row">
           {CASE_STUDIES.map((item) => (
             <motion.article
               key={item.title}
