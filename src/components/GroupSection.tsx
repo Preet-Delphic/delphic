@@ -71,20 +71,19 @@ export function GroupSection() {
           >
             <div className="relative ml-[clamp(20px,4vw,80px)] w-full max-[640px]:ml-0 max-[640px]:mx-auto">
               {/* Behind half curves */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" aria-hidden>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none max-[640px]:hidden" aria-hidden>
                 <svg width="700" height="560" viewBox="0 0 700 560" fill="none" className="w-[clamp(480px,52vw,700px)] h-auto min-[1440px]:w-[760px]">
-                  {/* Left half circles */}
                   <path d="M350 30 A270 250 0 0 0 350 530" stroke="rgba(10,31,92,0.08)" strokeWidth="1" fill="none" />
                   <path d="M350 70 A230 210 0 0 0 350 490" stroke="rgba(10,31,92,0.055)" strokeWidth="1" fill="none" />
                   <path d="M350 110 A190 170 0 0 0 350 450" stroke="rgba(10,31,92,0.035)" strokeWidth="1" fill="none" />
-                  {/* Right half circles */}
                   <path d="M350 30 A270 250 0 0 1 350 530" stroke="rgba(10,31,92,0.08)" strokeWidth="1" fill="none" />
                   <path d="M350 70 A230 210 0 0 1 350 490" stroke="rgba(10,31,92,0.055)" strokeWidth="1" fill="none" />
                   <path d="M350 110 A190 170 0 0 1 350 450" stroke="rgba(10,31,92,0.035)" strokeWidth="1" fill="none" />
                 </svg>
               </div>
 
-              <div className="relative z-[1] flex items-center justify-center gap-0">
+              {/* Desktop layout - horizontal */}
+              <div className="relative z-[1] flex items-center justify-center gap-0 max-[640px]:hidden">
                 {/* Left side cards */}
                 <div className="flex shrink-0 flex-col gap-[16px]">
                   <div className="flex h-[82px] w-[190px] items-center justify-center gap-3 rounded-[12px] border border-[#E0E0D8] bg-white px-4 py-3 shadow-[0_1px_8px_rgba(0,72,160,0.06)] min-[641px]:max-[1439px]:h-[70px] min-[641px]:max-[1439px]:w-[160px]">
@@ -129,6 +128,33 @@ export function GroupSection() {
                   </div>
                   <div className="flex h-[82px] w-[190px] items-center justify-center gap-3 rounded-[12px] border border-[#E0E0D8] bg-white px-4 py-3 shadow-[0_1px_8px_rgba(0,72,160,0.06)] min-[641px]:max-[1439px]:h-[70px] min-[641px]:max-[1439px]:w-[160px]">
                     <img src={assets.group.acconcy} alt="Acconcy" className="h-[52px] w-auto object-contain min-[641px]:max-[1439px]:h-[44px]" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Mobile layout - vertical stack */}
+              <div className="relative z-[1] hidden flex-col items-center gap-4 max-[640px]:flex">
+                <div className="flex w-[200px] min-h-[320px] flex-col items-center justify-between rounded-[20px] border border-[#0048A0] bg-white px-6 pt-5 pb-5 shadow-[0_4px_20px_rgba(0,72,160,0.08)]">
+                  <img src={assets.group.delphicWordmark} alt="Delphic" className="mb-2 h-[24px] w-auto object-contain" loading="lazy" decoding="async" />
+                  <img src={assets.group.gulatiUpperFrame} alt="" className="mb-1 h-[32px] w-auto object-contain" loading="lazy" decoding="async" />
+                  <img src={assets.group.gulatiBottomFrame} alt="" className="mb-2 h-[32px] w-auto object-contain" loading="lazy" decoding="async" />
+                  <img src={assets.group.giFlower} alt="Gulati Industries" className="mb-2 h-[56px] w-auto object-contain" loading="lazy" decoding="async" />
+                  <span className="font-[Poppins,sans-serif] text-[18px] font-bold leading-[16px] text-[#1C3423] text-center capitalize">
+                    Gulati<br/><span className="mt-2 inline-block">Industries</span>
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-3 w-full max-w-[320px]">
+                  <div className="flex h-[64px] items-center justify-center rounded-[10px] border border-[#E0E0D8] bg-white px-3 py-2 shadow-[0_1px_6px_rgba(0,72,160,0.06)]">
+                    <img src={assets.group.zklyrera} alt="Zklyrera Spirits" className="h-[40px] w-auto object-contain" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="flex h-[64px] items-center justify-center rounded-[10px] border border-[#E0E0D8] bg-white px-3 py-2 shadow-[0_1px_6px_rgba(0,72,160,0.06)]">
+                    <img src={assets.group.zephyr} alt="Zephyr" className="h-[40px] w-auto object-contain" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="flex h-[64px] items-center justify-center rounded-[10px] border border-[#E0E0D8] bg-white px-3 py-2 shadow-[0_1px_6px_rgba(0,72,160,0.06)]">
+                    <img src={assets.group.ziglaria} alt="Ziglaria International School" className="h-[40px] w-auto object-contain" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="flex h-[64px] items-center justify-center rounded-[10px] border border-[#E0E0D8] bg-white px-3 py-2 shadow-[0_1px_6px_rgba(0,72,160,0.06)]">
+                    <img src={assets.group.acconcy} alt="Acconcy" className="h-[40px] w-auto object-contain" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>

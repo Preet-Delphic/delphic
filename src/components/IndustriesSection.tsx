@@ -9,6 +9,7 @@ import {
   progressBarGrow,
   viewportOnce,
   cardHover,
+  useCanHover,
 } from './animations';
 
 const industries = [
@@ -63,6 +64,7 @@ const industries = [
 ];
 
 export function IndustriesSection() {
+  const canHover = useCanHover();
   return (
     <section className="frame relative min-h-[808px] overflow-hidden pt-12 pb-14 max-[640px]:min-h-0 max-[640px]:overflow-visible max-[640px]:pt-8 max-[640px]:pb-10">
       <p
@@ -135,7 +137,7 @@ export function IndustriesSection() {
               >
                 <motion.div
                   className="saturation-overlay relative h-[160px] shrink-0 overflow-hidden"
-                  whileHover="hover"
+                  whileHover={canHover ? 'hover' : undefined}
                   variants={cardHover}
                 >
                   <img className="mt-[-5.36%] h-[110.71%] w-full object-cover" src={item.image} alt="" loading="lazy" decoding="async" />

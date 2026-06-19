@@ -5,6 +5,7 @@ import {
   fadeUp,
   staggerContainerCards,
   viewportOnce,
+  useCanHover,
 } from './animations';
 
 /** Figma 1:605 — portrait slots with exact crops; color on hover */
@@ -48,6 +49,7 @@ const TEAM_PHOTOS = [
 ] as const;
 
 export function PeopleSection() {
+  const canHover = useCanHover();
   return (
     <section
       className="frame mx-0 box-border h-[clamp(640px,64vw,818px)] max-w-none overflow-hidden border-b border-white/20 bg-white max-[640px]:h-auto max-[640px]:min-h-0 max-[640px]:overflow-visible max-[640px]:-mt-px"
@@ -164,7 +166,7 @@ export function PeopleSection() {
               href="#contact"
               className="mt-4 inline-flex self-start items-center justify-center gap-3 rounded-[18px] border border-primary bg-transparent px-4 py-2 font-clash text-lg leading-none font-medium text-primary no-underline whitespace-nowrap transition-colors duration-[0.45s] ease-in-out hover:bg-primary hover:text-white max-[640px]:mt-3"
               data-node-id="1:627"
-              whileHover={{ scale: 1.05 }}
+              whileHover={canHover ? { scale: 1.05 } : undefined}
               whileTap={{ scale: 0.98 }}
             >
               Know More

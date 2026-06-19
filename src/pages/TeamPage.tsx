@@ -299,6 +299,7 @@ function TeamMemberCard({ member }: { member: TeamMember }) {
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function TeamMembersMobileCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const count = MEMBERS.length;

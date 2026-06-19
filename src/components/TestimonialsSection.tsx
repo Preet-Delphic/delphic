@@ -7,6 +7,7 @@ import {
   fadeUp,
   staggerContainerCards,
   viewportOnce,
+  useCanHover,
 } from './animations';
 
 const leftGridPhotos = assets.testimonials.mosaicLeft;
@@ -73,6 +74,7 @@ function TestimonialThumb({
 }
 
 export function TestimonialsSection() {
+  const canHover = useCanHover();
   return (
     <section className="frame z-[2] min-h-[696px] max-w-none overflow-visible bg-white p-0 box-border max-[640px]:min-h-0 max-[640px]:pb-8" data-node-id="1:1129">
       <div
@@ -176,7 +178,7 @@ export function TestimonialsSection() {
                 <motion.div
                   className="relative z-[1] mb-4 h-auto w-full overflow-hidden rounded-3xl bg-[#f3f4f6] transition-[height,margin-bottom] duration-[260ms] ease-[ease] group-has-[.tm-thumb-wrap:hover]/stage:h-full group-has-[.tm-thumb-wrap:hover]/stage:mb-0 group-has-[.tm-thumb-wrap:focus-within]/stage:h-full group-has-[.tm-thumb-wrap:focus-within]/stage:mb-0"
                   data-node-id="1:1170"
-                  whileHover={{ scale: 1.05 }}
+                  whileHover={canHover ? { scale: 1.05 } : undefined}
                   transition={{ duration: 0.3 }}
                 >
                   <img

@@ -21,9 +21,8 @@ export function Header({ variant = 'hero' }: HeaderProps) {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location.pathname]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- closing menu on nav is intentional
+  useEffect(() => { setIsMenuOpen(false); }, [location.pathname]);
 
   return (
     <header

@@ -11,6 +11,7 @@ import {
   progressBarGrow,
   viewportOnce,
   cardHover,
+  useCanHover,
 } from './animations';
 
 const experts = [
@@ -33,6 +34,7 @@ const experts = [
 ];
 
 export function ExpertsSection() {
+  const canHover = useCanHover();
   return (
     <section
       className="section-block frame relative box-border w-full min-h-[707px] overflow-hidden min-[641px]:mx-15 min-[641px]:w-auto min-[641px]:overflow-visible max-[640px]:min-h-0 max-[640px]:overflow-visible max-[640px]:mx-0 max-[640px]:!py-6 max-[640px]:px-4 max-[640px]:!pt-4 max-[640px]:border-t-0"
@@ -116,7 +118,7 @@ export function ExpertsSection() {
               >
                 <motion.div
                   className="saturation-overlay aspect-square overflow-hidden"
-                  whileHover="hover"
+                  whileHover={canHover ? 'hover' : undefined}
                   variants={cardHover}
                 >
                   <img className="h-full w-full object-cover" src={item.image} alt="" loading="lazy" decoding="async" />

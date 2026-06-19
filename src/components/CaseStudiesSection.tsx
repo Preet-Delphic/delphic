@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { assets } from '../assets';
 import { HorizontalScroll } from './HorizontalScroll';
-import { fadeUp, staggerContainerCards, viewportOnce, barSlideFromLeft, barSlideFromRight, revealOverlayDown, syncContainer, DesktopBigHeading } from './animations';
+import { fadeUp, staggerContainerCards, viewportOnce, barSlideFromLeft, barSlideFromRight, revealOverlayDown, syncContainer, DesktopBigHeading, useCanHover } from './animations';
 
 const CASE_STUDIES = [
   {
@@ -40,6 +40,7 @@ const CASE_STUDIES = [
 ] as const;
 
 export function CaseStudiesSection() {
+  const canHover = useCanHover();
   return (
     <motion.section
       className="frame relative box-border w-full overflow-hidden bg-white p-0 max-[640px]:overflow-visible"
@@ -105,7 +106,7 @@ export function CaseStudiesSection() {
               initial="hidden"
               whileInView="visible"
               viewport={viewportOnce}
-              whileHover={{ y: -8 }}
+              whileHover={canHover ? { y: -8 } : undefined}
               transition={{ duration: 0.3 }}
             >
               <img
@@ -132,7 +133,7 @@ export function CaseStudiesSection() {
                 <motion.a
                   href="#contact"
                   className="absolute bottom-[58px] left-12 inline-flex items-center gap-4 font-nav text-xs leading-4 font-bold tracking-normal text-white no-underline uppercase max-[640px]:static max-[640px]:mt-4 max-[640px]:drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] max-[640px]:left-6"
-                  whileHover={{ scale: 1.05 }}
+                  whileHover={canHover ? { scale: 1.05 } : undefined}
                   whileTap={{ scale: 0.98 }}
                 >
                   <span>View Case Study</span>

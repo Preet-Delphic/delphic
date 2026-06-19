@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
 import { type ElementType, type ReactNode, useEffect, useRef, useState } from 'react';
 import type { Variants } from 'framer-motion';
@@ -53,6 +54,23 @@ function useIsDesktop() {
   }, []);
 
   return isDesktop;
+}
+
+export function useCanHover() {
+  const [canHover, setCanHover] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const onChange = (event: MediaQueryListEvent) => setCanHover(event.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return canHover;
 }
 
 export const fadeUp: Variants = {
@@ -187,7 +205,7 @@ export function useCounter(
     return displayValue.onChange((latest) => {
       setValue.current = latest;
     });
-  }, [displayValue]);
+  }, [displayValue, setValue]);
 
   return value.current;
 }
@@ -220,7 +238,7 @@ export function useCounterDisplay(
       const formatted = Math.floor(latest).toString();
       setDisplayValue.current = formatted;
     });
-  }, [motionValue]);
+  }, [motionValue, setDisplayValue]);
 
   return displayValue.current;
 }

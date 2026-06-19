@@ -43,6 +43,8 @@ function StatItem({ stat }: StatItemProps) {
   const isInView = useInView(ref, { once: true, amount: 0.5 });
   const [displayValue, setDisplayValue] = useState(0);
 
+  const isDecimal = 'isDecimal' in stat ? stat.isDecimal : false;
+
   useEffect(() => {
     if (!isInView) return;
 
@@ -55,7 +57,7 @@ function StatItem({ stat }: StatItemProps) {
       const progress = Math.min(elapsed / duration, 1);
       const currentValue = stat.numericValue * progress;
 
-      if ('isDecimal' in stat && stat.isDecimal) {
+      if (isDecimal) {
         setDisplayValue(parseFloat(currentValue.toFixed(1)));
       } else {
         setDisplayValue(Math.floor(currentValue));
@@ -68,7 +70,7 @@ function StatItem({ stat }: StatItemProps) {
 
     animationFrameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [isInView, stat.numericValue, 'isDecimal' in stat ? stat.isDecimal : false]);
+  }, [isInView, stat.numericValue, isDecimal]);
 
   const suffix = stat.value.match(/[+%.]/)?.[0] || '';
 
