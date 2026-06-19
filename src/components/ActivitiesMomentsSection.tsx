@@ -1,4 +1,12 @@
+import { motion } from 'framer-motion';
 import { assets } from '../assets';
+import {
+  DesktopBigHeading,
+  fadeInLeft,
+  fadeInRight,
+  staggerContainerCards,
+  viewportOnce,
+} from './animations';
 import { HorizontalScroll } from './HorizontalScroll';
 
 const ACTIVITY_ITEMS = [
@@ -51,67 +59,75 @@ type ActivitiesMomentsSectionProps = {
 export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectionProps) {
   const insetX =
     inset === 96
-      ? 'px-24 max-[900px]:px-12 max-[640px]:px-6'
-      : 'px-12 max-[640px]:px-6';
+      ? 'px-24 max-[640px]:px-4 max-[640px]:px-4'
+      : 'px-12 max-[640px]:px-4 max-[640px]:px-4';
 
   return (
-    <section className="relative mb-24 bg-white" data-node-id="1:2655">
+    <section className="relative mb-24 overflow-hidden bg-white max-[640px]:mb-10" data-node-id="1:2655">
       <div
-        className="box-border min-h-[326px] bg-white pt-[58px] pb-[42px] max-[640px]:min-h-0 max-[640px]:pt-10 max-[640px]:pb-8"
+        className="box-border min-h-[326px] bg-white pt-[58px] pb-[42px] max-[640px]:min-h-0 max-[640px]:pt-6 max-[640px]:pb-4"
         data-node-id="1:2658"
       >
-        <div
-          className={`mx-auto box-border flex max-w-[1440px] items-start justify-between gap-12 ${insetX} max-[900px]:flex-col`}
+        <motion.div
+          className={`mx-auto box-border flex max-w-[1440px] items-start justify-between gap-12 ${insetX} max-[640px]:flex-col max-[640px]:gap-4`}
           data-node-id="1:2659"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainerCards}
         >
           <div data-node-id="1:2660">
-            <p
-              className="mb-6 font-industrial text-base leading-4 font-normal tracking-[1.4px] text-primary uppercase"
-              data-node-id="1:2663"
-            >
+            <motion.p className="section-label" data-node-id="1:2663" variants={fadeInLeft}>
               Delphic Culture
-            </p>
-            <h2
-              className="mb-4 font-industrial text-[79px] leading-[73px] font-medium tracking-[-2px] text-[#101010] uppercase max-[1100px]:text-[clamp(40px,7vw,79px)] max-[1100px]:leading-[0.93]"
+            </motion.p>
+            <motion.h2
+              className="display-heading home-section-heading m-0 mb-2 text-[clamp(48px,5.5vw,79px)] font-normal leading-[0.92] tracking-[-2px] text-[#101010] max-[640px]:text-[clamp(28px,7.5vw,48px)] max-[640px]:!tracking-[-0.5px] min-[641px]:mb-4"
               data-node-id="1:2664"
+              variants={fadeInRight}
             >
-              <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
-                We Connect, We Celebrate,
+              <span className="block leading-[inherit] tracking-[-1px]">We Connect, We Celebrate,</span>
+              <span className="block leading-[inherit] tracking-[-1px]">
+                We Create <span className="text-primary tracking-[-1px]">Moments</span>
               </span>
-              <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
-                We Create <span className="text-primary">Moments</span>
-              </span>
-            </h2>
-            <p className="m-0 max-w-[702px] font-clash text-base leading-[22.75px] font-medium text-ink/80" data-node-id="1:2666">
+            </motion.h2>
+            <motion.p
+              className="body-text m-0 max-w-[702px] max-[640px]:mt-3 max-[640px]:max-w-none"
+              data-node-id="1:2666"
+              variants={fadeInLeft}
+            >
               From team outings and festive celebrations to learning sessions and
               milestone achievements, every experience at Delphic strengthens our
               culture and brings our people closer together.
-            </p>
+            </motion.p>
           </div>
-          <div
-            className="flex shrink-0 flex-col items-end gap-[46px] max-[900px]:w-full max-[900px]:items-start"
+          <motion.div
+            className="flex shrink-0 flex-col items-end gap-[46px] max-[640px]:w-full max-[640px]:items-start max-[640px]:gap-4"
             data-node-id="1:2667"
+            variants={fadeInRight}
           >
             <img
-              className="block h-[52px] w-[130px] object-contain object-[right_center]"
+              className="block h-[52px] w-[130px] object-contain object-[right_center] max-[640px]:object-left"
               src={assets.activities.momentsLogo}
               alt="Delphic"
               width={130}
               height={52}
+              loading="lazy"
+              decoding="async"
               data-node-id="1:2668"
             />
-            <p
-              className="m-0 pointer-events-none font-industrial text-[160px] leading-[157px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1.5px_rgba(0,72,160,0.4)] [paint-order:stroke_fill] max-[1100px]:text-[clamp(64px,12vw,160px)] max-[1100px]:leading-[0.98] max-[480px]:text-[clamp(36px,15vw,64px)]"
+            <DesktopBigHeading
+              as="p"
+              className="big-heading-outline m-0 text-[100px] leading-none tracking-[-4px] whitespace-nowrap max-[640px]:hidden"
               aria-hidden
               data-node-id="1:2669"
             >
               Activities
-            </p>
-          </div>
-        </div>
+            </DesktopBigHeading>
+          </motion.div>
+        </motion.div>
       </div>
 
-      <div className="relative max-[1024px]:overflow-visible pb-20">
+      <div className="relative overflow-hidden pb-20 max-[640px]:pb-12">
         <div className="absolute inset-0 z-0" aria-hidden>
           <video
             className="block h-full w-full object-cover object-[center_top]"
@@ -128,20 +144,28 @@ export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectio
           />
         </div>
 
-        <div className={`relative z-[1] mx-auto box-border max-w-[1440px] pt-12 ${insetX}`} data-node-id="1:2738">
-          <HorizontalScroll className="grid grid-cols-4 auto-rows-[285px] gap-2 max-[1100px]:grid-cols-2 max-[1024px]:auto-rows-auto">
+        <div
+          className="relative z-[1] mx-auto box-border max-w-[1440px] px-12 pt-12 max-[1024px]:px-8 max-[640px]:px-4 max-[640px]:pt-8"
+          data-node-id="1:2738"
+        >
+          <HorizontalScroll className="grid grid-cols-4 auto-rows-fr gap-3 max-[1199px]:grid-cols-2 max-[640px]:grid-cols-2 max-[640px]:auto-rows-auto max-[640px]:snap-none max-[640px]:gap-3 max-[640px]:pl-2 max-[640px]:pr-2">
             {ACTIVITY_ITEMS.map((item, index) => (
-              <article key={item.title} className="isolate flex h-[285px] flex-col overflow-hidden bg-white max-[1024px]:w-[min(78vw,280px)] max-[1024px]:shrink-0 max-[1024px]:snap-start">
+              <article
+                key={item.title}
+                className="isolate flex min-h-[330px] flex-col overflow-hidden bg-white max-[1199px]:min-h-[310px] max-[640px]:h-auto max-[640px]:min-h-0 max-[640px]:w-[min(72vw,268px)] max-[640px]:shrink-0 max-[640px]:overflow-visible"
+              >
                 <a
                   href={item.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative z-[2] box-border flex h-[194px] flex-[0_0_194px] cursor-pointer items-center justify-center overflow-hidden border-[6px] border-white no-underline transition-all duration-300 ease-in-out before:pointer-events-none before:absolute before:inset-0 before:z-[1] before:bg-black/40 before:opacity-0 before:transition-opacity before:duration-300 before:ease-in-out before:content-[''] hover:before:opacity-100"
+                  className="group relative z-[2] box-border flex h-[194px] flex-[0_0_194px] cursor-pointer items-center justify-center overflow-hidden border-[6px] border-white no-underline transition-all duration-300 ease-in-out before:pointer-events-none before:absolute before:inset-0 before:z-[1] before:bg-black/40 before:opacity-0 before:transition-opacity before:duration-300 before:ease-in-out before:content-[''] hover:before:opacity-100 max-[1199px]:h-[180px] max-[1199px]:flex-[0_0_180px] max-[640px]:border-4"
                 >
                   <img
                     className="block h-full w-full object-cover object-center transition-all duration-300 ease-in-out group-hover:opacity-70"
                     src={assets.activities.activityCards[index]}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <svg
                     className="pointer-events-none absolute z-[2] h-12 w-12 text-white opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100"
@@ -157,11 +181,13 @@ export function ActivitiesMomentsSection({ inset = 48 }: ActivitiesMomentsSectio
                     <circle cx="17.5" cy="6.5" r="1.5" />
                   </svg>
                 </a>
-                <div className="relative z-[1] box-border min-h-0 flex-1 p-3">
-                  <h3 className="m-0 overflow-hidden font-clash text-xs leading-7 font-bold tracking-[0.45px] text-ellipsis whitespace-nowrap text-[#101010] uppercase max-[640px]:whitespace-normal">
+                <div className="relative z-[1] box-border min-h-0 flex-1 p-4 pt-3 max-[1199px]:p-4 max-[640px]:flex-none max-[640px]:p-2.5 max-[640px]:pb-3">
+                  <h3 className="m-0 font-clash text-sm leading-5 font-bold tracking-[0.2px] text-[#101010] uppercase max-[640px]:mt-0 max-[640px]:text-sm max-[640px]:font-semibold max-[640px]:leading-normal max-[640px]:tracking-normal max-[640px]:whitespace-normal">
                     {item.title}
                   </h3>
-                  <p className="m-0 font-clash text-xs leading-[19.5px] font-medium text-ink/50">{item.desc}</p>
+                  <p className="m-0 mt-2 font-clash text-sm leading-6 font-medium text-ink/55 max-[640px]:text-sm max-[640px]:leading-5 max-[640px]:font-normal max-[640px]:tracking-normal max-[640px]:text-ink/70">
+                    {item.desc}
+                  </p>
                 </div>
               </article>
             ))}

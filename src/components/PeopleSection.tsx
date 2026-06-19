@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { PeopleWhiteMark } from './PeopleWhiteMark';
-import { HorizontalScroll } from './HorizontalScroll';
 import {
   headingLineDown,
   fadeUp,
@@ -51,11 +50,11 @@ const TEAM_PHOTOS = [
 export function PeopleSection() {
   return (
     <section
-      className="frame mx-0 box-border h-[818px] max-w-none overflow-hidden border-b border-white/20 bg-white max-[1024px]:h-auto max-[1024px]:min-h-0 max-[1024px]:overflow-visible max-[1024px]:-mt-px"
+      className="frame mx-0 box-border h-[clamp(640px,64vw,818px)] max-w-none overflow-hidden border-b border-white/20 bg-white max-[640px]:h-auto max-[640px]:min-h-0 max-[640px]:overflow-visible max-[640px]:-mt-px"
       data-node-id="1:595"
     >
       <div
-        className="absolute top-[-10.5px] left-0 z-[1] h-[242px] w-full bg-primary pointer-events-none max-[1024px]:h-28"
+        className="absolute top-[-10.5px] left-0 z-[1] h-[242px] w-full bg-primary pointer-events-none max-[640px]:h-[clamp(112px,29.6vw,242px)]"
         aria-hidden
         data-node-id="1:597"
       />
@@ -65,21 +64,21 @@ export function PeopleSection() {
         data-node-id="1:596"
       />
       <div
-        className="absolute top-[835.5px] left-[-71px] z-0 h-[1582px] w-[77px] origin-center rotate-90 rounded-br-[999px] bg-[rgba(0,72,160,0.4)] blur-[50px] pointer-events-none max-[768px]:hidden"
+        className="absolute top-[835.5px] left-[-71px] z-0 h-[1582px] w-[77px] origin-center rotate-90 rounded-br-[999px] bg-[rgba(0,72,160,0.4)] blur-[50px] pointer-events-none max-[640px]:hidden"
         aria-hidden
         data-node-id="1:598"
       />
 
-      <div className="absolute top-[15.5px] right-[26px] z-10 pointer-events-none max-[900px]:top-3 max-[900px]:right-4">
+      <div className="absolute top-[15.5px] right-[26px] z-10 pointer-events-none max-[640px]:top-3 max-[640px]:right-4">
         <PeopleWhiteMark />
       </div>
 
       <div
-        className="absolute top-[81px] left-15 z-[2] box-border flex h-[624px] w-[min(1344px,calc(100%-50px))] flex-col max-[1200px]:relative max-[1200px]:top-auto max-[1200px]:left-auto max-[1200px]:right-auto max-[1200px]:m-0 max-[1200px]:h-auto max-[1200px]:min-h-0 max-[1200px]:w-full max-[1200px]:max-w-none max-[1200px]:px-[25px] min-[1201px]:max-[1200px]:pt-[81px] min-[1201px]:max-[1200px]:pb-[113px] max-[1024px]:gap-3 max-[1024px]:px-4 max-[1024px]:pt-6 max-[1024px]:pb-2"
+        className="absolute top-[81px] left-15 z-[2] box-border flex h-[624px] w-[min(1344px,calc(100%-clamp(3rem,8vw,5rem)))] flex-col pr-[clamp(1.5rem,4vw,3rem)] max-[640px]:relative max-[640px]:top-auto max-[640px]:left-auto max-[640px]:right-auto max-[640px]:m-0 max-[640px]:h-auto max-[640px]:min-h-0 max-[640px]:w-full max-[640px]:max-w-none max-[640px]:px-4 max-[640px]:pr-4 max-[640px]:pt-[clamp(24px,6vw,81px)] max-[640px]:pb-5"
         data-node-id="1:599"
       >
         <motion.div
-          className="h-[234px] w-full max-w-[408px] flex-[0_0_234px] max-[1024px]:h-auto max-[1024px]:min-h-0 max-[1024px]:max-w-none max-[1024px]:flex-none"
+          className="h-[234px] w-full max-w-[408px] flex-[0_0_234px] max-[640px]:!h-auto max-[640px]:!min-h-0 max-[640px]:max-w-[min(408px,95vw)] max-[640px]:!flex-none"
           data-node-id="1:601"
           initial="hidden"
           whileInView="visible"
@@ -87,7 +86,7 @@ export function PeopleSection() {
           variants={staggerContainerCards}
         >
           <h2
-            className="m-0 font-industrial text-[87px] leading-[78px] font-normal tracking-normal uppercase max-[1024px]:text-[clamp(40px,9vw,64px)] max-[1024px]:leading-[0.95]"
+            className="m-0 font-industrial text-[clamp(52px,7vw,87px)] leading-[0.9] font-normal tracking-normal uppercase max-[640px]:text-[clamp(32px,11vw,87px)] max-[640px]:leading-[clamp(28px,10vw,78px)]"
             data-node-id="1:602"
           >
             <motion.span
@@ -112,14 +111,14 @@ export function PeopleSection() {
         </motion.div>
 
         <div
-          className="flex h-[390px] flex-[0_0_390px] flex-row items-start gap-16 max-[1344px]:gap-12 max-[1200px]:h-auto max-[1200px]:flex-none max-[1024px]:flex-col max-[1024px]:gap-5"
+          className="flex h-[clamp(300px,38vw,390px)] flex-[0_0_auto] flex-row items-start gap-[clamp(1rem,3vw,4rem)] max-[640px]:flex-col max-[640px]:h-auto max-[640px]:w-full max-[640px]:gap-4"
           data-node-id="1:604"
         >
-          <HorizontalScroll className="relative flex h-[390px] w-[792px] flex-[0_0_792px] items-stretch gap-2 max-[1344px]:w-auto max-[1344px]:min-w-0 max-[1344px]:max-w-[792px] max-[1344px]:flex-[1_1_auto] max-[1200px]:w-full max-[1200px]:max-w-[792px] max-[1024px]:hidden">
+          <div className="relative flex h-[clamp(300px,38vw,390px)] w-[clamp(480px,62vw,792px)] flex-[0_0_auto] items-stretch gap-[clamp(2px,0.4vw,8px)] max-[640px]:h-auto max-[640px]:w-full max-[640px]:max-w-none max-[640px]:flex-none">
             {TEAM_PHOTOS.map((photo, index) => (
               <motion.div
                 key={photo.src}
-                className={`group relative h-[390px] w-[126px] flex-[0_0_126px] cursor-pointer overflow-hidden max-[1024px]:h-[260px] max-[1024px]:w-[100px] max-[1024px]:flex-[0_0_100px] max-[1024px]:shrink-0 max-[1024px]:snap-start ${
+                className={`group relative h-[clamp(300px,38vw,390px)] w-[clamp(72px,9.5vw,126px)] flex-[0_0_clamp(72px,9.5vw,126px)] cursor-pointer overflow-hidden max-[640px]:aspect-[126/500] max-[640px]:h-auto max-[640px]:min-w-0 max-[640px]:flex-1 max-[640px]:w-auto ${
                   photo.bordered ? 'box-border border-r border-ink/10 pr-px' : ''
                 }`}
                 data-node-id={`1:${606 + index}`}
@@ -133,6 +132,8 @@ export function PeopleSection() {
                     className="absolute max-w-none object-cover grayscale brightness-[0.85] transition-none group-hover:grayscale-0 group-hover:brightness-100 group-focus-within:grayscale-0 group-focus-within:brightness-100"
                     src={photo.colorSrc}
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       width: photo.crop.width,
                       height: photo.crop.height,
@@ -143,10 +144,10 @@ export function PeopleSection() {
                 </div>
               </motion.div>
             ))}
-          </HorizontalScroll>
+          </div>
 
           <motion.div
-            className="box-border flex h-[390px] w-[488px] flex-[0_0_488px] flex-col items-stretch pt-6 max-[1344px]:w-auto max-[1344px]:min-w-[280px] max-[1344px]:flex-[1_1_488px] max-[1200px]:h-auto max-[1200px]:min-h-0 max-[1200px]:w-full max-[1200px]:max-w-[488px] max-[1024px]:pt-0"
+            className="box-border flex h-[clamp(300px,38vw,390px)] min-w-0 flex-[0_1_488px] flex-col items-stretch pt-6 pr-[clamp(0.5rem,2vw,2rem)] max-[640px]:!h-auto max-[640px]:!min-w-0 max-[640px]:w-full max-[640px]:max-w-none max-[640px]:flex-none max-[640px]:pt-0 max-[640px]:pr-0"
             data-node-id="1:625"
             initial="hidden"
             whileInView="visible"
@@ -161,7 +162,7 @@ export function PeopleSection() {
             </p>
             <motion.a
               href="#contact"
-              className="mt-4 inline-flex self-start items-center justify-center gap-3 rounded-[18px] border border-primary bg-transparent px-4 py-2 font-clash text-lg leading-none font-medium text-primary no-underline whitespace-nowrap transition-colors duration-[0.45s] ease-in-out hover:bg-primary hover:text-white max-[1024px]:mt-3"
+              className="mt-4 inline-flex self-start items-center justify-center gap-3 rounded-[18px] border border-primary bg-transparent px-4 py-2 font-clash text-lg leading-none font-medium text-primary no-underline whitespace-nowrap transition-colors duration-[0.45s] ease-in-out hover:bg-primary hover:text-white max-[640px]:mt-3"
               data-node-id="1:627"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}

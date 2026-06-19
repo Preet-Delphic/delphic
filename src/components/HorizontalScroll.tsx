@@ -16,7 +16,7 @@ export function HorizontalScroll({ children, className = '', ...rest }: Horizont
     const el = ref.current;
     if (!el) return;
 
-    const mq = window.matchMedia('(max-width: 1024px)');
+    const mq = window.matchMedia('(max-width: 640px)');
 
     const onTouchStart = (e: TouchEvent) => {
       if (!mq.matches) return;
@@ -58,12 +58,12 @@ export function HorizontalScroll({ children, className = '', ...rest }: Horizont
       data-horizontal-scroll
       {...rest}
       className={[
-        'max-[1024px]:!flex max-[1024px]:w-full max-[1024px]:max-w-full max-[1024px]:min-w-0',
-        'max-[1024px]:flex-nowrap max-[1024px]:gap-3 max-[1024px]:overflow-x-scroll max-[1024px]:overflow-y-hidden',
-        'max-[1024px]:overscroll-x-contain max-[1024px]:snap-x max-[1024px]:snap-mandatory',
-        'max-[1024px]:touch-pan-x max-[1024px]:pb-2',
-        'max-[1024px]:[-webkit-overflow-scrolling:touch]',
-        'max-[1024px]:[scrollbar-width:none] max-[1024px]:[&::-webkit-scrollbar]:hidden',
+        'max-[640px]:!flex max-[640px]:w-full max-[640px]:max-w-full max-[640px]:min-w-0',
+        'max-[640px]:flex-nowrap max-[640px]:gap-3 max-[640px]:overflow-x-scroll max-[640px]:overflow-y-hidden',
+        'max-[640px]:overscroll-x-contain max-[640px]:snap-x max-[640px]:snap-mandatory',
+        'max-[640px]:touch-pan-x max-[640px]:pb-2',
+        'max-[640px]:[-webkit-overflow-scrolling:touch]',
+        'max-[640px]:[scrollbar-width:none] max-[640px]:[&::-webkit-scrollbar]:hidden',
         className,
       ].join(' ')}
     >

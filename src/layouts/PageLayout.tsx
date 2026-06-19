@@ -6,9 +6,9 @@ type PageLayoutProps = {
 
 export function PageLayout({ children }: PageLayoutProps) {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white">
       <Header variant="fixed" />
-      <main className="pt-[88px] max-[768px]:pt-20">{children}</main>
+      <main className="w-full max-w-full overflow-x-hidden pt-[88px] max-[640px]:pt-20">{children}</main>
     </div>
   );
 }

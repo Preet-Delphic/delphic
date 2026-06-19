@@ -1,10 +1,10 @@
 import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ElementType, type ReactNode, useEffect, useRef, useState } from 'react';
 import type { Variants } from 'framer-motion';
 
 export const viewportOnce = {
   once: true,
-  amount: 0.3,
+  amount: 0.2,
 } as const;
 
 export const ease = [0.25, 0.1, 0.25, 1] as const;
@@ -14,43 +14,75 @@ export const ease = [0.25, 0.1, 0.25, 1] as const;
 // ============================================================
 
 export const fadeInLeft: Variants = {
-  hidden: { x: -100, opacity: 0 },
-  visible: { x: 0, opacity: 1, transition: { duration: 0.9, ease } },
+  hidden: { x: -60, opacity: 0 },
+  visible: { x: 0, opacity: 1, transition: { duration: 0.65, ease } },
 };
 
 export const fadeInRight: Variants = {
-  hidden: { x: 120, opacity: 0 },
-  visible: { x: 0, opacity: 1, transition: { duration: 0.9, ease } },
+  hidden: { x: 70, opacity: 0 },
+  visible: { x: 0, opacity: 1, transition: { duration: 0.65, ease } },
 };
 
+export const bigHeadingFadeInRight: Variants = {
+  hidden: { x: 60, opacity: 0 },
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.7, ease },
+  },
+};
+
+export const desktopBigHeadingViewport = {
+  once: true,
+  amount: 0.15,
+} as const;
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(min-width: 1025px)').matches,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1025px)');
+    const onChange = (event: MediaQueryListEvent) =>
+      setIsDesktop(event.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isDesktop;
+}
+
 export const fadeUp: Variants = {
-  hidden: { y: 50, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { duration: 0.85, ease } },
+  hidden: { y: 35, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease } },
 };
 
 export const fadeDown: Variants = {
-  hidden: { y: -50, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { duration: 0.85, ease } },
+  hidden: { y: -35, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease } },
 };
 
 export const scaleIn: Variants = {
   hidden: { scale: 0.95, opacity: 0 },
-  visible: { scale: 1, opacity: 1, transition: { duration: 1, ease } },
+  visible: { scale: 1, opacity: 1, transition: { duration: 0.65, ease } },
 };
 
 export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.14,
-      delayChildren: 0.1,
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
     },
   },
 };
 
 export const progressBarGrow: Variants = {
   hidden: { width: '0%' },
-  visible: { width: '100%', transition: { duration: 1, ease } },
+  visible: { width: '100%', transition: { duration: 0.7, ease } },
 };
 
 // ============================================================
@@ -58,33 +90,53 @@ export const progressBarGrow: Variants = {
 // ============================================================
 
 export const headingLineDown: Variants = {
-  hidden: { y: 120, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { duration: 0.9, ease } },
+  hidden: { y: 70, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.65, ease } },
 };
 
 export const cardStagger: Variants = {
-  hidden: { y: 40, scale: 0.95, opacity: 0 },
-  visible: { y: 0, scale: 1, opacity: 1, transition: { duration: 0.85, ease } },
+  hidden: { y: 30, scale: 0.97, opacity: 0 },
+  visible: { y: 0, scale: 1, opacity: 1, transition: { duration: 0.6, ease } },
 };
 
 export const staggerContainerCards: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.15,
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
     },
   },
 };
 
 export const revealOverlayDown: Variants = {
   hidden: { scaleY: 0, transformOrigin: 'bottom' },
-  visible: { scaleY: 1, transition: { duration: 0.6, ease } },
+  visible: { scaleY: 1, transition: { duration: 0.5, ease } },
 };
 
 export const revealOverlayUp: Variants = {
   hidden: { translateY: '100%' },
-  visible: { translateY: '0%', transition: { duration: 0.8, ease } },
+  visible: { translateY: '0%', transition: { duration: 0.55, ease } },
+};
+
+export const syncContainer: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0,
+      delayChildren: 0,
+    },
+  },
+};
+
+export const barSlideFromLeft: Variants = {
+  hidden: { scaleX: 0 },
+  visible: { scaleX: 1, transition: { duration: 0.6, ease } },
+};
+
+export const barSlideFromRight: Variants = {
+  hidden: { scaleX: 0 },
+  visible: { scaleX: 1, transition: { duration: 0.6, ease } },
 };
 
 export const imageHover: Variants = {
@@ -177,12 +229,12 @@ export const revealOverlay: Variants = {
   hidden: { scaleY: 0 },
   visible: {
     scaleY: 1,
-    transition: { duration: 0.6, ease },
+    transition: { duration: 0.5, ease },
   },
 };
 
 export const counterAnimation = {
-  duration: 1.2,
+  duration: 1,
   ease,
 };
 
@@ -230,6 +282,37 @@ export function FadeInRight({ children, className }: AnimatedProps) {
     >
       {children}
     </motion.div>
+  );
+}
+
+type DesktopBigHeadingProps = AnimatedProps & {
+  as?: 'div' | 'p' | 'span';
+};
+
+export function DesktopBigHeading({
+  children,
+  className,
+  as = 'div',
+}: DesktopBigHeadingProps) {
+  const isDesktop = useIsDesktop();
+
+  if (!isDesktop) {
+    const Tag = as as ElementType;
+    return <Tag className={className}>{children}</Tag>;
+  }
+
+  const MotionTag = motion[as] as typeof motion.div;
+
+  return (
+    <MotionTag
+      className={className}
+      initial="hidden"
+      whileInView="visible"
+      viewport={desktopBigHeadingViewport}
+      variants={bigHeadingFadeInRight}
+    >
+      {children}
+    </MotionTag>
   );
 }
 

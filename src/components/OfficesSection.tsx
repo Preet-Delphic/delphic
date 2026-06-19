@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { assets } from '../assets';
+import { DesktopBigHeading } from './animations';
 
 const mapPins = [
   { left: '16.4%', top: '31.6%', city: 'United States' },
@@ -28,56 +29,67 @@ export function OfficesSection() {
 
   return (
     <section
-      className="relative box-border flex w-full max-w-none min-h-[716px] flex-col overflow-visible bg-white max-[768px]:min-h-0"
+      className="relative box-border flex w-full max-w-none min-h-[716px] flex-col overflow-visible bg-white max-[640px]:min-h-0"
       data-node-id="1:3920"
     >
       <div
-        className="absolute top-0 left-0 right-0 z-[3] h-[110px] w-full bg-primary pointer-events-none max-[768px]:h-24"
+        className="absolute top-0 left-0 right-0 z-[3] h-[110px] w-full overflow-visible bg-primary pointer-events-none max-[640px]:h-24"
         aria-hidden
         data-node-id="1:3830"
       >
-        <p
-          className="m-0 absolute bottom-0 right-15 font-industrial text-[160px] leading-[157px] font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgba(255,255,255,0.85)] [paint-order:stroke_fill] max-[1100px]:text-[clamp(72px,14vw,160px)] max-[1100px]:leading-none max-[768px]:right-6 max-[768px]:text-[clamp(48px,12vw,96px)]"
+        {/* Mobile: white outline sitting on blue bar */}
+        <DesktopBigHeading
+          as="p"
+          className="m-0 absolute bottom-0 right-15 font-industrial text-[clamp(72px,10vw,160px)] leading-none font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_rgba(255,255,255,0.85)] [paint-order:stroke_fill] min-[641px]:hidden max-[640px]:right-4 max-[640px]:bottom-1 max-[640px]:block max-[640px]:text-[clamp(36px,10vw,52px)] max-[640px]:leading-[0.95]"
           data-node-id="1:3832"
         >
           Find US
-        </p>
+        </DesktopBigHeading>
       </div>
-      <p
-        className="m-0 pointer-events-none absolute top-[110px] right-15 z-[1] -translate-y-full font-industrial text-[160px] leading-[157px] font-normal tracking-[2px] whitespace-nowrap text-transparent uppercase [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_#0048a0] [paint-order:stroke_fill] max-[1100px]:text-[clamp(72px,14vw,160px)] max-[1100px]:leading-none max-[768px]:top-24 max-[768px]:right-6 max-[768px]:text-[clamp(48px,12vw,96px)]"
+
+      {/* Desktop: half blue / half white with opposite stroke colors */}
+      <div
+        className="pointer-events-none absolute top-[110px] right-15 z-[20] hidden -translate-y-1/2 min-[641px]:block min-[1440px]:right-15 max-[640px]:hidden"
         aria-hidden
       >
-        Find US
-      </p>
+        <div className="relative inline-block">
+          <p className="find-us-straddle find-us-straddle--on-blue m-0 font-industrial text-[clamp(52px,7vw,100px)] leading-none font-normal tracking-[2px] whitespace-nowrap uppercase min-[1440px]:text-[157px]">
+            Find US
+          </p>
+          <p className="find-us-straddle find-us-straddle--on-white m-0 font-industrial text-[clamp(52px,7vw,100px)] leading-none font-normal tracking-[2px] whitespace-nowrap uppercase min-[1440px]:text-[157px]">
+            Find US
+          </p>
+        </div>
+      </div>
 
-      <div className="relative z-[2] mt-auto box-border w-full max-w-none px-15 pb-[130px] pt-0 max-[1024px]:px-4 max-[1024px]:pb-6 max-[640px]:px-4">
-        <div className="grid grid-cols-[minmax(0,467px)_minmax(0,1fr)] items-end gap-8 min-h-0 transition-[grid-template-columns,gap] duration-[420ms] ease-[ease] max-[1100px]:grid-cols-[1fr] max-[1100px]:gap-4">
+      <div className="relative z-[10] mt-auto box-border w-full max-w-none px-15 pb-[130px] pt-0 max-[640px]:mt-0 max-[640px]:pt-44 max-[640px]:px-4 max-[640px]:pb-6 max-[640px]:px-4">
+        <div className="grid grid-cols-[minmax(0,467px)_minmax(0,1fr)] items-end gap-[clamp(1rem,3vw,2rem)] min-h-0 transition-[grid-template-columns,gap] duration-[420ms] ease-[ease] max-[640px]:grid-cols-[1fr] max-[640px]:gap-4 max-[640px]:items-start">
           <div
-            className="box-border max-w-[467px] pt-2 pb-6 animate-offices-fade-up min-[1101px]:max-[1366px]:ml-[-40px] min-[1101px]:max-[1366px]:max-w-[392px] max-[1100px]:max-w-none max-[1100px]:pt-0 max-[1100px]:pb-2"
+            className="box-border max-w-[467px] pt-2 pb-6 animate-offices-fade-up max-[640px]:max-w-none max-[640px]:pt-0 max-[640px]:pb-2"
             data-node-id="1:3834"
           >
-            <p className="section-label" data-node-id="1:3837">
+            <p className="section-label max-[640px]:mb-2 max-[640px]:tracking-[0.5px]" data-node-id="1:3837">
               Welcome To our space
             </p>
 
             <h2
-              className="m-0 max-w-[467px] font-industrial text-[83px] leading-[73px] font-normal tracking-[-2px] text-[#101010] uppercase min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[64px] min-[1101px]:max-[1366px]:tracking-[2px] max-[1100px]:max-w-full max-[1024px]:text-[clamp(32px,8vw,56px)] max-[1024px]:leading-[1.02] max-[768px]:tracking-[-1px]"
+              className="display-heading home-section-heading m-0 max-w-[467px] text-[clamp(48px,5.5vw,83px)] leading-[0.88] tracking-[-2px] text-[#101010] max-[640px]:max-w-full max-[640px]:text-[clamp(32px,8vw,56px)] max-[640px]:!tracking-[-0.5px]"
               data-node-id="1:3838"
             >
-              <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
+              <span className="block leading-[inherit] whitespace-nowrap max-[640px]:whitespace-normal">
                 <span>OUR OFFICES.</span>
               </span>
-              <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
+              <span className="block leading-[inherit] whitespace-nowrap max-[640px]:whitespace-normal">
                 <span>GLOBAL PRESENCE.</span>
               </span>
-              <span className="block whitespace-nowrap max-[1100px]:whitespace-normal">
+              <span className="block leading-[inherit] whitespace-nowrap max-[640px]:whitespace-normal">
                 <span>LOCAL </span>
                 <span className="text-primary">IMPACT.</span>
               </span>
             </h2>
 
             <p
-              className="mt-3 mr-0 mb-0 ml-0 max-w-[423px] font-clash text-base leading-snug font-medium text-ink/80 max-[1024px]:mt-2 max-[1024px]:max-w-none min-[1101px]:max-[1366px]:mt-[18px] min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[15px] min-[1101px]:max-[1366px]:leading-[18px] min-[1101px]:max-[1366px]:tracking-normal"
+              className="body-text mt-3 mr-0 mb-0 ml-0 max-w-[423px] max-[640px]:max-w-none min-[1101px]:max-[1366px]:mt-[18px] min-[1101px]:max-[1366px]:max-w-[392px] min-[1101px]:max-[1366px]:text-[15px] min-[1101px]:max-[1366px]:leading-[18px] min-[1101px]:max-[1366px]:tracking-normal"
               data-node-id="1:3840"
             >
               Every corner of our office is designed to spark creativity,
@@ -88,13 +100,15 @@ export function OfficesSection() {
           </div>
 
           <div
-            className="relative mt-2 w-full max-w-[917px] aspect-[917/300.667] justify-self-end max-[1100px]:mt-0 max-[1100px]:max-w-full max-[1100px]:justify-self-stretch max-[1024px]:hidden"
+            className="relative mt-2 w-full max-w-[min(917px,58vw)] aspect-[917/300.667] justify-self-end max-[640px]:mt-0 max-[640px]:max-w-full max-[640px]:justify-self-stretch max-[640px]:hidden"
             data-node-id="1:3841"
           >
             <img
               className="block h-full w-full object-cover"
               src={assets.offices.worldMap}
               alt="Global office locations map"
+              loading="lazy"
+              decoding="async"
               data-node-id="1:3842"
             />
             {mapPins.map((mapPin, index) => {
@@ -147,7 +161,7 @@ export function OfficesSection() {
       </div>
 
       <div
-        className="absolute bottom-0 left-0 right-0 h-[110px] w-full bg-primary pointer-events-none max-[1024px]:hidden"
+        className="absolute bottom-0 left-0 right-0 h-[110px] w-full bg-primary pointer-events-none max-[640px]:hidden"
         aria-hidden
         data-node-id="1:3831"
       />

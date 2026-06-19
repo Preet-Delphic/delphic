@@ -1,7 +1,7 @@
 export function ExpertsOutline() {
   return (
     <svg
-      className="block ml-28 h-[200px] w-full aspect-[886/200] overflow-visible pointer-events-none select-none max-[1200px]:h-full"
+      className="block h-full w-full max-w-full aspect-[886/200] overflow-visible pointer-events-none select-none"
       xmlns="http://www.w3.org/2000/svg"
       width="558"
       height="168"

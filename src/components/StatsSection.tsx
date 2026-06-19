@@ -75,29 +75,30 @@ function StatItem({ stat }: StatItemProps) {
   return (
     <motion.div
       ref={ref}
-      className="box-border flex w-full flex-col items-center justify-center gap-3 py-2 min-[1025px]:w-[303px] min-[1025px]:flex-[0_0_303px] min-[1025px]:gap-[13px] min-[1025px]:pb-[42px]"
+      className="box-border flex w-full flex-col items-center justify-center gap-3 py-2 min-[641px]:flex-[1_1_0] min-[641px]:min-w-0 min-[641px]:max-w-[min(240px,22vw)] min-[641px]:gap-[clamp(8px,1.5vw,13px)] min-[641px]:pb-[clamp(24px,4vw,42px)]"
       data-node-id={stat.nodeId}
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
       variants={fadeUp}
     >
-      <div className="h-14 w-14 shrink-0 min-[1025px]:h-[72px] min-[1025px]:w-[72px]">
+      <div className="h-14 w-14 shrink-0 min-[641px]:h-[clamp(48px,5vw,72px)] min-[641px]:w-[clamp(48px,5vw,72px)]">
         <img
           className="block h-full w-full"
           src={stat.icon}
           alt=""
           width={72}
           height={72}
+          loading="lazy"
           decoding="async"
         />
       </div>
-      <div className="flex w-full max-w-[220px] flex-col items-center justify-center gap-1 text-center min-[1025px]:w-[207px]">
-        <p className="m-0 font-clash text-3xl leading-none font-semibold text-black min-[1025px]:text-[42px]">
+      <div className="flex w-full max-w-[220px] flex-col items-center justify-center gap-1 text-center min-[641px]:w-[207px]">
+        <p className="m-0 font-clash text-3xl leading-none font-semibold text-black min-[641px]:text-[clamp(28px,3.2vw,42px)]">
           {displayValue}
           {suffix}
         </p>
-        <p className="m-0 font-clash text-sm leading-snug font-semibold text-black max-[1024px]:tracking-normal">
+        <p className="m-0 font-clash text-sm leading-snug font-semibold text-black max-[640px]:tracking-normal">
           {stat.label}
         </p>
       </div>
@@ -108,10 +109,10 @@ function StatItem({ stat }: StatItemProps) {
 export function StatsSection() {
   return (
     <section
-      className="frame box-border w-full border-y-[24px] border-[#0048a0] bg-white min-[1025px]:min-h-[369px] min-[1025px]:border-y-[36px]"
+      className="frame box-border w-full border-y-[24px] border-[#0048a0] bg-white min-[641px]:min-h-[369px] min-[641px]:border-y-[36px]"
       data-node-id="1:671"
     >
-      <div className="m-0 box-border grid w-full grid-cols-2 gap-x-4 gap-y-8 px-4 py-10 min-[1025px]:flex min-[1025px]:flex-wrap min-[1025px]:items-center min-[1025px]:justify-center min-[1025px]:gap-[30px] min-[1025px]:px-[69px] min-[1025px]:py-[110px]">
+      <div className="m-0 box-border grid w-full grid-cols-2 gap-x-4 gap-y-8 px-4 py-10 min-[641px]:flex min-[641px]:flex-nowrap min-[641px]:items-center min-[641px]:justify-between min-[641px]:gap-[clamp(8px,2vw,30px)] min-[641px]:px-[clamp(1rem,4vw,69px)] min-[641px]:py-[clamp(3rem,8vw,110px)]">
         {STATS.map((stat) => (
           <StatItem key={stat.label} stat={stat} />
         ))}

@@ -79,6 +79,21 @@
   to { transform: rotate(360deg); }
 }
 
+/* Block hover targets while scrolling so cards/images don't flicker */
+@media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+  html.is-scrolling body * {
+    pointer-events: none !important;
+  }
+}
+
+/* GPU-accelerate animated elements */
+[style*="transform"],
+.animate-hero-side-scroll,
+.will-change-transform {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
 @keyframes voice-orb-ring {
   0%   { opacity: 0.6; transform: scale(1); }
   100% { opacity: 0;   transform: scale(1.45); }
@@ -116,6 +131,11 @@
 }
 
 @layer base {
+  html {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
   body {
     font-family: var(--font-clash);
     font-weight: 400;
@@ -123,6 +143,13 @@
     color: var(--color-ink);
     background: #fff;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  #root {
+    overflow-x: hidden;
+    max-width: 100%;
   }
 
   html.lenis,
@@ -210,7 +237,7 @@
 
 @layer components {
   .page {
-    @apply w-full overflow-x-hidden;
+    @apply w-full max-w-full overflow-x-hidden;
   }
 
   .container {
@@ -223,23 +250,32 @@
   }
 
   .section-block {
-    @apply border-b border-ink/60 py-32 max-[1024px]:py-8 max-[640px]:py-6;
+    @apply border-b border-ink/60 py-[clamp(2rem,6vw,8rem)] max-[640px]:py-6;
   }
 
   .section-label {
-    @apply mb-6 font-['Inter',sans-serif] text-sm leading-5 font-bold tracking-[1.4px] text-primary uppercase max-[1024px]:mb-2 max-[1024px]:tracking-normal;
+    @apply mb-6 font-['Inter',sans-serif] text-sm leading-5 font-bold tracking-[1.4px] text-primary uppercase max-[640px]:mb-2 max-[640px]:leading-5 max-[640px]:tracking-normal;
   }
 
   .display-heading {
-    @apply font-industrial leading-none font-normal text-ink uppercase;
+    @apply font-industrial font-normal text-ink uppercase max-[640px]:!leading-[0.92] max-[640px]:!tracking-[-2px];
+  }
+
+  /* Mobile line-height + letter-spacing — matches ExpertsSection (sizes unchanged) */
+  .home-section-heading {
+    @apply max-[640px]:!leading-[0.92] max-[640px]:!tracking-[-2px];
   }
 
   .outline-text {
     @apply pointer-events-none font-industrial leading-[0.8] font-normal text-transparent uppercase select-none [-webkit-text-stroke:1px_var(--color-primary)] [paint-order:stroke_fill];
   }
 
+  .big-heading-outline {
+    @apply pointer-events-none font-industrial font-normal text-transparent uppercase select-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:2px_var(--color-primary)] [paint-order:stroke_fill];
+  }
+
   .body-text {
-    @apply font-clash text-base leading-[22.75px] font-medium text-ink/70;
+    @apply font-clash text-base leading-[22.75px] font-medium text-ink/70 max-[640px]:mt-3 max-[640px]:!leading-[22.75px] max-[640px]:!tracking-normal;
   }
 
   .btn-primary {
@@ -297,6 +333,38 @@
   .saturation-overlay::after {
     content: '';
     @apply pointer-events-none absolute inset-0 bg-ink [mix-blend-mode:saturation];
+  }
+}
+
+@layer utilities {
+  @media (min-width: 641px) {
+    .px-15 {
+      padding-inline: clamp(1rem, 4vw, 3.75rem);
+    }
+
+    .right-15 {
+      right: clamp(1rem, 4vw, 3.75rem);
+    }
+  }
+
+  .find-us-straddle {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    paint-order: stroke fill;
+  }
+
+  .find-us-straddle--on-blue {
+    position: relative;
+    clip-path: inset(0 0 50% 0);
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.85);
+  }
+
+  .find-us-straddle--on-white {
+    position: absolute;
+    top: 0;
+    left: 0;
+    clip-path: inset(50% 0 0 0);
+    -webkit-text-stroke: 2px var(--color-primary);
   }
 }
 

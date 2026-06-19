@@ -7,7 +7,7 @@ type PeopleWhiteMarkProps = {
 /** Figma 1:628–1:632 — white quarter-circle mark (top-right on blue) */
 export function PeopleWhiteMark({
   className = '',
-  sizeClassName = 'grid h-[160px] w-[160px] shrink-0 grid-cols-2 grid-rows-2 gap-[6.67px] max-[900px]:h-[121px] max-[900px]:w-[121px] max-[900px]:gap-[5px]',
+  sizeClassName = 'grid h-[160px] w-[160px] shrink-0 grid-cols-2 grid-rows-2 gap-[6.67px] max-[640px]:h-[121px] max-[640px]:w-[121px] max-[640px]:gap-[5px]',
   quadClassName = 'bg-white rounded-bl-full',
 }: PeopleWhiteMarkProps) {
   return (

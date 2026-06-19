@@ -16,6 +16,8 @@ export function MissionDelphicMark({
       width={178}
       height={178}
       aria-hidden
+      loading="lazy"
+      decoding="async"
       data-node-id="1:590"
     />
   );

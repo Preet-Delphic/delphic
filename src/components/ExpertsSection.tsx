@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { assets } from '../assets';
 import { ExpertsOutline } from './ExpertsOutline';
+import { MissionDelphicMark } from './MissionDelphicMark';
 import { HorizontalScroll } from './HorizontalScroll';
 import {
+  DesktopBigHeading,
   fadeInLeft,
   fadeInRight,
-  cardStagger,
   staggerContainerCards,
   progressBarGrow,
   viewportOnce,
@@ -34,13 +35,20 @@ const experts = [
 export function ExpertsSection() {
   return (
     <section
-      className="section-block frame relative w-full min-h-[707px] overflow-hidden box-border max-[1024px]:min-h-0 max-[1024px]:overflow-visible max-[1024px]:mx-0 max-[1024px]:!py-4 max-[1024px]:px-4 max-[1024px]:!pt-2 max-[1024px]:-mt-1 max-[1024px]:border-t-0"
+      className="section-block frame relative box-border w-full min-h-[707px] overflow-hidden min-[641px]:mx-15 min-[641px]:w-auto min-[641px]:overflow-visible max-[640px]:min-h-0 max-[640px]:overflow-visible max-[640px]:mx-0 max-[640px]:!py-6 max-[640px]:px-4 max-[640px]:!pt-4 max-[640px]:border-t-0"
       id="services"
       data-node-id="1:633"
     >
-      <div className="frame-inner relative z-[1] m-0 grid max-w-none grid-cols-12 items-end gap-x-12 max-[1024px]:grid-cols-1 max-[1024px]:gap-6">
+      <div className="frame-inner relative z-[1] m-0 grid max-w-none grid-cols-12 items-end gap-x-8 min-[641px]:px-0 max-[640px]:grid-cols-1 max-[640px]:gap-3">
+        <div
+          className="pointer-events-none absolute top-0 right-0 z-[2] max-[640px]:block min-[641px]:hidden"
+          aria-hidden
+        >
+          <MissionDelphicMark sizeClassName="h-14 w-14" />
+        </div>
+
         <motion.div
-          className="col-span-4 pt-9 pb-[11px] max-[1024px]:col-span-full max-[1024px]:pt-0 max-[1024px]:pb-0 max-[1024px]:pr-20"
+          className="col-span-4 col-start-1 min-w-0 pt-9 pb-[11px] max-[640px]:col-span-full max-[640px]:pt-0 max-[640px]:pb-0 max-[640px]:pr-20"
           data-node-id="1:636"
           initial="hidden"
           whileInView="visible"
@@ -57,7 +65,7 @@ export function ExpertsSection() {
 
           <motion.div variants={fadeInRight}>
             <h2
-              className="display-heading m-0 text-[87px] leading-[73px] tracking-[-2px] max-[1024px]:text-[clamp(36px,8vw,72px)] max-[1024px]:leading-[0.92]"
+              className="display-heading home-section-heading m-0 text-[clamp(52px,6vw,87px)] leading-[0.92] tracking-[-2px] max-[640px]:text-[clamp(36px,8vw,72px)]"
               data-node-id="1:640"
             >
               <span className="block leading-[inherit]">EXPERTS</span>
@@ -68,7 +76,7 @@ export function ExpertsSection() {
           </motion.div>
 
           <motion.p
-            className="body-text mt-4 max-w-[423px] text-ink/80 max-[1024px]:mt-3"
+            className="body-text mt-4 max-w-[423px] text-ink/80 max-[640px]:mt-3"
             data-node-id="1:642"
             variants={fadeInLeft}
           >
@@ -93,32 +101,27 @@ export function ExpertsSection() {
         </motion.div>
 
         <motion.div
-          className="relative col-span-8 col-start-5 min-h-[501px] max-[1024px]:col-span-full max-[1024px]:col-start-auto max-[1024px]:min-h-0"
+          className="relative col-span-8 col-start-5 min-h-[501px] min-w-0 max-[640px]:col-span-full max-[640px]:col-start-auto max-[640px]:min-h-0 max-[640px]:w-full"
           data-node-id="1:643"
         >
-          <div className="absolute top-[-116px] right-0 left-[-2px] z-0 h-[200px] w-auto overflow-visible max-[1200px]:top-[-64px] max-[1200px]:h-[clamp(120px,16vw,200px)] max-[1024px]:hidden">
+          <DesktopBigHeading className="absolute top-[clamp(-80px,-7vw,-116px)] right-0 left-[clamp(22%,30%,32%)] z-0 h-[clamp(90px,13vw,200px)] w-auto overflow-visible max-[640px]:hidden">
             <ExpertsOutline />
-          </div>
+          </DesktopBigHeading>
 
-          <HorizontalScroll className="relative z-[1] grid grid-cols-3 gap-x-6 pt-32 max-[1200px]:pt-24 max-[1024px]:pt-0">
+          <HorizontalScroll className="relative z-[1] grid min-w-0 grid-cols-3 gap-x-[clamp(0.5rem,1.5vw,1rem)] pt-[clamp(5rem,10vw,8rem)] max-[640px]:flex max-[640px]:gap-3 max-[640px]:px-0 max-[640px]:pt-0 max-[640px]:snap-none">
             {experts.map((item) => (
-              <motion.article
+              <article
                 key={item.title}
-                className="w-full max-[1024px]:w-[min(75vw,260px)] max-[1024px]:shrink-0 max-[1024px]:snap-start max-[1024px]:flex-none"
-                variants={cardStagger}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportOnce}
-                whileHover="hover"
-                transition={{ duration: 0.3 }}
+                className="min-w-0 w-full max-[640px]:w-[min(78vw,280px)] max-[640px]:shrink-0 max-[640px]:flex-none"
               >
                 <motion.div
                   className="saturation-overlay aspect-square overflow-hidden"
+                  whileHover="hover"
                   variants={cardHover}
                 >
-                  <img className="h-full w-full object-cover" src={item.image} alt="" />
+                  <img className="h-full w-full object-cover" src={item.image} alt="" loading="lazy" decoding="async" />
                 </motion.div>
-                <h3 className="mx-0 mt-4 mb-1 font-clash text-sm leading-normal font-semibold text-primary uppercase max-[1024px]:mt-3">
+                <h3 className="mx-0 mt-4 mb-1 font-clash text-sm leading-normal font-semibold text-primary uppercase max-[640px]:mt-3">
                   {item.title}
                 </h3>
                 <p
@@ -128,7 +131,7 @@ export function ExpertsSection() {
                 >
                   {item.desc}
                 </p>
-              </motion.article>
+              </article>
             ))}
           </HorizontalScroll>
         </motion.div>
